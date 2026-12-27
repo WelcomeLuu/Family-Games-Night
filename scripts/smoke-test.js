@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { spawn } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
@@ -30,7 +30,7 @@ function checkClientFiles() {
   }
 
   for (const filename of fs.readdirSync(path.join(PUBLIC_ROOT, "js")).filter((name) => name.endsWith(".js"))) {
-    const { status, stderr } = require("node:child_process").spawnSync(
+    const { status, stderr } = spawnSync(
       process.execPath,
       ["--check", path.join(PUBLIC_ROOT, "js", filename)],
       { encoding: "utf8" }

@@ -1,5 +1,17 @@
+# Installed dependencies
 node_modules/
+
+# Generated image packs and archives
 extra-pack-200/
 dist/
 *.zip
+
+# Test output (keep scripts/smoke-test.js tracked)
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# Operating system files
 .DS_Store
+Thumbs.db
