@@ -210,9 +210,9 @@ button:active:not(:disabled) {
 }
 
 button:disabled {
-  opacity: 0.45;
+  opacity: 0.72;
   cursor: not-allowed;
-  filter: grayscale(0.4);
+  filter: grayscale(0.25);
 }
 
 .icon-btn {
@@ -250,7 +250,7 @@ button:disabled {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+  background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
   color: #fff;
 }
 
@@ -261,7 +261,7 @@ button:disabled {
 }
 
 .btn-danger {
-  background: linear-gradient(180deg, #ff6b81 0%, #dc2626 100%);
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
   color: #fff;
 }
 
@@ -565,7 +565,7 @@ button:disabled {
 }
 
 .timer-pill.urgent {
-  background: linear-gradient(180deg, #ff6b81, #dc2626);
+  background: linear-gradient(180deg, #dc2626, #b91c1c);
   color: #fff;
   animation: wiggleUrgent 0.35s infinite;
 }
@@ -613,7 +613,7 @@ button:disabled {
   border-radius: 14px;
   font-size: 1.05rem;
   color: #fff;
-  background: linear-gradient(180deg, #4ade80, #16a34a);
+  background: linear-gradient(180deg, #15803d, #166534);
   border: var(--outline);
   border-left: 10px solid var(--team-color, var(--yellow));
   box-shadow: var(--shadow-sm), var(--gloss);
@@ -1377,7 +1377,7 @@ button:disabled {
 }
 
 .buzzer-tag {
-  background: var(--red-bright);
+  background: var(--red-deep);
   color: #fff;
   font-family: var(--font-display);
   padding: 0.2rem 0.7rem;

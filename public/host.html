@@ -199,25 +199,24 @@
     }
 
     .btn-red {
-      background: linear-gradient(180deg, #ff6b81 0%, var(--red-deep) 100%);
+      background: linear-gradient(180deg, #dc2626 0%, var(--red-deep) 100%);
       color: #ffffff;
       text-shadow: 0 2px 0 rgba(27, 16, 53, 0.55);
     }
 
     .btn-cyan {
-      background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
-      color: #ffffff;
-      text-shadow: 0 2px 0 rgba(27, 16, 53, 0.55);
+      background: linear-gradient(180deg, #7dd3fc 0%, var(--blue) 100%);
+      color: var(--ink);
     }
 
     .btn-green {
-      background: linear-gradient(180deg, var(--green) 0%, var(--green-deep) 100%);
+      background: linear-gradient(180deg, #166534 0%, #14532d 100%);
       color: #ffffff;
       text-shadow: 0 2px 0 rgba(27, 16, 53, 0.55);
     }
 
     .btn-pink {
-      background: linear-gradient(180deg, #ff7eb3 0%, #db2777 100%);
+      background: linear-gradient(180deg, #be185d 0%, #9d174d 100%);
       color: #ffffff;
       text-shadow: 0 2px 0 rgba(27, 16, 53, 0.55);
     }
@@ -411,7 +410,7 @@
 
       socket.onclose = () => {
         statusEl.textContent = "Reconnecting...";
-        statusEl.style.color = "var(--gold)";
+        statusEl.style.color = "var(--yellow)";
         setTimeout(connectHost, 2000);
       };
 
@@ -580,7 +579,7 @@
       } else if (activeScreen === "screen-color-clash") {
         panel.innerHTML = `
           <h2>Color Clash Reflex Sprint</h2>
-          <p style="margin-bottom:0.75rem;color:var(--muted)">Target Ink Color: <strong style="color:var(--gold)">${escapeHTML(context?.targetColor || "Waiting")}</strong></p>
+          <p style="margin-bottom:0.75rem;color:var(--muted)">Target Ink Color: <strong style="color:var(--yellow)">${escapeHTML(context?.targetColor || "Waiting")}</strong></p>
           <button class="btn-gold" style="width:100%" onclick="send('CC_FLASH')">Flash Next Color!</button>`;
       } else if (activeScreen === "screen-fetch-sprint" && context) {
         const runners = (context.targets || []).map(p => `${p.playerName} (${p.teamName})`).join(" vs. ");
