@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Team Buzzer — Family TV Trivia</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap");
+
+    :root {
+      --ink: #1b1035;
+      --bg-top: #4c1d95;
+      --bg-mid: #311068;
+      --bg-bot: #1a0b3b;
+      --card-light: #fffdf5;
+      --yellow: #ffd93d;
+      --yellow-deep: #f59e0b;
+      --green: #4ade80;
+      --green-deep: #16a34a;
+      --red: #ff4757;
+      --red-deep: #b91c1c;
+      --blue: #38bdf8;
+      --muted: #d8c8ff;
+      --outline: 3px solid var(--ink);
+      --outline-lg: 4px solid var(--ink);
+      --shadow-sm: 0 4px 0 var(--ink);
+      --shadow-md: 0 7px 0 var(--ink);
+      --shadow-lg: 0 12px 0 var(--ink);
+      --gloss: inset 0 5px 0 rgba(255, 255, 255, 0.38);
+      --font-display: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+      --font-body: "Nunito", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg-bot);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.09) 2px, transparent 2px),
+        radial-gradient(circle at 50% 0%, rgba(255, 92, 138, 0.35), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      background-size: 26px 26px, 100% 100%, 100% 100%;
+      color: #ffffff;
+      font-family: var(--font-body);
+      display: flex;
+      flex-direction: column;
+      padding: 1.15rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-dot {
+      background: var(--green);
+      color: var(--ink);
+      border: var(--outline);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .change-btn {
+      background: var(--card-light);
+      color: var(--ink);
+      border: var(--outline);
+      padding: 0.42rem 0.9rem;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .change-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Team Picker & Party Card */
+    .picker-wrap {
+      margin: auto;
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(180deg, #4b2394 0%, #2e1363 100%);
+      padding: 1.75rem 1.4rem;
+      border-radius: 26px;
+      border: 4px solid var(--yellow);
+      outline: 4px solid var(--ink);
+      box-shadow: var(--shadow-lg), inset 0 5px 0 rgba(255, 255, 255, 0.16);
+      text-align: center;
+    }
+
+    .picker-wrap h1 {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      color: var(--yellow);
+      text-shadow: 0 4px 0 var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .picker-wrap p {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .team-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .team-pick-btn {
+      padding: 1.05rem 1.2rem;
+      border-radius: 18px;
+      border: var(--outline-lg);
+      border-left: 14px solid var(--team-color, var(--yellow));
+      background: linear-gradient(180deg, #ffffff 0%, #f1ebff 100%);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      box-shadow: var(--shadow-md), var(--gloss);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .team-pick-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    /* Giant Cartoon Buzzer Stage */
+    .buzzer-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .team-banner {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      padding: 0.5rem 1.5rem;
+      border-radius: 999px;
+      border: var(--outline-lg);
+      border-left: 14px solid var(--team-color, var(--yellow));
+      background: var(--card-light);
+      color: var(--ink);
+      box-shadow: var(--shadow-md);
+    }
+
+    .buzz-btn {
+      width: min(76vw, 315px);
+      height: min(76vw, 315px);
+      border-radius: 50%;
+      border: 8px solid var(--ink);
+      outline: 6px solid rgba(255, 255, 255, 0.25);
+      background: radial-gradient(circle at 35% 26%, #ff7a8a 0%, #ff4757 42%, #b91c1c 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 2.7rem;
+      letter-spacing: 0.06em;
+      text-shadow: 0 5px 0 var(--ink);
+      box-shadow:
+        0 14px 0 var(--ink),
+        0 24px 40px rgba(27, 16, 53, 0.65),
+        inset 0 12px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -14px 0 rgba(127, 29, 29, 0.45);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .buzz-btn:active:not(:disabled) {
+      transform: translateY(10px) scale(0.97);
+      box-shadow:
+        0 4px 0 var(--ink),
+        inset 0 6px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .buzz-btn.winner {
+      background: radial-gradient(circle at 35% 26%, #fff3a1 0%, #ffd93d 48%, #d97706 100%);
+      color: var(--ink);
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.65);
+      outline-color: var(--yellow);
+      box-shadow:
+        0 10px 0 var(--ink),
+        0 0 45px rgba(255, 217, 61, 0.7),
+        inset 0 12px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .buzz-btn.locked {
+      background: linear-gradient(180deg, #64748b 0%, #334155 100%);
+      color: #cbd5e1;
+      text-shadow: 0 3px 0 var(--ink);
+      box-shadow: 0 6px 0 var(--ink);
+      transform: translateY(6px);
+    }
+
+    .buzz-status {
+      background: var(--card-light);
+      color: var(--ink);
+      border: var(--outline);
+      border-radius: 999px;
+      padding: 0.55rem 1.35rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Party Modes (Bluff, Herd, Chameleon, Color Clash) */
+    #party-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    #party-body input {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: var(--outline-lg);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 900;
+      box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    #party-body input:focus {
+      outline: none;
+      background: #fefce8;
+    }
+
+    .party-color-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem !important;
+    }
+
+    .party-color-grid button {
+      min-height: 88px;
+      border: var(--outline-lg);
+      border-radius: 18px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      box-shadow: var(--shadow-md), var(--gloss);
+      cursor: pointer;
+    }
+
+    .party-color-grid button:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .party-role {
+      padding: 1.4rem 1.1rem;
+      border-radius: 20px;
+      border: var(--outline-lg);
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      line-height: 1.35;
+      box-shadow: var(--shadow-md), var(--gloss);
+    }
+
+    .imposter-role {
+      background: linear-gradient(180deg, #ff6b81 0%, var(--red-deep) 100%);
+      color: #ffffff;
+      text-shadow: 0 3px 0 var(--ink);
+    }
+
+    .secret-role {
+      background: linear-gradient(180deg, #86efac 0%, var(--green-deep) 100%);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="status-dot" id="conn-status">Connecting...</span>
+    <button id="btn-change-team" class="change-btn hidden">Switch Team</button>
+  </header>
+
+  <section id="view-picker" class="picker-wrap">
+    <h1>Join Team Buzzer</h1>
+    <p>Select your team to activate your buzzer.</p>
+    <div id="team-list" class="team-list">
+      <p style="color:var(--muted)">Waiting for TV teams...</p>
+    </div>
+  </section>
+
+  <section id="view-buzzer" class="buzzer-stage hidden">
+    <div id="my-team-banner" class="team-banner">Team</div>
+    <button id="btn-buzz" class="buzz-btn">BUZZ!</button>
+    <div id="buzz-status" class="buzz-status">Ready to buzz!</div>
+  </section>
+
+  <section id="view-party" class="picker-wrap hidden">
+    <h1 id="party-title">Party Mode</h1>
+    <p id="party-sub"></p>
+    <div id="party-body"></div>
+  </section>
+
+  <script>
+    let socket = null;
+    let reconnectTimer = null;
+    let registeredSocket = null;
+    let registeredTeamId = null;
+    let registeredTeamName = null;
+    let teams = [];
+    let myTeam = null;
+    let currentLock = null;
+
+    const connStatus = document.getElementById("conn-status");
+    const viewPicker = document.getElementById("view-picker");
+    const viewBuzzer = document.getElementById("view-buzzer");
+    const teamListEl = document.getElementById("team-list");
+    const btnChange = document.getElementById("btn-change-team");
+    const myTeamBanner = document.getElementById("my-team-banner");
+    const btnBuzz = document.getElementById("btn-buzz");
+    const buzzStatus = document.getElementById("buzz-status");
+    const viewParty = document.getElementById("view-party");
+    const partyTitle = document.getElementById("party-title");
+    const partySub = document.getElementById("party-sub");
+    const partyBody = document.getElementById("party-body");
+    let partyPlayerId = sessionStorage.getItem("family-trivia-player-id");
+    if (!partyPlayerId) {
+      partyPlayerId = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      sessionStorage.setItem("family-trivia-player-id", partyPlayerId);
+    }
+
+    function registerPlayer() {
+      if (!myTeam || !socket || socket.readyState !== WebSocket.OPEN) return;
+      if (registeredSocket === socket && registeredTeamId === Number(myTeam.id) && registeredTeamName === myTeam.name) return;
+      socket.send(JSON.stringify({
+        type: "REGISTER_PLAYER",
+        payload: { teamId: myTeam.id, teamName: myTeam.name }
+      }));
+      registeredSocket = socket;
+      registeredTeamId = Number(myTeam.id);
+      registeredTeamName = myTeam.name;
+    }
+
+    function scheduleReconnect() {
+      if (reconnectTimer || document.visibilityState === "hidden") return;
+      reconnectTimer = setTimeout(() => {
+        reconnectTimer = null;
+        connect();
+      }, 1000);
+    }
+
+    function connect() {
+      if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      const connection = new WebSocket(`${proto}://${location.host}`);
+      socket = connection;
+
+      connection.onopen = () => {
+        if (socket !== connection) return;
+        connStatus.textContent = "Live Connected";
+        connStatus.style.color = "var(--green)";
+        connection.send(JSON.stringify({ type: "REQUEST_SYNC" }));
+        updateBuzzerUI();
+      };
+
+      connection.onclose = () => {
+        if (socket !== connection) return;
+        socket = null;
+        registeredSocket = null;
+        registeredTeamId = null;
+        registeredTeamName = null;
+        connStatus.textContent = "Reconnecting...";
+        connStatus.style.color = "var(--gold)";
+        updateBuzzerUI();
+        scheduleReconnect();
+      };
+
+      connection.onerror = () => connection.close();
+
+      connection.onmessage = (event) => {
+        if (socket !== connection) return;
+        let msg;
+        try { msg = JSON.parse(event.data); } catch { return; }
+
+        if (msg.type === "STATE_SYNC" && msg.payload?.teams) {
+          teams = msg.payload.teams;
+          currentLock = msg.payload.buzzerLock || null;
+          renderTeamPicker();
+          if (myTeam) {
+            const updatedTeam = teams.find((team) => team.id === myTeam.id);
+            if (!updatedTeam) {
+              myTeam = null;
+              registeredSocket = null;
+              registeredTeamId = null;
+              registeredTeamName = null;
+              viewParty.classList.add("hidden");
+              viewBuzzer.classList.add("hidden");
+              viewPicker.classList.remove("hidden");
+              btnChange.classList.add("hidden");
+            } else {
+              myTeam = updatedTeam;
+              myTeamBanner.textContent = updatedTeam.name;
+              myTeamBanner.style.setProperty("--team-color", updatedTeam.color);
+              registerPlayer();
+              if (viewParty.classList.contains("hidden")) viewBuzzer.classList.remove("hidden");
+              updateBuzzerUI();
+            }
+          }
+        } else if (msg.type === "BUZZER_LOCKED") {
+          currentLock = msg.payload;
+          updateBuzzerUI();
+        } else if (msg.type === "BUZZER_UNLOCKED") {
+          currentLock = null;
+          updateBuzzerUI();
+        } else if (msg.type === "PARTY_MODE" && myTeam) {
+          renderPartyMode(msg.payload || {});
+        } else if (msg.type === "COLOR_CLASH_WIN" && myTeam) {
+          partyBody.replaceChildren();
+          const result = document.createElement("p");
+          result.textContent = `${msg.payload?.teamName || "A player"} won the round!`;
+          result.style.color = "var(--gold)";
+          result.style.fontWeight = "800";
+          partyBody.appendChild(result);
+        }
+      };
+    }
+
+    function refreshConnection() {
+      if (socket?.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ type: "REQUEST_SYNC" }));
+      } else {
+        scheduleReconnect();
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") refreshConnection();
+    });
+    window.addEventListener("online", refreshConnection);
+
+    function renderTeamPicker() {
+      teamListEl.innerHTML = "";
+      teams.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.className = "team-pick-btn";
+        btn.style.setProperty("--team-color", t.color);
+        btn.textContent = t.name;
+        btn.onclick = () => selectTeam(t);
+        teamListEl.appendChild(btn);
+      });
+    }
+
+    function selectTeam(team) {
+      myTeam = team;
+      myTeamBanner.textContent = team.name;
+      myTeamBanner.style.setProperty("--team-color", team.color);
+      viewPicker.classList.add("hidden");
+      viewParty.classList.add("hidden");
+      viewBuzzer.classList.remove("hidden");
+      btnChange.classList.remove("hidden");
+      registerPlayer();
+      updateBuzzerUI();
+    }
+
+    function renderPartyMode(p) {
+      if (p.mode === "buzzer") {
+        viewParty.classList.add("hidden");
+        viewBuzzer.classList.remove("hidden");
+        return;
+      }
+      viewBuzzer.classList.add("hidden");
+      viewParty.classList.remove("hidden");
+      partyBody.replaceChildren();
+      partyBody.classList.remove("party-color-grid");
+      partyTitle.textContent = "Party Mode";
+      partySub.textContent = "";
+
+      if (p.mode === "bluff-input" || p.mode === "herd-input") {
+        const isBluff = p.mode === "bluff-input";
+        partyTitle.textContent = isBluff ? "Type a Fake Answer" : "Herd Mentality";
+        partySub.textContent = p.prompt || "";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 200;
+        input.placeholder = "Type your answer...";
+        const button = document.createElement("button");
+        button.className = "team-pick-btn";
+        button.textContent = "Submit";
+        button.addEventListener("click", () => {
+          const text = input.value.trim();
+          if (!text || !socket || socket.readyState !== WebSocket.OPEN) return;
+          socket.send(JSON.stringify({
+            type: isBluff ? "BLUFF_SUBMIT" : "HERD_SUBMIT",
+            payload: { sender: myTeam.name, playerId: partyPlayerId, text }
+          }));
+          partyBody.replaceChildren();
+          const confirmation = document.createElement("p");
+          confirmation.textContent = "Submitted! Look at the TV.";
+          confirmation.style.color = "var(--green)";
+          confirmation.style.fontWeight = "800";
+          partyBody.appendChild(confirmation);
+        });
+        partyBody.append(input, button);
+      } else if (p.mode === "bluff-vote") {
+        partyTitle.textContent = "Spot the Truth!";
+        partySub.textContent = "Tap the answer you think is real. Each phone gets one vote:";
+        (Array.isArray(p.choices) ? p.choices : []).forEach((choice, index) => {
+          const button = document.createElement("button");
+          button.className = "team-pick-btn";
+          button.textContent = `${String.fromCharCode(65 + index)}. ${choice}`;
+          button.addEventListener("click", () => {
+            if (!socket || socket.readyState !== WebSocket.OPEN) return;
+            socket.send(JSON.stringify({
+              type: "BLUFF_VOTE",
+              payload: { sender: myTeam.name, playerId: partyPlayerId, choiceIdx: index }
+            }));
+            partyBody.replaceChildren();
+            const confirmation = document.createElement("p");
+            confirmation.textContent = "Vote locked in! Other phones can still vote.";
+            confirmation.style.color = "var(--gold)";
+            confirmation.style.fontWeight = "800";
+            partyBody.appendChild(confirmation);
+          });
+          partyBody.appendChild(button);
+        });
+      } else if (p.mode === "chameleon") {
+        partyTitle.textContent = p.category || "The Chameleon";
+        partySub.textContent = "Keep your screen hidden from other players!";
+        const role = document.createElement("div");
+        role.className = "party-role";
+        if (p.isImposter) {
+          role.textContent = "YOU ARE THE CHAMELEON! Blend in and guess the secret word.";
+          role.classList.add("imposter-role");
+        } else {
+          role.textContent = `SECRET WORD: ${p.secretWord || ""}`;
+          role.classList.add("secret-role");
+        }
+        partyBody.appendChild(role);
+      } else if (p.mode === "chameleon-vote") {
+        partyTitle.textContent = "Vote for the Chameleon";
+        partySub.textContent = "Choose the player you think is bluffing:";
+        (Array.isArray(p.candidates) ? p.candidates : []).forEach((candidate) => {
+          const button = document.createElement("button");
+          button.className = "team-pick-btn";
+          button.textContent = candidate.label;
+          button.addEventListener("click", () => {
+            if (!socket || socket.readyState !== WebSocket.OPEN) return;
+            socket.send(JSON.stringify({
+              type: "CHAMELEON_VOTE",
+              payload: { candidateId: candidate.id }
+            }));
+            partyBody.replaceChildren();
+            const confirmation = document.createElement("p");
+            confirmation.textContent = "Vote locked in!";
+            confirmation.style.color = "var(--gold)";
+            confirmation.style.fontWeight = "800";
+            partyBody.appendChild(confirmation);
+          });
+          partyBody.appendChild(button);
+        });
+      } else if (p.mode === "color-clash") {
+        partyTitle.textContent = "TAP THE INK COLOR!";
+        partySub.textContent = "Ignore what the word says!";
+        partyBody.classList.add("party-color-grid");
+        EXTRA_PHONE_COLORS.forEach((color) => {
+          const button = document.createElement("button");
+          button.textContent = color.name;
+          button.style.background = color.hex;
+          button.style.color = color.text;
+          button.addEventListener("click", () => {
+            if (!socket || socket.readyState !== WebSocket.OPEN) return;
+            socket.send(JSON.stringify({
+              type: "COLOR_TAP",
+              payload: { teamName: myTeam.name, color: color.name }
+            }));
+          });
+          partyBody.appendChild(button);
+        });
+      }
+    }
+
+    const EXTRA_PHONE_COLORS = [
+      { name: "RED", hex: "#ef4444", text: "#fff" }, { name: "BLUE", hex: "#3b82f6", text: "#fff" },
+      { name: "GREEN", hex: "#22c55e", text: "#090d1f" }, { name: "YELLOW", hex: "#facc15", text: "#090d1f" },
+      { name: "ORANGE", hex: "#f97316", text: "#090d1f" }, { name: "PURPLE", hex: "#a855f7", text: "#fff" },
+      { name: "PINK", hex: "#ec4899", text: "#090d1f" }, { name: "CYAN", hex: "#06b6d4", text: "#090d1f" }
+    ];
+
+    function updateBuzzerUI() {
+      if (!myTeam) return;
+      btnBuzz.classList.remove("winner", "locked");
+
+      if (!socket || socket.readyState !== WebSocket.OPEN) {
+        btnBuzz.disabled = true;
+        btnBuzz.textContent = "WAIT";
+        buzzStatus.textContent = "Reconnecting to the game...";
+        buzzStatus.style.color = "var(--gold)";
+      } else if (!currentLock) {
+        btnBuzz.disabled = false;
+        btnBuzz.textContent = "BUZZ!";
+        buzzStatus.textContent = "Ready — tap to buzz in!";
+        buzzStatus.style.color = "var(--green)";
+      } else if (currentLock.teamId === myTeam.id) {
+        btnBuzz.disabled = true;
+        btnBuzz.classList.add("winner");
+        btnBuzz.textContent = "FIRST!";
+        buzzStatus.textContent = "YOU BUZZED IN FIRST!";
+        buzzStatus.style.color = "var(--gold)";
+      } else {
+        btnBuzz.disabled = true;
+        btnBuzz.classList.add("locked");
+        btnBuzz.textContent = "LOCKED";
+        buzzStatus.textContent = `${currentLock.teamName} buzzed first!`;
+        buzzStatus.style.color = "var(--muted)";
+      }
+    }
+
+    btnBuzz.addEventListener("click", () => {
+      if (!myTeam || currentLock || !socket || socket.readyState !== WebSocket.OPEN) return;
+      navigator.vibrate?.(120);
+      socket.send(JSON.stringify({
+        type: "BUZZ_IN",
+        payload: { teamId: myTeam.id }
+      }));
+    });
+
+    btnChange.addEventListener("click", () => {
+      if (socket?.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ type: "UNREGISTER_PLAYER" }));
+      }
+      registeredSocket = null;
+      registeredTeamId = null;
+      registeredTeamName = null;
+      myTeam = null;
+      viewParty.classList.add("hidden");
+      viewBuzzer.classList.add("hidden");
+      viewPicker.classList.remove("hidden");
+      btnChange.classList.add("hidden");
+    });
+
+    connect();
+  </script>
+</body>
+</html>

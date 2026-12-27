@@ -1,0 +1,1365 @@
+{
+  "instructions": {
+    "feud": {
+      "title": "Family Feud",
+      "mode": "Buzzer / Turn-Based",
+      "host": [
+        "Read the survey question aloud to both teams.",
+        "Press keys 1–6 (or click tiles) to flip matching answers and build the round pot.",
+        "Press X (or Add Strike) for wrong guesses. After 3 strikes, let the opposing team try to steal.",
+        "Click a team button under 'Award Pot' to transfer the points."
+      ],
+      "players": [
+        "Buzz in or face off to win control of the board.",
+        "Guess the top 6 most popular survey answers before getting 3 strikes.",
+        "If the active team hits 3 strikes, the other team gets ONE guess to steal the entire pot!"
+      ]
+    },
+    "brands": {
+      "title": "Guess the Brand",
+      "mode": "Buzzer Game",
+      "host": [
+        "Start the 20s timer if you want a speed round, or let teams buzz in freely.",
+        "Offer the clue (-50 pts) only if everyone is stuck.",
+        "Click 'Reveal Brand' to confirm the answer and fun fact, then award points."
+      ],
+      "players": [
+        "Study the logo on the TV and tap BUZZ on your phone as soon as you recognize it.",
+        "First team to buzz gets 5 seconds to name the brand for 150 points.",
+        "Using the clue drops the reward to 100 points."
+      ]
+    },
+    "landmarks": {
+      "title": "World Landmarks",
+      "mode": "Buzzer Game",
+      "host": [
+        "Display the landmark and start the 25s timer.",
+        "Tick the '+50 City/Country Bonus' box if the winning team also names the correct location.",
+        "Reveal the answer and award 100 or 150 points."
+      ],
+      "players": [
+        "Buzz in to name the famous monument shown on screen (+100 pts).",
+        "Name the exact city or country for an extra +50 bonus points!"
+      ]
+    },
+    "lyrics": {
+      "title": "SA Continue the Lyrics",
+      "mode": "Buzzer / Performance",
+      "host": [
+        "Read the song title, artist, and lyric prompt aloud (or sing the hook!).",
+        "Tick '+50 Sing-It Bonus' if the team actually sings the missing line with energy.",
+        "Click 'Reveal Missing Line' to verify and award points."
+      ],
+      "players": [
+        "Buzz in and finish the exact next line of the South African track (+150 pts).",
+        "Sing it out loud instead of speaking it to earn a +50 Performance Bonus!"
+      ]
+    },
+    "gk": {
+      "title": "General Knowledge Board",
+      "mode": "Team Quiz Board",
+      "host": [
+        "Let the team shown in 'Current Pick' choose a category and point value (100–500).",
+        "Click 'Show Multiple Choice' if you want to make a hard question easier.",
+        "Award points to the winning team or click 'Close' to advance turns."
+      ],
+      "players": [
+        "Take turns picking a category and point tier on the TV board.",
+        "Answer before the 25-second clock hits zero—higher points mean tougher questions!"
+      ]
+    },
+    "thirty-seconds": {
+      "title": "30 Seconds (Mzansi Edition)",
+      "mode": "Team Speed Round",
+      "host": [
+        "Make sure the describing player can see the TV (or read from Host Remote) while their teammates face away.",
+        "Hit 'Start 30s Timer' and tick off each of the 5 items they guess correctly.",
+        "Award 50 points per guessed item to the active team, then hit 'Next Card'."
+      ],
+      "players": [
+        "Pick one Describer per team—everyone else on your team faces away from the TV.",
+        "Describe all 5 South African and global terms in 30 seconds without saying the actual words, rhyming, or spelling them!",
+        "Every correct guess scores +50 points (up to 250 points per card)."
+      ]
+    },
+    "emoji-movies": {
+      "title": "Emoji Movies & Shows",
+      "mode": "Buzzer Game",
+      "host": [
+        "Show the emoji sequence on the TV and keep buzzers unlocked.",
+        "Click 'Show Clue' if teams need the genre/year hint.",
+        "Reveal the title and award +150 points to the fastest correct team."
+      ],
+      "players": [
+        "Decode the emojis into a famous movie, series, or animated classic.",
+        "Tap BUZZ on your phone first and shout out the exact title for +150 points!"
+      ]
+    },
+    "higher-lower": {
+      "title": "Higher or Lower",
+      "mode": "Team Prediction",
+      "host": [
+        "Read the comparison metric (for example, population, height, streams, or year).",
+        "Ask each team to lock in whether Item B is HIGHER or LOWER than Item A.",
+        "Click 'Reveal Stat' and award +100 points to every team that guessed correctly."
+      ],
+      "players": [
+        "Look at Item A's real stat on the left side of the TV.",
+        "Debate with your team and decide if Item B is HIGHER or LOWER before the reveal (+100 pts)."
+      ]
+    },
+    "flags-plates": {
+      "title": "Flags & SA License Plates",
+      "mode": "Buzzer Game",
+      "host": [
+        "Display the South African number plate code or world flag on screen.",
+        "Unlock buzzers and let the first team answer.",
+        "Click 'Reveal' to show the province, town, or country and fun fact, then award +100 points."
+      ],
+      "players": [
+        "Spot the South African province, Western Cape town code, official vehicle plate, or world flag.",
+        "Buzz in fastest to score +100 points!"
+      ]
+    },
+    "bluff": {
+      "title": "Bluff the Family",
+      "mode": "Phone Interactive",
+      "host": [
+        "Read the weird true fact aloud—phones automatically switch to a secret text box.",
+        "Once players submit fake answers, click 'Open Voting' so phones show the shuffled choices.",
+        "Click 'Reveal Truth' to see who spotted the real answer and who fooled everyone, then award points."
+      ],
+      "players": [
+        "Type a believable fake answer on your phone to fill in the blank.",
+        "When voting opens, pick the answer you think is the real truth (+150 points).",
+        "You also earn +100 bonus points for every player you trick into picking your lie."
+      ]
+    },
+    "chameleon": {
+      "title": "The Chameleon (Imposter)",
+      "mode": "Phone Secret Roles",
+      "host": [
+        "Make sure at least 3 players are connected on buzzer.html, then click 'Deal Secret Roles'.",
+        "The server secretly assigns one random phone as the Chameleon and sends the secret word to everyone else.",
+        "Guide one round of one-word clues, let players vote, then reveal the Chameleon and word."
+      ],
+      "players": [
+        "Check your phone secretly! Most players get the secret word from the TV grid; one player is the Chameleon.",
+        "Take turns saying one word related to the secret word—specific enough to prove you know it, vague enough not to give it away.",
+        "Vote on who is faking it! If caught, the Chameleon gets one chance to guess the secret word to escape."
+      ]
+    },
+    "herd": {
+      "title": "Herd Mentality",
+      "mode": "Phone Interactive",
+      "host": [
+        "Read the prompt aloud—every connected phone gets an answer box.",
+        "Wait for submissions to arrive on the counter, then click 'Reveal Herd Results'.",
+        "Award +100 points to every player whose answer matches the top majority."
+      ],
+      "players": [
+        "Don't overthink it—type the answer you think most people in the room will type!",
+        "You only score (+100 points) if your answer matches the most popular group answer."
+      ]
+    },
+    "color-clash": {
+      "title": "Color Clash (Speed Round)",
+      "mode": "Phone Reflex Battle",
+      "host": [
+        "Click 'Flash Next Color' to trigger a mismatched word and ink color on the TV.",
+        "Phones immediately unlock four color buttons—the server locks on the first correct tap.",
+        "Award +100 points to the winner and hit 'Flash Next Color' for the next sprint!"
+      ],
+      "players": [
+        "Ignore what the word says—tap the ink color it is printed in on your phone!",
+        "Fastest correct tap wins +100 points. A wrong tap does not lock you out."
+      ]
+    }
+  },
+  "thirtySeconds": [
+    {
+      "category": "Mzansi Classics",
+      "items": [
+        "Boerewors",
+        "Table Mountain",
+        "Trevor Noah",
+        "Loadshedding",
+        "Bunny Chow"
+      ]
+    },
+    {
+      "category": "SA Music & Culture",
+      "items": [
+        "Amapiano",
+        "Miriam Makeba",
+        "Springboks",
+        "Chakalaka",
+        "Soweto"
+      ]
+    },
+    {
+      "category": "Everyday Life",
+      "items": [
+        "Minibus Taxi",
+        "WhatsApp",
+        "Kruger National Park",
+        "Biltong",
+        "Netflix"
+      ]
+    },
+    {
+      "category": "Icons & Places",
+      "items": [
+        "Nelson Mandela",
+        "Sandton City",
+        "Tyla",
+        "Robben Island",
+        "Nando's"
+      ]
+    },
+    {
+      "category": "Sports & Legends",
+      "items": [
+        "Siya Kolisi",
+        "FNB Stadium",
+        "Bafana Bafana",
+        "Wayde van Niekerk",
+        "Comrades Marathon"
+      ]
+    },
+    {
+      "category": "Food & Treats",
+      "items": [
+        "Koeksister",
+        "Vetkoek",
+        "Simba Chips",
+        "Braaibroodjie",
+        "Rooibos Tea"
+      ]
+    },
+    {
+      "category": "Pop Culture",
+      "items": [
+        "Black Panther",
+        "TikTok",
+        "PlayStation",
+        "Lionel Messi",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "category": "SA Road Trip",
+      "items": [
+        "Padkos",
+        "Durban Beachfront",
+        "Drakensberg",
+        "Toll Gate",
+        "Cooler Box"
+      ]
+    },
+    {
+      "category": "Tech & Science",
+      "items": [
+        "Wi-Fi Router",
+        "Solar Panel",
+        "Power Bank",
+        "ChatGPT",
+        "Mars"
+      ]
+    },
+    {
+      "category": "Family Gathering",
+      "items": [
+        "Uncle at the Braai",
+        "Tupperware",
+        "Long Speeches",
+        "Ululating",
+        "Potato Salad"
+      ]
+    },
+    {
+      "category": "Campus & Uni Life",
+      "items": [
+        "NSFAS",
+        "Lecture Hall",
+        "Loadshedding Backup",
+        "All-Nighter",
+        "Student Card"
+      ]
+    },
+    {
+      "category": "2K Internet Culture",
+      "items": [
+        "Ghosting",
+        "Voice Note",
+        "Side-Eye",
+        "Blue Ticks",
+        "Algorithm"
+      ]
+    },
+    {
+      "category": "SA TV & Celebs",
+      "items": [
+        "Skeem Saam",
+        "Bonang Matheba",
+        "DJ Zinhle",
+        "Generations",
+        "Shaka iLembe"
+      ]
+    },
+    {
+      "category": "Kitchen & Braai",
+      "items": [
+        "Air Fryer",
+        "Potjiekos",
+        "Tongs",
+        "Aromat",
+        "Mrs Ball's Chutney"
+      ]
+    },
+    {
+      "category": "African Cities",
+      "items": [
+        "Lagos",
+        "Nairobi",
+        "Cairo",
+        "Gaborone",
+        "Cape Town"
+      ]
+    },
+    {
+      "category": "Gaming & Tech",
+      "items": [
+        "FIFA / FC",
+        "Minecraft",
+        "Bluetooth",
+        "Hotspot",
+        "Screenshot"
+      ]
+    },
+    {
+      "category": "Music & Dance",
+      "items": [
+        "Log Drum",
+        "Kabza De Small",
+        "Gospel Choir",
+        "Headphones",
+        "Karaoke"
+      ]
+    },
+    {
+      "category": "Global Icons",
+      "items": [
+        "Beyoncé",
+        "Cristiano Ronaldo",
+        "Elon Musk",
+        "Serena Williams",
+        "Rihanna"
+      ]
+    },
+    {
+      "category": "TikTok Viral Eras",
+      "items": [
+        "6-7",
+        "Nothing Beats a Jet2 Holiday",
+        "Chill Guy",
+        "Italian Brainrot",
+        "Suspect Challenge"
+      ]
+    },
+    {
+      "category": "2026 TikTok Slang",
+      "items": [
+        "Cortisol Spike",
+        "Mogging",
+        "Polyester",
+        "That's So AI",
+        "Lowkenuinely"
+      ]
+    },
+    {
+      "category": "SA TikTok Hits",
+      "items": [
+        "Xigubu",
+        "Isaka (6am)",
+        "Biri Marung",
+        "Sixty60 RC Bike",
+        "Love Is Blind SA"
+      ]
+    },
+    {
+      "category": "TikTok Classics",
+      "items": [
+        "Jerusalema Challenge",
+        "For You Page (FYP)",
+        "CapCut Template",
+        "GRWM",
+        "Storytime Part 2"
+      ]
+    }
+  ],
+  "emojiMovies": [
+    {
+      "emojis": "🦁 👑 🌅",
+      "type": "Animated Movie",
+      "clue": "1994 Disney classic set in Africa.",
+      "answer": "The Lion King"
+    },
+    {
+      "emojis": "🐙 🎮 🇰🇷",
+      "type": "TV Series",
+      "clue": "Hit Korean survival drama on Netflix.",
+      "answer": "Squid Game"
+    },
+    {
+      "emojis": "🕷️ 🧑 🕸️ 🏙️",
+      "type": "Superhero Movie",
+      "clue": "Friendly neighbourhood hero from Queens.",
+      "answer": "Spider-Man"
+    },
+    {
+      "emojis": "🚢 🧊 💔",
+      "type": "Romance / Drama",
+      "clue": "1997 blockbuster starring Leonardo DiCaprio.",
+      "answer": "Titanic"
+    },
+    {
+      "emojis": "🐾 🖤 👑 🇿🇦",
+      "type": "Superhero Movie",
+      "clue": "Wakanda Forever!",
+      "answer": "Black Panther"
+    },
+    {
+      "emojis": "🦖 🌴 🚙",
+      "type": "Sci-Fi Adventure",
+      "clue": "Theme park where dinosaurs escape.",
+      "answer": "Jurassic Park"
+    },
+    {
+      "emojis": "❄️ 👭 ☃️ 🏰",
+      "type": "Animated Movie",
+      "clue": "Features the hit song 'Let It Go'.",
+      "answer": "Frozen"
+    },
+    {
+      "emojis": "🔎 🐠 🌊",
+      "type": "Animated Movie",
+      "clue": "A clownfish searches the ocean for his son.",
+      "answer": "Finding Nemo"
+    },
+    {
+      "emojis": "🏠 🎈 🎈 👴",
+      "type": "Animated Movie",
+      "clue": "Pixar film about a flying house.",
+      "answer": "Up"
+    },
+    {
+      "emojis": "👽 🚲 🌕",
+      "type": "Classic Sci-Fi",
+      "clue": "1982 Spielberg film: 'Phone home.'",
+      "answer": "E.T. the Extra-Terrestrial"
+    },
+    {
+      "emojis": "🚗 ⚡ 🏁",
+      "type": "Animated Movie",
+      "clue": "Lightning McQueen races for the Piston Cup.",
+      "answer": "Cars"
+    },
+    {
+      "emojis": "💰 🎭 🏦 🇪🇸",
+      "type": "TV Series",
+      "clue": "Spanish heist thriller with red jumpsuits.",
+      "answer": "Money Heist (La Casa de Papel)"
+    },
+    {
+      "emojis": "💍 🌋 🧙‍♂️",
+      "type": "Fantasy Epic",
+      "clue": "Journey to Mordor to destroy one ring.",
+      "answer": "The Lord of the Rings"
+    },
+    {
+      "emojis": "🥋 🐼 🍜",
+      "type": "Animated Movie",
+      "clue": "Po becomes the Dragon Warrior.",
+      "answer": "Kung Fu Panda"
+    },
+    {
+      "emojis": "👹 🟢 🐴 🏰",
+      "type": "Animated Movie",
+      "clue": "An ogre just wants his swamp back.",
+      "answer": "Shrek"
+    },
+    {
+      "emojis": "🤠 🚀 🧸 👦",
+      "type": "Animated Movie",
+      "clue": "Toys come alive when humans leave the room.",
+      "answer": "Toy Story"
+    },
+    {
+      "emojis": "⚡ 👓 🦉 🪄",
+      "type": "Fantasy Series",
+      "clue": "The boy who lived goes to Hogwarts.",
+      "answer": "Harry Potter"
+    },
+    {
+      "emojis": "🔵 🌳 👽 🏹",
+      "type": "Sci-Fi Blockbuster",
+      "clue": "Set on the lush moon Pandora.",
+      "answer": "Avatar"
+    },
+    {
+      "emojis": "💊 🕶️ 🟩 💻",
+      "type": "Sci-Fi Classic",
+      "clue": "Red pill or blue pill?",
+      "answer": "The Matrix"
+    },
+    {
+      "emojis": "🚲 🧇 💡 👾",
+      "type": "TV Series",
+      "clue": "80s kids battle the Upside Down.",
+      "answer": "Stranger Things"
+    },
+    {
+      "emojis": "🏎️ 💨 👨‍👩‍👧‍👦 🔥",
+      "type": "Action Franchise",
+      "clue": "It's all about family.",
+      "answer": "Fast & Furious"
+    },
+    {
+      "emojis": "🏠 😱 🎄 🪤",
+      "type": "Holiday Comedy",
+      "clue": "Kevin defends his house from two burglars.",
+      "answer": "Home Alone"
+    },
+    {
+      "emojis": "🏴‍☠️ 🧭 🐙 ⚔️",
+      "type": "Adventure Movie",
+      "clue": "Starring Captain Jack Sparrow.",
+      "answer": "Pirates of the Caribbean"
+    },
+    {
+      "emojis": "🧠 😀 😢 😡",
+      "type": "Animated Movie",
+      "clue": "Emotions run headquarters inside Riley's mind.",
+      "answer": "Inside Out"
+    }
+  ],
+  "higherLower": [
+    {
+      "metric": "Total Spotify Streams (2026 SA Chart)",
+      "a": {
+        "name": "Feza – 'Umaqondana'",
+        "value": 34.5,
+        "display": "34.5M streams"
+      },
+      "b": {
+        "name": "Sam Deep – 'Shela'",
+        "value": 39.5,
+        "display": "39.5M streams"
+      },
+      "fact": "While Feza's 'Umaqondana' was Spotify Wrapped 2026's #1 SA song of the year, Sam Deep's 'Shela' accumulated higher all-time streams."
+    },
+    {
+      "metric": "Mountain Height Above Sea Level",
+      "a": {
+        "name": "Table Mountain (Cape Town)",
+        "value": 1085,
+        "display": "1,085 m"
+      },
+      "b": {
+        "name": "Mount Kilimanjaro (Tanzania)",
+        "value": 5895,
+        "display": "5,895 m"
+      },
+      "fact": "Kilimanjaro is over five times taller than Table Mountain and is Africa's highest peak."
+    },
+    {
+      "metric": "Stadium Seating Capacity",
+      "a": {
+        "name": "FNB Stadium (Johannesburg)",
+        "value": 94736,
+        "display": "94,736 seats"
+      },
+      "b": {
+        "name": "Wembley Stadium (London)",
+        "value": 90000,
+        "display": "90,000 seats"
+      },
+      "fact": "Soccer City (FNB Stadium) is Africa's largest stadium and seats more fans than Wembley!"
+    },
+    {
+      "metric": "River Length",
+      "a": {
+        "name": "Orange River (South Africa)",
+        "value": 2432,
+        "display": "2,432 km"
+      },
+      "b": {
+        "name": "Zambezi River (Southern Africa)",
+        "value": 2574,
+        "display": "2,574 km"
+      },
+      "fact": "The Zambezi edges out the Orange River by about 142 kilometers."
+    },
+    {
+      "metric": "Building Height",
+      "a": {
+        "name": "The Leonardo (Sandton)",
+        "value": 234,
+        "display": "234 m"
+      },
+      "b": {
+        "name": "Eiffel Tower (Paris)",
+        "value": 330,
+        "display": "330 m"
+      },
+      "fact": "The Leonardo is South Africa's tallest skyscraper, while the Eiffel Tower reaches 330 m including its antenna."
+    },
+    {
+      "metric": "Land Area (Square Kilometers)",
+      "a": {
+        "name": "South Africa",
+        "value": 1221037,
+        "display": "1.22M km²"
+      },
+      "b": {
+        "name": "France (Metropolitan)",
+        "value": 551695,
+        "display": "551K km²"
+      },
+      "fact": "South Africa is more than twice the size of mainland France!"
+    },
+    {
+      "metric": "Year Founded / Opened",
+      "a": {
+        "name": "Nando's (Johannesburg)",
+        "value": 1987,
+        "display": "1987"
+      },
+      "b": {
+        "name": "Netflix (California)",
+        "value": 1997,
+        "display": "1997"
+      },
+      "fact": "Nando's opened in Rosettenville 10 years before Netflix started mailing DVDs."
+    },
+    {
+      "metric": "Top Speed of Animal",
+      "a": {
+        "name": "Cheetah",
+        "value": 120,
+        "display": "120 km/h"
+      },
+      "b": {
+        "name": "Springbok",
+        "value": 88,
+        "display": "88 km/h"
+      },
+      "fact": "Springboks are still among the fastest land animals on Earth, hitting up to 88 km/h."
+    },
+    {
+      "metric": "Number of Countries",
+      "a": {
+        "name": "Africa",
+        "value": 54,
+        "display": "54 countries"
+      },
+      "b": {
+        "name": "Europe",
+        "value": 44,
+        "display": "44 countries"
+      },
+      "fact": "Africa has more sovereign nations than any other continent."
+    },
+    {
+      "metric": "Distance from Johannesburg",
+      "a": {
+        "name": "Johannesburg to Cape Town",
+        "value": 1400,
+        "display": "~1,400 km"
+      },
+      "b": {
+        "name": "Johannesburg to Durban",
+        "value": 570,
+        "display": "~570 km"
+      },
+      "fact": "Driving to Durban takes roughly 6 hours, compared to 14–15 hours to Cape Town."
+    },
+    {
+      "metric": "Population (2022 SA Census)",
+      "a": {
+        "name": "Gauteng",
+        "value": 15.1,
+        "display": "~15.1M people"
+      },
+      "b": {
+        "name": "Western Cape",
+        "value": 7.4,
+        "display": "~7.4M people"
+      },
+      "fact": "Despite being SA's smallest province by land area, Gauteng holds nearly a quarter of the nation's population."
+    },
+    {
+      "metric": "Mountain Peak Height",
+      "a": {
+        "name": "Mount Kilimanjaro",
+        "value": 5895,
+        "display": "5,895 m"
+      },
+      "b": {
+        "name": "Mount Everest",
+        "value": 8849,
+        "display": "8,849 m"
+      },
+      "fact": "Everest stands nearly 3 kilometers higher above sea level than Kilimanjaro."
+    },
+    {
+      "metric": "Year Launched",
+      "a": {
+        "name": "WhatsApp",
+        "value": 2009,
+        "display": "2009"
+      },
+      "b": {
+        "name": "Instagram",
+        "value": 2010,
+        "display": "2010"
+      },
+      "fact": "WhatsApp arrived one year before Instagram launched in October 2010."
+    },
+    {
+      "metric": "Maximum Adult Weight",
+      "a": {
+        "name": "African Bush Elephant",
+        "value": 6,
+        "display": "~6 tonnes"
+      },
+      "b": {
+        "name": "Blue Whale",
+        "value": 150,
+        "display": "~150 tonnes"
+      },
+      "fact": "A blue whale's tongue alone can weigh as much as an entire elephant!"
+    },
+    {
+      "metric": "Race Distance",
+      "a": {
+        "name": "Standard Olympic Marathon",
+        "value": 42.2,
+        "display": "42.2 km"
+      },
+      "b": {
+        "name": "Comrades Marathon",
+        "value": 89,
+        "display": "~89 km"
+      },
+      "fact": "Comrades is more than double the length of a standard marathon."
+    },
+    {
+      "metric": "Number of Official Languages",
+      "a": {
+        "name": "South Africa",
+        "value": 12,
+        "display": "12 languages"
+      },
+      "b": {
+        "name": "Zimbabwe",
+        "value": 16,
+        "display": "16 languages"
+      },
+      "fact": "Zimbabwe's 2013 constitution recognizes 16 official languages, including Sign Language."
+    },
+    {
+      "metric": "Total Pieces at Start of Game",
+      "a": {
+        "name": "Chess",
+        "value": 32,
+        "display": "32 pieces"
+      },
+      "b": {
+        "name": "Checkers / Draughts",
+        "value": 24,
+        "display": "24 pieces"
+      },
+      "fact": "Each chess player starts with 16 pieces versus 12 per player in standard checkers."
+    },
+    {
+      "metric": "Land Area",
+      "a": {
+        "name": "Kruger National Park",
+        "value": 19623,
+        "display": "19,623 km²"
+      },
+      "b": {
+        "name": "Lesotho",
+        "value": 30355,
+        "display": "30,355 km²"
+      },
+      "fact": "Kruger is roughly the size of Israel or Wales, and about two-thirds the size of Lesotho."
+    },
+    {
+      "metric": "Total TikTok Hashtag Views (Late 2026)",
+      "a": {
+        "name": "#tiktoksouthafrica",
+        "value": 90.9,
+        "display": "90.9B views"
+      },
+      "b": {
+        "name": "#sama28",
+        "value": 326.3,
+        "display": "326.3B views"
+      },
+      "fact": "South African music and entertainment hashtags pull hundreds of billions of cumulative TikTok views!"
+    },
+    {
+      "metric": "100 Men vs. 1 Gorilla — Combined Weight",
+      "a": {
+        "name": "1 Adult Silverback Gorilla",
+        "value": 180,
+        "display": "~180 kg"
+      },
+      "b": {
+        "name": "100 Average Adult Men Combined",
+        "value": 7500,
+        "display": "~7,500 kg"
+      },
+      "fact": "Even though a gorilla is massively stronger pound-for-pound, 100 men outweigh it more than 40-to-1!"
+    },
+    {
+      "metric": "Year the Viral Trend Peaked",
+      "a": {
+        "name": "Jerusalema Dance Challenge",
+        "value": 2020,
+        "display": "2020"
+      },
+      "b": {
+        "name": "6-7 Meme",
+        "value": 2025,
+        "display": "2025"
+      },
+      "fact": "Five years apart—from pandemic lockdown dances to pure 2025 Gen-Z/Alpha absurdity."
+    },
+    {
+      "metric": "Year the Viral SA Song Blew Up",
+      "a": {
+        "name": "Tyla – 'Water'",
+        "value": 2023,
+        "display": "2023"
+      },
+      "b": {
+        "name": "CIZA, Jazzworx & Thukuthela – 'Isaka (6am)'",
+        "value": 2025,
+        "display": "2025"
+      },
+      "fact": "Both tracks turned TikTok dance videos into massive global streaming milestones for South Africa."
+    }
+  ],
+  "flagsPlates": [
+    {
+      "kind": "plate",
+      "code": "BL 00 MY ZN",
+      "theme": "blue-white",
+      "answer": "KwaZulu-Natal",
+      "fact": "KZN replaced its old town-based ND/NP codes with the provincial ZN suffix."
+    },
+    {
+      "kind": "plate",
+      "code": "GR 00 VY GP",
+      "theme": "blue-white",
+      "answer": "Gauteng",
+      "fact": "Gauteng plates use blue lettering on white and piloted new smart plates from 2025–2026."
+    },
+    {
+      "kind": "flag",
+      "emoji": "🇿🇦",
+      "answer": "South Africa",
+      "fact": "Adopted in April 1994, its Y-shape symbolizes the convergence of diverse paths into unity."
+    },
+    {
+      "kind": "plate",
+      "code": "BCD 123 L",
+      "theme": "black-white",
+      "answer": "Limpopo",
+      "fact": "Limpopo plates feature the iconic Baobab tree and use the single-letter suffix 'L'."
+    },
+    {
+      "kind": "plate",
+      "code": "CL 482-910",
+      "theme": "black-white",
+      "answer": "Stellenbosch (Western Cape)",
+      "fact": "The Western Cape still uses town prefixes—CA is Cape Town, CL is Stellenbosch, and CJ is Paarl."
+    },
+    {
+      "kind": "flag",
+      "emoji": "🇰🇪",
+      "answer": "Kenya",
+      "fact": "Features a traditional Maasai shield and two crossed spears at the center."
+    },
+    {
+      "kind": "plate",
+      "code": "BBC 123 NC",
+      "theme": "green-white",
+      "answer": "Northern Cape",
+      "fact": "Northern Cape plates are distinctive for their green text on a white background with a gemsbok."
+    },
+    {
+      "kind": "plate",
+      "code": "GBC 123 G",
+      "theme": "black-yellow",
+      "answer": "South African Government Vehicle",
+      "fact": "National and provincial government fleet vehicles carry black text on yellow with a 'G' suffix."
+    },
+    {
+      "kind": "flag",
+      "emoji": "🇧🇷",
+      "answer": "Brazil",
+      "fact": "The starry blue globe depicts the night sky over Rio de Janeiro on November 15, 1889."
+    },
+    {
+      "kind": "plate",
+      "code": "BCD 123 MP",
+      "theme": "black-white",
+      "answer": "Mpumalanga",
+      "fact": "Mpumalanga means 'the place where the sun rises'—reflected in its rising sun plate graphic."
+    },
+    {
+      "kind": "flag",
+      "emoji": "🇯🇵",
+      "answer": "Japan",
+      "fact": "Known as the Nisshōki ('sun-mark flag'), the crimson circle represents the sun."
+    },
+    {
+      "kind": "plate",
+      "code": "BCB 123 B",
+      "theme": "blue-white",
+      "answer": "South African Police Service (SAPS)",
+      "fact": "SAPS official vehicles use the 'B' series registration code."
+    },
+    {
+      "kind": "flag",
+      "emoji": "🇳🇬",
+      "answer": "Nigeria",
+      "fact": "Green stripes represent agriculture and natural wealth; white represents peace."
+    },
+    {
+      "kind": "plate",
+      "code": "BCD 123 EC",
+      "theme": "black-white",
+      "answer": "Eastern Cape",
+      "fact": "Eastern Cape plates feature an elephant and aloe graphic."
+    },
+    {
+      "kind": "plate",
+      "code": "BCD 123 FS",
+      "theme": "black-white",
+      "answer": "Free State",
+      "fact": "Free State plates feature a cheetah silhouette and the 'FS' provincial suffix."
+    },
+    {
+      "kind": "plate",
+      "code": "BCD 123 NW",
+      "theme": "black-white",
+      "answer": "North West",
+      "fact": "North West plates carry green/black styling with 'NW'—home to Sun City and Pilanesberg."
+    },
+    {
+      "kind": "plate",
+      "code": "CA 771-402",
+      "theme": "black-white",
+      "answer": "Cape Town (Western Cape)",
+      "fact": "'CA' is South Africa's most famous city prefix, standing for Cape Town."
+    },
+    {
+      "kind": "plate",
+      "code": "BMT 123 M",
+      "theme": "black-white",
+      "answer": "SA National Defence Force (Military)",
+      "fact": "SANDF military vehicles carry the dedicated 'M' registration series."
+    },
+    {
+      "kind": "flag",
+      "emoji": "🇬🇭",
+      "answer": "Ghana",
+      "fact": "Ghana's black star symbolizes African emancipation and inspired its national team name, the Black Stars."
+    },
+    {
+      "kind": "flag",
+      "emoji": "🇪🇬",
+      "answer": "Egypt",
+      "fact": "Features the golden Eagle of Saladin centered on red, white, and black horizontal bands."
+    },
+    {
+      "kind": "flag",
+      "emoji": "🇰🇷",
+      "answer": "South Korea",
+      "fact": "The red-and-blue Taegeuk circle represents cosmic balance, surrounded by four black trigrams."
+    },
+    {
+      "kind": "flag",
+      "emoji": "🇯🇲",
+      "answer": "Jamaica",
+      "fact": "Jamaica's flag is the only national flag in the world that does not contain red, white, or blue."
+    }
+  ],
+  "bluff": [
+    {
+      "prompt": "In 1998, a South African man famously became the first African in space after paying $20 million. His first name was Mark, and his company founded _____.",
+      "answer": "Ubuntu Linux"
+    },
+    {
+      "prompt": "A group of flamingos is officially called a _____.",
+      "answer": "Flamboyance"
+    },
+    {
+      "prompt": "In Switzerland, it is technically illegal to own just one _____ because they get lonely.",
+      "answer": "Guinea pig"
+    },
+    {
+      "prompt": "Before inventing the famous Rubik's Cube, Ernő Rubik originally built it to help his students understand _____.",
+      "answer": "3D geometry"
+    },
+    {
+      "prompt": "The official national animal of Scotland is the _____.",
+      "answer": "Unicorn"
+    },
+    {
+      "prompt": "On the planet Venus, a single day is actually longer than a _____.",
+      "answer": "Year on Venus"
+    },
+    {
+      "prompt": "Bananas are botanically classified as berries, whereas _____ are NOT actually berries.",
+      "answer": "Strawberries"
+    },
+    {
+      "prompt": "In 1932, Australia famously lost a bizarre military operation fought against _____.",
+      "answer": "Emus"
+    },
+    {
+      "prompt": "An octopus has 8 arms, blue blood, and a total of _____ hearts.",
+      "answer": "Three"
+    },
+    {
+      "prompt": "Archaeologists found 3,000-year-old jars of _____ in Egyptian tombs that are still completely safe to eat.",
+      "answer": "Honey"
+    },
+    {
+      "prompt": "South Africa's Vredefort Dome in the Free State is the largest verified _____ on Earth.",
+      "answer": "Meteor impact crater"
+    },
+    {
+      "prompt": "Australian wombats are the only known animals that produce _____ shaped poop.",
+      "answer": "Cube"
+    },
+    {
+      "prompt": "Sharks have existed on Earth longer than _____.",
+      "answer": "Trees"
+    },
+    {
+      "prompt": "An average fluffy white cumulus cloud weighs roughly the same as 100 _____.",
+      "answer": "Elephants"
+    },
+    {
+      "prompt": "Cleopatra lived closer in time to the invention of the _____ than to the building of the Great Pyramid.",
+      "answer": "iPhone"
+    },
+    {
+      "prompt": "Before alarm clocks existed, 'knocker-uppers' in Britain were paid to tap on workers' windows using _____.",
+      "answer": "Pea shooters or long sticks"
+    },
+    {
+      "prompt": "The viral 2025 audio 'Nothing beats a Jet2 holiday' came from a UK travel commercial featuring a song by _____.",
+      "answer": "Jess Glynne"
+    },
+    {
+      "prompt": "In 2026 TikTok slang, calling something '_____' became shorthand for calling it cheap, generic, or inauthentic.",
+      "answer": "Polyester"
+    },
+    {
+      "prompt": "In the 2025 'Italian Brainrot' TikTok trend, the AI shark wearing blue Nike sneakers is called _____.",
+      "answer": "Tralalero Tralala"
+    },
+    {
+      "prompt": "The viral 2026 TikTok warning phrase 'The _____ are getting louder' means something bad or inevitable is coming.",
+      "answer": "Saxophones"
+    }
+  ],
+  "chameleon": [
+    {
+      "category": "South African Food",
+      "words": [
+        "Boerewors",
+        "Chakalaka",
+        "Bunny Chow",
+        "Biltong",
+        "Pap",
+        "Vetkoek",
+        "Koeksister",
+        "Malva Pudding",
+        "Bobotie",
+        "Braaibroodjie",
+        "Samp & Beans",
+        "Snoek",
+        "Potjiekos",
+        "Gatsby",
+        "Kota",
+        "Magwinya"
+      ]
+    },
+    {
+      "category": "Mzansi Places",
+      "words": [
+        "Table Mountain",
+        "Kruger Park",
+        "Soweto",
+        "Sandton",
+        "Durban",
+        "Cape Point",
+        "Robben Island",
+        "Sun City",
+        "Drakensberg",
+        "Garden Route",
+        "Pretoria",
+        "Gold Reef City",
+        "uShaka Marine",
+        "Cradle of Humankind",
+        "Blyde Canyon",
+        "Kalahari"
+      ]
+    },
+    {
+      "category": "Everyday Tech & Apps",
+      "words": [
+        "WhatsApp",
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "Netflix",
+        "Spotify",
+        "Google Maps",
+        "Uber",
+        "PlayStation",
+        "iPhone",
+        "Wi-Fi",
+        "Power Bank",
+        "Bluetooth",
+        "QR Code",
+        "Smart TV",
+        "Drone"
+      ]
+    },
+    {
+      "category": "Sports & Games",
+      "words": [
+        "Rugby",
+        "Soccer",
+        "Cricket",
+        "Tennis",
+        "Chess",
+        "Netball",
+        "Athletics",
+        "Boxing",
+        "Formula 1",
+        "Basketball",
+        "Golf",
+        "Swimming",
+        "Monopoly",
+        "30 Seconds",
+        "UNO",
+        "FIFA"
+      ]
+    },
+    {
+      "category": "African Wildlife",
+      "words": [
+        "Lion",
+        "Elephant",
+        "Rhino",
+        "Leopard",
+        "Buffalo",
+        "Cheetah",
+        "Giraffe",
+        "Zebra",
+        "Hippo",
+        "Crocodile",
+        "Meerkat",
+        "Penguin",
+        "Springbok",
+        "Baboon",
+        "Hyena",
+        "Ostrich"
+      ]
+    },
+    {
+      "category": "Music Genres",
+      "words": [
+        "Amapiano",
+        "Gqom",
+        "Kwaito",
+        "Gospel",
+        "Maskandi",
+        "Afro-Pop",
+        "Hip-Hop",
+        "R&B",
+        "House",
+        "Jazz",
+        "Reggae",
+        "Rock",
+        "Pop",
+        "Classical",
+        "Afrobeats",
+        "Acoustic"
+      ]
+    },
+    {
+      "category": "SA Slang & Vibes",
+      "words": [
+        "Eish",
+        "Sharp",
+        "Howzit",
+        "Lekker",
+        "Yoh",
+        "Shame",
+        "Now-Now",
+        "Just-Now",
+        "Bru",
+        "Chommie",
+        "Mzansi",
+        "Grootman",
+        "Jol",
+        "Siyavaya",
+        "Hectic",
+        "Wena"
+      ]
+    },
+    {
+      "category": "School & Uni Subjects",
+      "words": [
+        "Maths",
+        "Physics",
+        "Computer Science",
+        "History",
+        "Geography",
+        "Accounting",
+        "Life Sciences",
+        "English",
+        "isiZulu",
+        "Economics",
+        "Art",
+        "Music",
+        "Law",
+        "Psychology",
+        "Chemistry",
+        "Statistics"
+      ]
+    },
+    {
+      "category": "Fast Food & Spots",
+      "words": [
+        "Nando's",
+        "KFC",
+        "McDonald's",
+        "Steers",
+        "Chicken Licken",
+        "Debonairs",
+        "Roman's Pizza",
+        "Wimpy",
+        "Spur",
+        "Rocomamas",
+        "Galito's",
+        "Burger King",
+        "Pedros",
+        "Mugg & Bean",
+        "Kauai",
+        "Ocean Basket"
+      ]
+    },
+    {
+      "category": "Movies & Series",
+      "words": [
+        "Lion King",
+        "Black Panther",
+        "Squid Game",
+        "Money Heist",
+        "Stranger Things",
+        "Avatar",
+        "Titanic",
+        "Shrek",
+        "Spider-Man",
+        "Fast & Furious",
+        "Frozen",
+        "Skeem Saam",
+        "Blood & Water",
+        "Tsotsi",
+        "Harry Potter",
+        "Toy Story"
+      ]
+    },
+    {
+      "category": "TikTok Memes & Trends",
+      "words": [
+        "6-7",
+        "Jet2 Holiday",
+        "Chill Guy",
+        "Chicken Jockey",
+        "Suspect Challenge",
+        "Italian Brainrot",
+        "100 Men vs Gorilla",
+        "Coldplay Kiss Cam",
+        "Group 7",
+        "Wabi-Sabi",
+        "My Shayla",
+        "Great Lock-In",
+        "Boy Man Kebab",
+        "Xigubu Dance",
+        "GRWM",
+        "Storytime"
+      ]
+    },
+    {
+      "category": "TikTok Slang Dictionary",
+      "words": [
+        "Cortisol Spike",
+        "Mogging",
+        "Looksmaxxing",
+        "Polyester",
+        "That's So AI",
+        "Lowkenuinely",
+        "Clock It",
+        "I Know Ball",
+        "Flow State",
+        "7×7=49",
+        "Mbappé Special",
+        "Quiet on the Creek",
+        "Nonchalant",
+        "Delulu",
+        "Rizz",
+        "Aura"
+      ]
+    }
+  ],
+  "herd": [
+    "What is the #1 best Simba chips flavour in South Africa?",
+    "Name the most essential item at a Sunday family braai.",
+    "Which South African city has the best December holiday vibe?",
+    "What is the best time of day to go to sleep on a weekend?",
+    "Name a pizza topping almost everyone agrees on.",
+    "What is the first thing you buy when your salary or allowance lands?",
+    "Name a superpower everyone secretly wishes they had.",
+    "Which fast-food spot has the best fried chicken in Mzansi?",
+    "Name a movie everyone has seen at least twice.",
+    "What is the worst household chore to get stuck doing?",
+    "What is the #1 greatest South African party anthem of all time?",
+    "What is the most annoying thing drivers do on South African roads?",
+    "What is the best ice-cream flavour?",
+    "If you could only keep ONE app on your phone forever, which one is it?",
+    "What is the best day of the week?",
+    "Which South African holiday destination is the ultimate flex?",
+    "What is the #1 best street food in Mzansi?",
+    "Which celebrity (dead or alive) would you invite to Sunday braai?",
+    "Who wins in a fair fight: 100 average men or 1 silverback gorilla?",
+    "What is the #1 most unforgettable TikTok sound or meme of all time?",
+    "Which TikTok slang word are you MOST tired of hearing in real life?",
+    "What is the #1 best South African TikTok dance challenge ever?",
+    "What kind of TikTok video makes you scroll past in less than ONE second?"
+  ]
+}

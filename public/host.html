@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Remote — Family TV Trivia</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap");
+
+    :root {
+      --ink: #1b1035;
+      --ink-soft: #3f2b6d;
+      --bg-top: #4c1d95;
+      --bg-mid: #311068;
+      --bg-bot: #1a0b3b;
+      --card-light: #fffdf5;
+      --yellow: #ffd93d;
+      --yellow-deep: #f59e0b;
+      --blue: #38bdf8;
+      --blue-deep: #2563eb;
+      --green: #4ade80;
+      --green-deep: #16a34a;
+      --pink: #ff5c8a;
+      --red: #ff4757;
+      --red-deep: #c81e32;
+      --muted: #d8c8ff;
+      --outline: 3px solid var(--ink);
+      --shadow-sm: 0 4px 0 var(--ink);
+      --shadow-md: 0 6px 0 var(--ink);
+      --gloss: inset 0 4px 0 rgba(255, 255, 255, 0.36);
+      --font-display: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+      --font-body: "Nunito", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg-bot);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      background-size: 24px 24px, 100% 100%;
+      background-attachment: fixed;
+      color: #ffffff;
+      font-family: var(--font-body);
+      padding: 0.9rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0.5rem;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(180deg, #5b21b6 0%, #3b1c7a 100%);
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md), var(--gloss);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--yellow);
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 0 var(--ink);
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 0.2rem;
+      padding: 0.12rem 0.6rem;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--green);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+    }
+
+    .status.reconnecting {
+      background: var(--yellow);
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #4b2394 0%, #2e1363 100%);
+      border: 4px solid var(--ink);
+      border-radius: 22px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-md), inset 0 5px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .card-live {
+      border: 4px solid var(--yellow);
+      outline: 3px solid var(--ink);
+    }
+
+    h2 {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .muted-note {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .answer-secret {
+      background: var(--card-light);
+      color: var(--ink);
+      border: var(--outline);
+      border-left: 10px solid var(--green-deep);
+      border-radius: 16px;
+      padding: 0.75rem 0.9rem;
+      margin: 0.6rem 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .answer-secret span {
+      display: inline-block;
+      background: var(--green-deep);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+    }
+
+    .answer-secret strong {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      display: block;
+      margin-top: 0.3rem;
+    }
+
+    .answer-secret small,
+    .answer-secret div {
+      display: block;
+      color: var(--ink-soft);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-top: 0.2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 0.55rem;
+    }
+
+    button {
+      font-family: var(--font-display);
+      padding: 0.7rem 0.65rem;
+      border-radius: 14px;
+      border: var(--outline);
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #e9e2ff 100%);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm), var(--gloss);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    }
+
+    button:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffe45e 0%, var(--yellow-deep) 100%);
+      color: var(--ink);
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #ff6b81 0%, var(--red-deep) 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 0 rgba(27, 16, 53, 0.55);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 0 rgba(27, 16, 53, 0.55);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, var(--green) 0%, var(--green-deep) 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 0 rgba(27, 16, 53, 0.55);
+    }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #ff7eb3 0%, #db2777 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 0 rgba(27, 16, 53, 0.55);
+    }
+
+    .feud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--card-light);
+      color: var(--ink);
+      border: var(--outline);
+      padding: 0.5rem 0.75rem;
+      border-radius: 14px;
+      margin-bottom: 0.45rem;
+      font-weight: 900;
+      font-size: 0.92rem;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .feud-row.revealed {
+      opacity: 0.48;
+      background: #e2e8f0;
+    }
+
+    .feud-row button {
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .team-scores-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .team-score-card {
+      background: var(--card-light);
+      color: var(--ink);
+      border: var(--outline);
+      border-left: 11px solid var(--team-color, var(--blue));
+      border-radius: 16px;
+      padding: 0.7rem 0.85rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .team-score-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+    }
+
+    .team-score-badge {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.1rem 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .score-btn-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+    }
+
+    .score-btn-row button {
+      padding: 0.5rem 0.25rem;
+      font-size: 0.84rem;
+      border-radius: 11px;
+    }
+
+    .buzzer-alert-pill {
+      background: linear-gradient(180deg, #ffe45e, var(--yellow-deep));
+      color: var(--ink);
+      border: var(--outline);
+      border-radius: 14px;
+      padding: 0.6rem 0.85rem;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-display);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .live-question {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 0.65rem;
+      text-shadow: 0 2px 0 var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>HOST REMOTE</strong>
+      <div class="status" id="sync-status">Connecting...</div>
+    </div>
+    <div class="header-btns">
+      <button class="btn-red" onclick="send('BUZZER_RESET')">Unlock Buzzers</button>
+      <button class="btn-cyan" onclick="send('NAV_HUB')">TV: Hub</button>
+    </div>
+  </header>
+
+  <div class="card" id="live-panel">
+    <h2>Live Round (Host Eyes Only)</h2>
+    <p style="color:var(--muted)">Launch any game below to see secret answers and live controls here.</p>
+  </div>
+
+  <div class="card">
+    <h2>Score Adjustments</h2>
+    <div id="team-scores" style="display:flex;flex-direction:column;gap:0.6rem"></div>
+  </div>
+  <div class="card">
+    <h2>Launch Classic Games</h2>
+    <div class="grid">
+      <button onclick="send('LAUNCH_GAME', { game: 'feud' })">Family Feud</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'brands' })">Brands</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'landmarks' })">Landmarks</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'lyrics' })">SA Lyrics</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'gk' })">Gen Knowledge</button>
+      <button class="btn-gold" onclick="send('SHOW_PODIUM')">Winner Podium</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Launch Party &amp; Phone Games</h2>
+    <div class="grid">
+      <button onclick="send('LAUNCH_GAME', { game: 'thirty-seconds' })">30 Seconds</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'emoji-movies' })">Emoji Movies</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'higher-lower' })">Higher or Lower</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'flags-plates' })">Flags &amp; Plates</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'bluff' })">Bluff the Family</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'chameleon' })">The Chameleon</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'herd' })">Herd Mentality</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'color-clash' })">Color Clash</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Launch Mzansi Dance Games</h2>
+    <div class="grid">
+      <button class="btn-gold" onclick="send('LAUNCH_GAME', { game: 'groove-check' })">Groove Check</button>
+      <button class="btn-cyan" onclick="send('LAUNCH_GAME', { game: 'step-charades' })">Step Charades</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Launch Chaos, 2K &amp; Solo Spotlight Games</h2>
+    <div class="grid">
+      <button onclick="send('LAUNCH_GAME', { game: 'fetch-sprint' })">FETCH! Sprint</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'mic-drop' })">MIC DROP Sing</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'rage-bait' })">Rage Bait Court</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'number-panic' })">Number Panic</button>
+      <button onclick="send('LAUNCH_GAME', { game: 'brain-cell' })">Brain Cell (2K)</button>
+      <button class="btn-cyan" onclick="send('LAUNCH_GAME', { game: 'vibe-check' })">Vibe Check</button>
+    </div>
+  </div>
+
+  <script>
+    let socket = null;
+    let latestState = null;
+    const statusEl = document.getElementById("sync-status");
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function connectHost() {
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      socket = new WebSocket(`${proto}://${location.host}`);
+
+      socket.onopen = () => {
+        statusEl.textContent = "Connected to TV Screen";
+        statusEl.style.color = "var(--green)";
+        send("REQUEST_SYNC");
+      };
+
+      socket.onclose = () => {
+        statusEl.textContent = "Reconnecting...";
+        statusEl.style.color = "var(--gold)";
+        setTimeout(connectHost, 2000);
+      };
+
+      socket.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data);
+          if (msg.type === "STATE_SYNC") {
+            latestState = msg.payload;
+            renderHostUI();
+          }
+        } catch {}
+      };
+    }
+
+    function send(type, payload = {}) {
+      if (socket && socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ type, payload }));
+      }
+    }
+
+    function renderHostUI() {
+      if (!latestState) return;
+      const { activeScreen, teams, context } = latestState;
+
+      // Team quick-award buttons
+      document.getElementById("team-scores").innerHTML = teams.map(t => `
+        <div class="team-score-card" style="--team-color:${escapeHTML(t.color)}">
+          <div class="team-score-top">
+            <span>${escapeHTML(t.name)}</span>
+            <span>${Number(t.score) || 0} PTS</span>
+          </div>
+          <div class="score-btn-row">
+            <button class="btn-minus" onclick="send('AWARD_POINTS', { teamId: ${Number(t.id)}, points: -50 })">-50</button>
+            <button onclick="send('AWARD_POINTS', { teamId: ${Number(t.id)}, points: 50 })">+50</button>
+            <button onclick="send('AWARD_POINTS', { teamId: ${Number(t.id)}, points: 100 })">+100</button>
+            <button class="btn-gold" onclick="send('AWARD_POINTS', { teamId: ${Number(t.id)}, points: 150 })">+150</button>
+          </div>
+        </div>
+      `).join("");
+
+      const panel = document.getElementById("live-panel");
+
+      if (activeScreen === "screen-instructions") {
+        panel.innerHTML = `
+          <h2>Instructions Screen on TV</h2>
+          <p style="margin-bottom:0.75rem;color:var(--muted)">Players are reading the rules for <strong>${escapeHTML(context?.title || "the game")}</strong>.</p>
+          <button class="btn-gold" style="width:100%" onclick="send('INST_START')">Start Game on TV &rarr;</button>`;
+      } else if (activeScreen === "screen-feud" && context) {
+        panel.innerHTML = `
+          <h2>Family Feud — Round ${context.roundNum} (Pot: ${context.pot})</h2>
+          <p style="margin-bottom:0.65rem;font-weight:700">${context.question}</p>
+          ${context.answers.map((a, i) => `
+            <div class="feud-row ${context.revealed.includes(i) ? "revealed" : ""}">
+              <span>${i + 1}. ${a.text} (${a.points})</span>
+              <button class="btn-gold" onclick="send('FEUD_REVEAL', { idx: ${i} })">Flip</button>
+            </div>
+          `).join("")}
+          <div class="grid" style="margin-top:0.75rem">
+            <button class="btn-red" onclick="send('FEUD_STRIKE')">Strike (X)</button>
+            <button onclick="send('FEUD_NEXT')">Next Round &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-brands" && context) {
+        panel.innerHTML = `
+          <h2>Guess the Brand — ${context.region}</h2>
+          <div class="answer-secret"><span>SECRET ANSWER</span><strong>${context.name}</strong><small>${context.fact}</small></div>
+          <div class="grid">
+            <button onclick="send('BRAND_TIMER')">Start 20s</button>
+            <button class="btn-gold" onclick="send('BRAND_REVEAL')">Reveal</button>
+            <button onclick="send('BRAND_NEXT')">Next &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-landmarks" && context) {
+        panel.innerHTML = `
+          <h2>World Landmarks — ${context.continent}</h2>
+          <div class="answer-secret"><span>SECRET ANSWER</span><strong>${context.name}</strong><span>${context.location}</span></div>
+          <div class="grid">
+            <button onclick="send('LANDMARK_TIMER')">Start 25s</button>
+            <button class="btn-gold" onclick="send('LANDMARK_REVEAL')">Reveal</button>
+            <button onclick="send('LANDMARK_NEXT')">Next &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-lyrics" && context) {
+        panel.innerHTML = `
+          <h2>SA Lyrics — ${context.title}</h2>
+          <p>${context.prompt}</p>
+          <div class="answer-secret"><span>MISSING LINE</span><strong>${context.answer}</strong></div>
+          <div class="grid">
+            <button class="btn-gold" onclick="send('LYRICS_REVEAL')">Reveal Line</button>
+            <button onclick="send('LYRICS_NEXT')">Next Track &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-thirty-seconds" && context) {
+        panel.innerHTML = `
+          <h2>30 Seconds — ${context.category}</h2>
+          <div class="answer-secret"><span>CARD WORDS</span><strong>${context.items.join(" • ")}</strong></div>
+          <div class="grid">
+            <button class="btn-gold" onclick="send('TS_TIMER')">Start 30s</button>
+            <button onclick="send('TS_BLUR')">Blur / Unblur</button>
+            <button onclick="send('TS_NEXT')">Next Card &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-emoji-movies" && context) {
+        panel.innerHTML = `
+          <h2>Emoji Movies — ${context.type}</h2>
+          <div class="answer-secret"><span>SECRET TITLE</span><strong>${context.answer}</strong><small>Clue: ${context.clue}</small></div>
+          <div class="grid">
+            <button onclick="send('EMOJI_CLUE')">Show Clue</button>
+            <button class="btn-gold" onclick="send('EMOJI_REVEAL')">Reveal Title</button>
+            <button onclick="send('EMOJI_NEXT')">Next &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-higher-lower" && context) {
+        panel.innerHTML = `
+          <h2>Higher or Lower — ${context.metric}</h2>
+          <div class="answer-secret">
+            <span>SECRET STAT</span>
+            <strong>${context.b.name}: ${context.b.display}</strong>
+            <small>Item A: ${context.a.name} (${context.a.display})</small>
+          </div>
+          <div class="grid">
+            <button class="btn-gold" onclick="send('HL_REVEAL')">Reveal Stat</button>
+            <button onclick="send('HL_NEXT')">Next Matchup &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-flags-plates" && context) {
+        panel.innerHTML = `
+          <h2>Flags &amp; SA Plates</h2>
+          <div class="answer-secret"><span>SECRET ANSWER</span><strong>${context.answer}</strong><small>${context.fact}</small></div>
+          <div class="grid">
+            <button class="btn-gold" onclick="send('FP_REVEAL')">Reveal</button>
+            <button onclick="send('FP_NEXT')">Next &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-bluff" && context) {
+        panel.innerHTML = `
+          <h2>Bluff the Family</h2>
+          <div class="answer-secret"><span>REAL TRUTH</span><strong>${escapeHTML(context.answer)}</strong></div>
+          <div class="answer-secret"><span>FAKE ANSWERS (${(context.submissions || []).length})</span>
+            ${(context.submissions || []).map(item => `<div>${escapeHTML(item.sender)}: ${escapeHTML(item.text)}</div>`).join("")}
+            <small>Votes received: ${Number(context.votes) || 0}</small>
+          </div>
+          <div class="grid">
+            <button class="btn-cyan" onclick="send('BLUFF_VOTE')">Open Voting</button>
+            <button class="btn-gold" onclick="send('BLUFF_REVEAL')">Reveal Truth</button>
+            <button onclick="send('BLUFF_NEXT')">Next Fact &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-chameleon" && context) {
+        panel.innerHTML = `
+          <h2>The Chameleon — ${escapeHTML(context.category)}</h2>
+          <div class="answer-secret"><span>SECRET WORD</span><strong>${escapeHTML(context.secretWord || "Tap Deal Roles")}</strong></div>
+          <div class="answer-secret">
+            <span>VOTES RECEIVED (${Number(context.votes?.voteCount) || 0}/${Number(context.votes?.playerCount) || 0})</span>
+            ${(context.votes?.tally || []).map(item => `<div>${escapeHTML(item.label)}: ${Number(item.votes) || 0}</div>`).join("")}
+          </div>
+          ${context.result ? `<div class="answer-secret"><span>CHAMELEON — ${context.result.caught ? "CAUGHT" : "NOT CAUGHT"}</span><strong>${escapeHTML(context.result.imposterName)}</strong></div>` : ""}
+          <div class="grid">
+            <button class="btn-gold" onclick="send('CHAM_DEAL')">Deal Secret Roles</button>
+            <button onclick="send('CHAM_VOTE')">Open Player Vote</button>
+            <button onclick="send('CHAM_REVEAL')">Reveal Chameleon &amp; Word</button>
+            <button onclick="send('CHAM_NEXT')">Next Grid &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-herd" && context) {
+        panel.innerHTML = `
+          <h2>Herd Mentality</h2>
+          <p style="margin-bottom:0.75rem;font-weight:700">${escapeHTML(context.prompt)}</p>
+          <div class="answer-secret"><span>PHONE ANSWERS (${(context.submissions || []).length})</span>
+            ${(context.submissions || []).map(item => `<div>${escapeHTML(item.sender)}: ${escapeHTML(item.text)}</div>`).join("")}
+          </div>
+          <div class="grid">
+            <button class="btn-gold" onclick="send('HERD_REVEAL')">Reveal Herd</button>
+            <button onclick="send('HERD_NEXT')">Next Prompt &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-color-clash") {
+        panel.innerHTML = `
+          <h2>Color Clash Reflex Sprint</h2>
+          <p style="margin-bottom:0.75rem;color:var(--muted)">Target Ink Color: <strong style="color:var(--gold)">${escapeHTML(context?.targetColor || "Waiting")}</strong></p>
+          <button class="btn-gold" style="width:100%" onclick="send('CC_FLASH')">Flash Next Color!</button>`;
+      } else if (activeScreen === "screen-fetch-sprint" && context) {
+        const runners = (context.targets || []).map(p => `${p.playerName} (${p.teamName})`).join(" vs. ");
+        panel.innerHTML = `
+          <h2>FETCH! Sprint — ${escapeHTML(runners)}</h2>
+          <div class="answer-secret"><span>ITEM TO GRAB</span><strong>${escapeHTML(context.item)}</strong><small>${escapeHTML(context.twist)}</small></div>
+          <div class="grid">
+            <button onclick="send('FETCH_SPIN')">Spin Runners</button>
+            <button class="btn-gold" onclick="send('FETCH_TIMER')">Start 20s</button>
+            <button onclick="send('FETCH_PREV')">&larr; Previous</button>
+            <button onclick="send('FETCH_NEXT')">Next &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-mic-drop" && context) {
+        const duelists = (context.targets || []).map(p => p.playerName).join(" vs. ");
+        panel.innerHTML = `
+          <h2>MIC DROP — ${escapeHTML(duelists)}</h2>
+          <div class="answer-secret"><span>TRIGGER WORD</span><strong>${escapeHTML(context.word)}</strong><small>${escapeHTML(context.vibe)} — ${escapeHTML(context.example)}</small></div>
+          <div class="grid">
+            <button onclick="send('MIC_SPIN')">Spin Duelists</button>
+            <button class="btn-gold" onclick="send('MIC_TIMER')">Pass 12s Bomb</button>
+            <button onclick="send('MIC_PREV')">&larr; Previous</button>
+            <button onclick="send('MIC_NEXT')">Next Word &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-rage-bait" && context) {
+        const duo = (context.targets || []).map(p => p.playerName).join(" vs. ");
+        panel.innerHTML = `
+          <h2>Rage Bait Court — ${escapeHTML(duo)}</h2>
+          <div class="answer-secret"><span>${escapeHTML(context.role)}</span><strong>${escapeHTML(context.take)}</strong></div>
+          <div class="grid">
+            <button onclick="send('RAGE_SPIN')">Spin Hot Seat</button>
+            <button class="btn-gold" onclick="send('RAGE_TIMER')">Start 30s</button>
+            <button onclick="send('RAGE_PREV')">&larr; Previous</button>
+            <button onclick="send('RAGE_NEXT')">Next Take &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-number-panic" && context) {
+        const solo = (context.targets || [])[0]?.playerName || "Solo Player";
+        panel.innerHTML = `
+          <h2>Number Panic — Hot Seat: ${escapeHTML(solo)}</h2>
+          <div class="answer-secret"><span>SECRET ANSWER</span><strong>${escapeHTML(context.answer)}</strong><small>${escapeHTML(context.explain)}</small></div>
+          <div class="grid">
+            <button onclick="send('NUM_SPIN')">Spin Player</button>
+            <button onclick="send('NUM_TIMER')">Start 10s</button>
+            <button class="btn-gold" onclick="send('NUM_REVEAL')">Reveal</button>
+            <button onclick="send('NUM_PREV')">&larr; Previous</button>
+            <button onclick="send('NUM_NEXT')">Next &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-brain-cell" && context) {
+        const solo = (context.targets || [])[0]?.playerName || "Solo Player";
+        panel.innerHTML = `
+          <h2>Brain Cell — Solo: ${escapeHTML(solo)}</h2>
+          <div class="answer-secret"><span>ANSWER</span><strong>${escapeHTML(context.answer)}</strong><small>${escapeHTML(context.explain)}</small></div>
+          <div class="grid">
+            <button onclick="send('BRAIN_SPIN')">Spin Player</button>
+            <button onclick="send('BRAIN_RISK')">Toggle Double Risk</button>
+            <button class="btn-gold" onclick="send('BRAIN_REVEAL')">Reveal</button>
+            <button class="btn-red" onclick="send('BRAIN_FAIL')">Fail Risk (-100)</button>
+            <button onclick="send('BRAIN_PREV')">&larr; Previous</button>
+            <button onclick="send('BRAIN_NEXT')">Next &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-vibe-check" && context) {
+        const pair = (context.targets || []).map(p => `${p.playerName} (${p.teamName})`).join(" + ");
+        panel.innerHTML = `
+          <h2>Vibe Check — ${escapeHTML(pair)}</h2>
+          <div class="answer-secret"><span>${escapeHTML(context.mission)}</span><strong>${escapeHTML(context.prompt)}</strong></div>
+          <div class="grid">
+            <button onclick="send('VIBE_SPIN')">Pair Rivals</button>
+            <button onclick="send('VIBE_TIMER')">Start 25s</button>
+            <button class="btn-gold" onclick="send('VIBE_BOTH')">Both Win (+100)</button>
+            <button onclick="send('VIBE_PREV')">&larr; Previous</button>
+            <button onclick="send('VIBE_NEXT')">Next &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-groove-check" && context) {
+        const dancers = (context.targets || []).map(p => `${p.playerName} (${p.teamName})`).join(" vs. ");
+        panel.innerHTML = `
+          <h2>Groove Check — ${escapeHTML(dancers)}</h2>
+          <div class="answer-secret">
+            <span>${escapeHTML(context.era)}</span>
+            <strong>${escapeHTML(context.move)}</strong>
+            <small>${escapeHTML(context.twist)}</small>
+          </div>
+          <div class="grid">
+            <button onclick="send('DANCE_SPIN')">Spin Dancers</button>
+            <button class="btn-cyan" onclick="send('DANCE_CYPHER')">Whole Family!</button>
+            <button class="btn-gold" onclick="send('DANCE_BATTLE')">Drop Beat 20s</button>
+            <button class="btn-red" onclick="send('DANCE_FREEZE')">FREEZE!</button>
+            <button onclick="send('DANCE_BEAT')">Beat On/Off</button>
+            <button onclick="send('DANCE_PREV')">&larr; Previous Move</button>
+            <button onclick="send('DANCE_NEXT')">Next Move &rarr;</button>
+          </div>`;
+      } else if (activeScreen === "screen-step-charades" && context) {
+        const dancer = (context.targets || [])[0]?.playerName || "Solo Dancer";
+        panel.innerHTML = `
+          <h2>Step Charades — Dancer: ${escapeHTML(dancer)}</h2>
+          <div class="answer-secret">
+            <span>SECRET DANCE (HOST EYES)</span>
+            <strong>${escapeHTML(context.move)}</strong>
+            <small>${escapeHTML(context.hint)}</small>
+          </div>
+          <div class="grid">
+            <button onclick="send('CHARADE_SPIN')">Spin Dancer</button>
+            <button onclick="send('CHARADE_HIDE')">Blur / Show</button>
+            <button class="btn-gold" onclick="send('CHARADE_START')">Hide &amp; 20s Beat</button>
+            <button class="btn-red" onclick="send('CHARADE_STOP')">Stop Beat</button>
+            <button onclick="send('CHARADE_PREV')">&larr; Previous Dance</button>
+            <button onclick="send('CHARADE_NEXT')">Next Dance &rarr;</button>
+          </div>`;
+      } else {
+        panel.innerHTML = `
+          <h2>TV Screen: ${escapeHTML(activeScreen.replace("screen-", "").toUpperCase())}</h2>
+          <p style="color:var(--muted)">Pick any game below to launch it on the TV.</p>`;
+      }
+    }
+
+    connectHost();
+  </script>
+</body>
+</html>

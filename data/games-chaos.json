@@ -1,0 +1,856 @@
+{
+  "instructions": {
+    "fetch-sprint": {
+      "title": "FETCH! (House Sprint)",
+      "mode": "Physical Chaos • Solo Duel",
+      "host": [
+        "Click 'Spin Runners' to pick ONE individual from each team to compete.",
+        "Read the item challenge aloud and hit 'Start 20s Sprint!' immediately.",
+        "Judge who returns to the TV/Host first with a valid item—award +150 pts to the winner (or dock -50 for cheating!)."
+      ],
+      "players": [
+        "Wait for the TV to call YOUR name—only the targeted individuals may leave their seats!",
+        "Sprint through the house (safely—no breaking furniture!) to grab the exact item shown.",
+        "First runner back in front of the Host wins +150 points for their team!"
+      ]
+    },
+    "mic-drop": {
+      "title": "MIC DROP: 2K Sing-Off",
+      "mode": "Singing Duel • 12s Bomb",
+      "host": [
+        "Click 'Spin Duelists' to put two rival individuals head-to-head.",
+        "Hit 'Start 12s Bomb'—each time a player sings a real lyric containing the trigger word, tap 'Reset 12s (Pass Mic)' for the next player.",
+        "No repeating songs! When the bomb goes off, award +150 pts to the last survivor."
+      ],
+      "players": [
+        "When the word flashes, belt out a REAL song lyric containing that word (Amapiano, Afro-pop, R&B, Hip-Hop, Gospel, or TikTok hits).",
+        "Speaking the word doesn't count—you MUST sing at least one full line!",
+        "Keep passing the mic back and forth before the 12-second bomb explodes!"
+      ]
+    },
+    "rage-bait": {
+      "title": "RAGE BAIT COURT",
+      "mode": "Hot Takes • Solo Hot Seat",
+      "host": [
+        "Click 'Spin Hot Seat' to pick a Defender and a Cross-Examiner from rival teams.",
+        "The Defender MUST argue IN FAVOUR of the toxic/unpopular take on screen for 30 seconds—even if they personally hate it.",
+        "Hit 'Start 30s Court' and let the room vote! Award +150 pts for the best defense (or +50 Rage Bonus if they make someone genuinely yell)."
+      ],
+      "players": [
+        "Defender: Sell the unpopular take with 100% confidence for 30 seconds without breaking character!",
+        "Cross-Examiner: Interrupt with one brutal counter-question to rattle them.",
+        "Everyone else: Judge whether the Defender cooked or got cooked!"
+      ]
+    },
+    "number-panic": {
+      "title": "NUMBER PANIC",
+      "mode": "Numbers & Math • Pressure Round",
+      "host": [
+        "Click 'Spin Hot Seat' to target ONE player for Math Panic rounds (or let whole teams guess on Estimation rounds).",
+        "During Mental Math rounds, allow the opposing team to shout random wrong numbers to distract the player!",
+        "Hit 'Start 10s Clock', reveal the exact number, and award +150 pts."
+      ],
+      "players": [
+        "MATH PANIC: Only the targeted individual may answer in 10 seconds—no calculators, and rivals CAN shout fake numbers to throw you off!",
+        "CLOSEST NUMBER: Lock in your team's best numerical estimate before the reveal—closest wins +150 pts!"
+      ]
+    },
+    "brain-cell": {
+      "title": "BRAIN ROT vs. BRAIN CELL",
+      "mode": "2K Meets Education • Solo Risk",
+      "host": [
+        "Click 'Spin Solo Player' to pick who must answer for their team.",
+        "Before revealing the answer, ask if they want to 'LOCK DOUBLE RISK' (+250 if right, -100 if wrong—teammates may advise, but the individual decides!).",
+        "Reveal the educational breakdown and apply the points."
+      ],
+      "players": [
+        "Real finance, tech, science, and Mzansi knowledge—served in 2K language.",
+        "The targeted individual has final say: play it safe (+150 pts) or trigger DOUBLE RISK (+250 / -100 pts) while your team screams advice!"
+      ]
+    },
+    "vibe-check": {
+      "title": "VIBE CHECK: Make a Friend",
+      "mode": "Cross-Team Alliance • Bonding",
+      "host": [
+        "Click 'Pair Two Rivals' to randomly match TWO individuals from DIFFERENT teams.",
+        "Read their bonding challenge aloud and hit 'Start 25s Timer' if timed.",
+        "If the pair pulls it off together, click 'Alliance Success (+100 to BOTH Teams)'!"
+      ],
+      "players": [
+        "Forget team rivalry for 30 seconds—you've been paired with an opponent!",
+        "Complete the rapid bonding challenge together to prove you're locked in.",
+        "If you succeed as a duo, BOTH of your teams score +100 points!"
+      ]
+    }
+  },
+  "fetchSprint": [
+    {
+      "item": "A LEFT shoe AND a spoon",
+      "twist": "Must be a left shoe—right shoes are disqualified!"
+    },
+    {
+      "item": "Something older than an Ama2000 (pre-2000) OR a physical coin",
+      "twist": "Be ready to prove its age or show the coin!"
+    },
+    {
+      "item": "A phone charger that is NOT yours",
+      "twist": "Must belong to someone else in the house."
+    },
+    {
+      "item": "Two items of the EXACT same color from two different rooms",
+      "twist": "Host judges if the shade matches!"
+    },
+    {
+      "item": "Something with a barcode AND something soft",
+      "twist": "Both hands must be holding them when you return."
+    },
+    {
+      "item": "A kitchen item that does NOT involve eating",
+      "twist": "Foil, dish soap, sponge, dishcloth—be fast!"
+    },
+    {
+      "item": "A piece of clothing turned completely inside-out (and put it on!)",
+      "twist": "You have to be wearing it when you cross the finish line."
+    },
+    {
+      "item": "Something that smells good",
+      "twist": "Host does the sniff test!"
+    },
+    {
+      "item": "A plastic container WITH its matching lid",
+      "twist": "Tupperware chaos—if the lid doesn't snap, it doesn't count!"
+    },
+    {
+      "item": "Something round AND something square",
+      "twist": "Show both clearly to the TV."
+    },
+    {
+      "item": "A book, receipt, or box with at least 4 numbers printed on it",
+      "twist": "Point to the numbers when you get back."
+    },
+    {
+      "item": "Sunglasses or a cap — put them on and strike a pose!",
+      "twist": "First person posing in front of the TV wins."
+    },
+    {
+      "item": "A remote control from ANOTHER room (or a set of keys)",
+      "twist": "Don't take the TV remote currently in use!"
+    },
+    {
+      "item": "Something shiny that shows your reflection",
+      "twist": "Phones don't count—find a real reflective object!"
+    },
+    {
+      "item": "A sock with a pattern or stripes on it",
+      "twist": "Plain black or plain white socks do NOT count!"
+    },
+    {
+      "item": "Something with an expiry date printed on it",
+      "twist": "Bonus respect if it's NOT expired!"
+    },
+    {
+      "item": "A pillow or couch cushion",
+      "twist": "First runner hugging a cushion in front of the TV wins!"
+    },
+    {
+      "item": "Something with a working zipper",
+      "twist": "You must zip it up and down in front of the Host."
+    },
+    {
+      "item": "A mug or cup with writing or a logo on it",
+      "twist": "No glass—plastic or ceramic only so nobody breaks anything!"
+    },
+    {
+      "item": "A belt, scarf, or shoelace",
+      "twist": "Tie it around your wrist before crossing the finish line."
+    },
+    {
+      "item": "Something heavier than a 2-litre bottle",
+      "twist": "Carry it safely—no dropping it on toes!"
+    },
+    {
+      "item": "A pen AND a piece of paper (write your team name on it!)",
+      "twist": "Hand the signed paper to the Host to win."
+    },
+    {
+      "item": "Something 'Wabi-Sabi' (visibly chipped, crooked, or worn-out)",
+      "twist": "You must present it dramatically and explain why its flaw makes it special!"
+    },
+    {
+      "item": "Something that screams 'Polyester' (super generic or cheap-looking)",
+      "twist": "Host judges who brought the most 'Polyester' item!"
+    },
+    {
+      "item": "Any kitchen item — then freeze in the 'Just a Chill Guy' pose!",
+      "twist": "Hands relaxed, calm smirk, zero blinking!"
+    },
+    {
+      "item": "One item for 'The Great Lock-In' (fitness, study, or water bottle)",
+      "twist": "First runner back ready to lock in wins!"
+    }
+  ],
+  "micDrop": [
+    {
+      "word": "WATER",
+      "vibe": "2K / Amapiano / Pop / R&B",
+      "example": "e.g., Tyla 'Water', Drake, Gospel..."
+    },
+    {
+      "word": "MONEY / Rands / Bag",
+      "vibe": "Hip-Hop / Amapiano / Pop",
+      "example": "Any lyric about money, cash, or the bag."
+    },
+    {
+      "word": "LOVE / THANDO",
+      "vibe": "Any Language (English, Zulu, Xhosa, Sotho)",
+      "example": "Endless hits—just don't freeze!"
+    },
+    {
+      "word": "NIGHT / BUSUKU",
+      "vibe": "Party / R&B / House",
+      "example": "Club anthems, Afro-house, or throwbacks."
+    },
+    {
+      "word": "FIRE / MLILO",
+      "vibe": "Amapiano / Gospel / Rock / Pop",
+      "example": "Burn it down—sing at least one full line!"
+    },
+    {
+      "word": "DANCE / JIVA",
+      "vibe": "SA Classics & 2K TikTok Hits",
+      "example": "Pata Pata, Amapiano, or global pop."
+    },
+    {
+      "word": "BABY",
+      "vibe": "R&B / Pop / Bubblegum",
+      "example": "Zero excuses—this word is in 50% of all songs!"
+    },
+    {
+      "word": "HOME / KHAYA",
+      "vibe": "Gospel / Afro-Soul / Pop",
+      "example": "Jerusalema, Brenda Fassie, or ballads."
+    },
+    {
+      "word": "PHONE / CALL",
+      "vibe": "2K Pop / R&B / Hip-Hop",
+      "example": "Hotline Bling, Call Me Maybe, SZA..."
+    },
+    {
+      "word": "HEART / NHLIZIYO",
+      "vibe": "Soul / Gospel / Pop",
+      "example": "Sing with maximum drama!"
+    },
+    {
+      "word": "TIME / SKHATHI",
+      "vibe": "Any Genre",
+      "example": "Bonus respect for Amapiano or classic SA tracks."
+    },
+    {
+      "word": "STOP / WAIT",
+      "vibe": "High-Energy Shout Round",
+      "example": "Belt it out loud!"
+    },
+    {
+      "word": "CRAZY",
+      "vibe": "Pop / R&B / Hip-Hop",
+      "example": "Beyoncé, Gnarls Barkley, Chris Brown..."
+    },
+    {
+      "word": "GOD / NKOSI / JESUS",
+      "vibe": "SA Gospel Choir Moment",
+      "example": "Spirit of Praise, Joyous Celebration, Kirk Franklin..."
+    },
+    {
+      "word": "FRIEND / CHOMMIE",
+      "vibe": "Feel-Good Anthems",
+      "example": "Songs about friendship or loyalty."
+    },
+    {
+      "word": "RUN / GO",
+      "vibe": "Upbeat & Fast",
+      "example": "Don't stop singing until the Host resets the clock!"
+    },
+    {
+      "word": "GHOST / GHOSTING",
+      "vibe": "2K Pop / R&B / Hip-Hop",
+      "example": "Justin Bieber, Ella Mai, or spooky classics."
+    },
+    {
+      "word": "STAY / HLALA",
+      "vibe": "Ballads / Afro-Pop / R&B",
+      "example": "Rihanna, Kid LAROI, or SA soul."
+    },
+    {
+      "word": "DREAM / PHUPHO",
+      "vibe": "Gospel / Pop / Hip-Hop",
+      "example": "Sing a full line with the word dream!"
+    },
+    {
+      "word": "SUN / SUMMER",
+      "vibe": "Feel-Good Holiday Tracks",
+      "example": "Here Comes the Sun, December hits..."
+    },
+    {
+      "word": "CRY / TEARS",
+      "vibe": "Emotional Sing-Off",
+      "example": "Maximum drama required!"
+    },
+    {
+      "word": "PARTY / GROOVE",
+      "vibe": "Club & December Anthems",
+      "example": "Get the room bouncing!"
+    },
+    {
+      "word": "ANGEL / NGELOSI",
+      "vibe": "Gospel / R&B / Pop",
+      "example": "Any genre or language counts."
+    },
+    {
+      "word": "BACK / BUYELA",
+      "vibe": "Throwbacks & 2K Hits",
+      "example": "I Want It That Way, Back in Black, SA classics..."
+    }
+  ],
+  "rageBait": [
+    {
+      "take": "KFC is WAY better than Nando's and people only pretend to like Nando's to sound rich.",
+      "role": "DEFEND KFC SUPREMACY"
+    },
+    {
+      "take": "If you send a WhatsApp voice note longer than 45 seconds, you should be legally blocked.",
+      "role": "DEFEND BANNING LONG VOICE NOTES"
+    },
+    {
+      "take": "People born after 2000 (Ama2000) actually have life harder than older generations did.",
+      "role": "DEFEND THE 2K GENERATION"
+    },
+    {
+      "take": "Read receipts (blue ticks) should be mandatory—hiding them is pure shady behaviour.",
+      "role": "DEFEND MANDATORY BLUE TICKS"
+    },
+    {
+      "take": "Leaving a family gathering without saying goodbye to everyone (the Irish Exit) is actually polite.",
+      "role": "DEFEND SNEAKING OUT EARLY"
+    },
+    {
+      "take": "Pineapple on pizza is elite and people who hate it just follow internet peer pressure.",
+      "role": "DEFEND PINEAPPLE ON PIZZA"
+    },
+    {
+      "take": "Amapiano peaked in 2021–2022 and old-school Kwaito clears it completely.",
+      "role": "DEFEND OLD-SCHOOL KWAITO"
+    },
+    {
+      "take": "If your friend borrows R50 and forgets for 2 weeks, you have the right to expose them in the group chat.",
+      "role": "DEFEND PUBLIC EXPOSURE"
+    },
+    {
+      "take": "Going to the movies alone is 10x better than going with friends or family.",
+      "role": "DEFEND SOLO CINEMA TRIPS"
+    },
+    {
+      "take": "People who arrive 'on time' to a South African party are actually the rude ones.",
+      "role": "DEFEND ARRIVING 2 HOURS LATE"
+    },
+    {
+      "take": "Android is objectively better than iPhone—Apple users are just paying for a green-bubble cult.",
+      "role": "DEFEND ANDROID OVER IPHONE"
+    },
+    {
+      "take": "Sharing food off someone's plate after saying 'I'm not hungry' should count as theft.",
+      "role": "PROSECUTE PLATE THIEVES"
+    },
+    {
+      "take": "School should drop trigonometry and teach taxes, credit scores, and how to cook pap properly.",
+      "role": "DEFEND DROPPING TRIG"
+    },
+    {
+      "take": "You should NEVER lend your car or PlayStation controller to a sibling—no exceptions.",
+      "role": "DEFEND ZERO SHARING"
+    },
+    {
+      "take": "Cold leftover pizza straight from the fridge tastes BETTER than hot fresh pizza.",
+      "role": "DEFEND COLD PIZZA"
+    },
+    {
+      "take": "Replying with just a single 'K' or 👍 is efficient and people who get mad are too sensitive.",
+      "role": "DEFEND DRY TEXTING"
+    },
+    {
+      "take": "People who play TikToks or take calls on speakerphone in public should get an instant R500 fine.",
+      "role": "PROSECUTE SPEAKERPHONE USERS"
+    },
+    {
+      "take": "Watching every movie and series with subtitles ON is the only correct way to watch TV.",
+      "role": "DEFEND SUBTITLES ALWAYS"
+    },
+    {
+      "take": "Tea completely destroys coffee—coffee drinkers are just addicted to bitter bean water.",
+      "role": "DEFEND TEA OVER COFFEE"
+    },
+    {
+      "take": "After age 21, throwing a massive birthday party is cringe—just go for a quiet dinner.",
+      "role": "DEFEND QUIET BIRTHDAYS"
+    },
+    {
+      "take": "Breakfast is the most overrated meal of the day and skipping straight to lunch is superior.",
+      "role": "DEFEND SKIPPING BREAKFAST"
+    },
+    {
+      "take": "If you borrow someone's phone charger and leave the room with it, you're basically a criminal.",
+      "role": "PROSECUTE CHARGER THIEVES"
+    },
+    {
+      "take": "100 average unarmed men would EASILY defeat 1 silverback gorilla—it wouldn't even be close.",
+      "role": "DEFEND TEAM 100 MEN"
+    },
+    {
+      "take": "Anyone still shouting '6-7' in 2026 should immediately have their Wi-Fi password changed.",
+      "role": "BAN '6-7' FOREVER"
+    },
+    {
+      "take": "Throwing popcorn during 'Chicken Jockey' at the cinema was peak culture and staff overreacted.",
+      "role": "DEFEND CINEMA CHAOS"
+    },
+    {
+      "take": "Italian Brainrot memes are actually way funnier than classic 2010s memes.",
+      "role": "DEFEND ITALIAN BRAINROT"
+    },
+    {
+      "take": "People who call everything 'That's so AI' or 'Polyester' are just haters with no personality.",
+      "role": "ROAST THE SLANG POLICE"
+    },
+    {
+      "take": "South African TikTok is objectively the funniest corner of the entire internet—nobody else comes close.",
+      "role": "DEFEND SA TIKTOK SUPREMACY"
+    }
+  ],
+  "numberPanic": [
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "You buy 3 kotas at R45 each and pay with a R200 note. How much change do you get?",
+      "answer": "R65",
+      "explain": "3 × R45 = R135. R200 − R135 = R65."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "How many bones are in the adult human body?",
+      "answer": "206",
+      "explain": "Babies are born with around 270–300 soft bones that fuse into 206 by adulthood."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "What is 15% of R400?",
+      "answer": "R60",
+      "explain": "10% is R40, 5% is R20 → R40 + R20 = R60."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "How many keys are on a standard full-size piano?",
+      "answer": "88",
+      "explain": "52 white keys and 36 black keys across 7+ octaves."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "What is (8 × 7) + 14 − 10?",
+      "answer": "60",
+      "explain": "56 + 14 = 70, minus 10 = 60."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "How many minutes are in one full 24-hour day?",
+      "answer": "1,440",
+      "explain": "24 hours × 60 minutes = 1,440 minutes."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "A R1,200 sneaker pair is 25% off. What is the sale price?",
+      "answer": "R900",
+      "explain": "25% (a quarter) of R1,200 is R300 off → R900."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "In what year was the first iPhone released?",
+      "answer": "2007",
+      "explain": "Steve Jobs unveiled it in January 2007 and it went on sale in June 2007."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "What is 2 to the power of 6 (2⁶)?",
+      "answer": "64",
+      "explain": "2 → 4 → 8 → 16 → 32 → 64."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "What is the approximate speed of light in kilometers per second?",
+      "answer": "300,000 km/s",
+      "explain": "Exact figure: 299,792 km/s — light circles Earth 7.5 times per second!"
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "If 4 friends split a R500 Uber & pizza bill equally, how much does each person pay?",
+      "answer": "R125",
+      "explain": "500 ÷ 4 = R125 each."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "How many provinces does South Africa have?",
+      "answer": "9",
+      "explain": "Gauteng, KZN, Western Cape, Eastern Cape, Limpopo, Mpumalanga, North West, Free State, Northern Cape."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "What is the square root of 144, multiplied by 3?",
+      "answer": "36",
+      "explain": "√144 = 12, and 12 × 3 = 36."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "In what year did TikTok merge with Musical.ly to launch worldwide?",
+      "answer": "2018",
+      "explain": "ByteDance merged Musical.ly into TikTok in August 2018."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "You save R250 every month for 1 full year (no interest). How much do you have?",
+      "answer": "R3,000",
+      "explain": "250 × 12 = R3,000."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "How many players from ONE team are on the field at once in Rugby Union?",
+      "answer": "15",
+      "explain": "8 forwards and 7 backs (compared to 11 in soccer)."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "A restaurant bill is R500 and you leave a 20% tip. What is the TOTAL you pay?",
+      "answer": "R600",
+      "explain": "20% of R500 is R100 → R500 + R100 = R600."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "How many permanent teeth does a typical adult human have (including wisdom teeth)?",
+      "answer": "32",
+      "explain": "Adults have 32 permanent teeth: 8 incisors, 4 canines, 8 premolars, and 12 molars."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "What is (12 × 12) − 44?",
+      "answer": "100",
+      "explain": "12 × 12 = 144, minus 44 = 100."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "How many degrees are inside every triangle?",
+      "answer": "180°",
+      "explain": "The three interior angles of any flat triangle always sum to 180 degrees."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "What is (9 × 9) + 19?",
+      "answer": "100",
+      "explain": "81 + 19 = 100."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "How many meters tall is the Burj Khalifa in Dubai?",
+      "answer": "828 m",
+      "explain": "Standing 828 meters (2,717 ft), it has been the world's tallest building since 2009."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "Three friends split R180 equally, then each adds R15 for a tip. How much does ONE person pay?",
+      "answer": "R75",
+      "explain": "180 ÷ 3 = R60, plus R15 = R75."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "In what year did Nelson Mandela walk free from Victor Verster Prison?",
+      "answer": "1990",
+      "explain": "Mandela was released on 11 February 1990 after 27 years in prison."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "Using 2026 slang '7×7=49' and 2025's '67', what is 49 + 67?",
+      "answer": "116",
+      "explain": "49 + 60 = 109, plus 7 = 116."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "'Nothing beats a Jet2 holiday—save £50 per person!' How much does a group of 9 people save?",
+      "answer": "£450",
+      "explain": "9 × £50 = £450."
+    },
+    {
+      "submode": "CLOSEST NUMBER",
+      "question": "In late December 2026, roughly how many TikTok videos used the trending SA Amapiano sound 'Xigubu'?",
+      "answer": "148,500",
+      "explain": "Around 148.5K videos used 'Xigubu' across South African TikTok in late December 2026."
+    },
+    {
+      "submode": "MATH PANIC (Distract Allowed!)",
+      "question": "100 men show up to fight 1 gorilla, but 28 men chicken out and run home. How many men are left?",
+      "answer": "72",
+      "explain": "100 − 28 = 72 men."
+    }
+  ],
+  "brainCell": [
+    {
+      "tag": "2K FINANCE",
+      "question": "Your friend puts R1,000 in an investment earning 10% COMPOUND interest per year. After 2 years, why do they have R1,210 instead of R1,200?",
+      "answer": "You earn interest on your previous interest (10% of R100 = extra R10).",
+      "explain": "Compound interest is the ultimate 2K wealth hack—time in the market beats timing the market."
+    },
+    {
+      "tag": "AI & TECH",
+      "question": "When an AI chatbot confidently invents a fake fact or nonexistent court case, what is the official tech term for this?",
+      "answer": "Hallucination",
+      "explain": "LLMs predict likely words rather than looking up truth unless grounded with tools or search."
+    },
+    {
+      "tag": "PSYCHOLOGY",
+      "question": "What is the psychological effect where scrolling bad news late at night keeps you glued to your phone even though it stresses you out?",
+      "answer": "Doomscrolling (driven by Negativity Bias)",
+      "explain": "Our brains evolved to prioritize threats, so algorithms boost outrage to hold attention."
+    },
+    {
+      "tag": "SA CIVICS",
+      "question": "In South Africa, what are the THREE capital cities—and which one is the judicial (court) capital?",
+      "answer": "Pretoria (Admin), Cape Town (Legislative), Bloemfontein (Judicial)",
+      "explain": "South Africa is the only country in the world with three official capital cities."
+    },
+    {
+      "tag": "BIOLOGY",
+      "question": "Why does drinking coffee at 5 PM ruin your sleep even if you fall asleep fine at 11 PM?",
+      "answer": "Caffeine has a half-life of ~5–6 hours and blocks adenosine (sleep pressure)",
+      "explain": "Half the caffeine is still active in your brain 5–6 hours later, reducing deep REM sleep."
+    },
+    {
+      "tag": "CYBERSECURITY",
+      "question": "You get an SMS saying 'Your parcel is held at SAPO, click bit.ly/pay-R12 now'. What type of cyberattack is this?",
+      "answer": "Smishing (SMS Phishing)",
+      "explain": "Phishing over SMS/WhatsApp uses urgency and small fees to steal card details."
+    },
+    {
+      "tag": "MUSIC & PHYSICS",
+      "question": "Why does an Amapiano log drum 'hit your chest' differently than a hi-hat?",
+      "answer": "Low-frequency sound waves (sub-bass, ~40–80 Hz) have long wavelengths that physically vibrate air & surfaces.",
+      "explain": "Lower pitch = slower vibration (Hz) and longer physical wave."
+    },
+    {
+      "tag": "SPACE",
+      "question": "If you shouted as loud as possible on the Moon without a radio, why couldn't a friend standing 1 meter away hear you?",
+      "answer": "Sound needs a medium (air/molecules) to travel—space is a vacuum.",
+      "explain": "Light waves travel through a vacuum, but sound waves require vibrating particles."
+    },
+    {
+      "tag": "ECONOMICS",
+      "question": "If inflation is 6% this year and your money sits in a 0% cash jar, what happened to your purchasing power?",
+      "answer": "Your money lost ~6% of what it can buy.",
+      "explain": "Even though the Rand number looks the same, rising prices shrink its real value."
+    },
+    {
+      "tag": "HISTORY",
+      "question": "On June 16, 1976, thousands of South African students marched in Soweto. What specific policy sparked the uprising?",
+      "answer": "Making Afrikaans a mandatory medium of instruction in Black schools.",
+      "explain": "Youth Day (June 16) honours the courage of those students every year."
+    },
+    {
+      "tag": "HEALTH & FITNESS",
+      "question": "During a workout, do muscles actually grow WHILE you're lifting weights or AFTER?",
+      "answer": "AFTER—during rest, sleep, and protein recovery.",
+      "explain": "Lifting creates microscopic muscle tears; sleep and nutrition repair them stronger."
+    },
+    {
+      "tag": "INTERNET LOGIC",
+      "question": "What does 'VPN' stand for, and what does it mainly protect?",
+      "answer": "Virtual Private Network — encrypts your traffic and masks your IP address.",
+      "explain": "Especially useful on public café or campus Wi-Fi."
+    },
+    {
+      "tag": "AFRICAN GEOGRAPHY",
+      "question": "Which country in Africa has the largest population (over 220 million people)?",
+      "answer": "Nigeria",
+      "explain": "Followed by Ethiopia, Egypt, DR Congo, Tanzania, and South Africa."
+    },
+    {
+      "tag": "MEDIA LITERACY",
+      "question": "What is 'Rage Bait' on TikTok or X—and why do creators post it on purpose?",
+      "answer": "Provocative content designed to make people angry so they comment, boosting the algorithm.",
+      "explain": "Angry comments count as high engagement—don't feed the bait!"
+    },
+    {
+      "tag": "2K FINANCE",
+      "question": "What is a 'credit score', and why does missing even one store-account payment hurt you years later?",
+      "answer": "A numerical rating of how reliably you repay debt—late payments stay on your record and raise interest rates on cars/homes.",
+      "explain": "Paying on time and keeping credit utilization low saves tens of thousands of Rands over time."
+    },
+    {
+      "tag": "CYBERSECURITY",
+      "question": "Why is Two-Factor Authentication (2FA) using an authenticator app safer than using SMS OTPs?",
+      "answer": "SIM-swap fraud can hijack SMS texts, whereas authenticator apps generate codes locally on your device.",
+      "explain": "Always lock banking and email accounts with app-based 2FA or passkeys."
+    },
+    {
+      "tag": "ASTRONOMY",
+      "question": "Why do we add an extra day (February 29) every 4 years in a leap year?",
+      "answer": "Earth takes ~365.25 days to orbit the Sun, so the leftover quarters add up to 1 full day every 4 years.",
+      "explain": "Without leap years, our seasons would drift by about 24 days every century!"
+    },
+    {
+      "tag": "BIOLOGY",
+      "question": "Why do you get a fever when fighting a flu virus?",
+      "answer": "Your brain deliberately raises body temperature to slow down pathogens and speed up immune cells.",
+      "explain": "A mild fever is a defense mechanism—not just a random malfunction."
+    },
+    {
+      "tag": "TECH",
+      "question": "What is the main difference between 'Wi-Fi' and 'Mobile Data (4G/5G)'?",
+      "answer": "Wi-Fi connects locally to a nearby router/fibre line; 4G/5G connects over long-range cellular towers.",
+      "explain": "Both carry internet packets, just over different radio networks."
+    },
+    {
+      "tag": "ECONOMICS",
+      "question": "What does 'GDP' stand for when economists compare countries?",
+      "answer": "Gross Domestic Product — the total value of all goods and services produced inside a country in a year.",
+      "explain": "South Africa is consistently one of Africa's largest economies by GDP."
+    },
+    {
+      "tag": "PHYSICS",
+      "question": "Why does metal feel colder than wood when both have been sitting in the exact same room all day?",
+      "answer": "Metal conducts heat away from your warm hand much faster than wood does.",
+      "explain": "Both objects are actually the exact same temperature!"
+    },
+    {
+      "tag": "SOUTH AFRICA",
+      "question": "Which South African desert is actually one of the oldest deserts on Earth—and extends along the southwest African coast?",
+      "answer": "The Namib Desert (bordering SA's Northern Cape / Richtersveld)",
+      "explain": "Estimated at 55–80 million years old, coastal fog sustains unique desert wildlife there."
+    },
+    {
+      "tag": "2026 BIOLOGY",
+      "question": "People on TikTok joke about getting a 'cortisol spike' during awkward moments. What does real cortisol actually do in your body?",
+      "answer": "Raises blood sugar, alertness, and heart rate to handle stress (fight-or-flight).",
+      "explain": "Short bursts help you react fast; chronic high cortisol hurts sleep and immunity."
+    },
+    {
+      "tag": "PSYCHOLOGY",
+      "question": "TikTok's 'Flow State' trend celebrates being totally locked into a task. Roughly which decade was 'Flow' first named by psychologist Mihály Csíkszentmihályi?",
+      "answer": "The 1970s",
+      "explain": "Flow happens when a task's difficulty matches your skill level—challenging enough to focus, not hard enough to panic."
+    },
+    {
+      "tag": "MEDIA LITERACY",
+      "question": "In 2026, 'That's so AI' became a viral insult for fake or low-effort posts. What two-word term describes the web flooding with cheap automated AI content?",
+      "answer": "AI Slop",
+      "explain": "Spotting AI slop (weird hands, glossy lighting, generic captions) is a core 2026 digital skill."
+    },
+    {
+      "tag": "2026 SLANG",
+      "question": "Decode BOTH 2026 TikTok phrases: What does 'The saxophones are getting louder' mean, and what does 'Quiet on the creek' mean?",
+      "answer": "Something bad/inevitable is getting closer; Keep quiet / keep it to yourself.",
+      "explain": "Both phrases exploded in search interest across TikTok in 2026."
+    },
+    {
+      "tag": "WORLD CULTURE",
+      "question": "TikTok revived the Japanese term 'Wabi-Sabi' via an old TV clip. What does the philosophy actually teach?",
+      "answer": "Finding beauty in imperfection, impermanence, and things that are slightly flawed.",
+      "explain": "Think hand-crafted pottery, crooked smiles, or well-loved family heirlooms."
+    }
+  ],
+  "vibeCheck": [
+    {
+      "mission": "COMMON GROUND SPRINT",
+      "prompt": "Find 3 weirdly specific things you BOTH have in common in 25 seconds (no basic answers like 'we both breathe' or 'we like food'!)."
+    },
+    {
+      "mission": "HYPE SQUAD",
+      "prompt": "Take turns giving each other a genuine, specific 10-second hype-up speech like you're introducing them onto a championship stage!"
+    },
+    {
+      "mission": "TELEPATHY COUNT",
+      "prompt": "Face away from each other and count from 1 to 10 out loud—no taking turns in a fixed pattern, and if you speak at the same time, restart at 1!"
+    },
+    {
+      "mission": "SECRET HANDSHAKE",
+      "prompt": "You have 25 seconds to invent and perform a 4-move secret handshake together in front of the whole room!"
+    },
+    {
+      "mission": "MIND READER",
+      "prompt": "Both whisper your answer to the Host first: What is the OTHER person's go-to comfort meal? If either gets close, you both win!"
+    },
+    {
+      "mission": "TWO TRUTHS & A FLEX",
+      "prompt": "Each person shares 1 real proud achievement from the past year—the other must ask 1 genuine follow-up question about it."
+    },
+    {
+      "mission": "DUET HARMONY",
+      "prompt": "Pick ANY song you both know and sing 10 seconds of the chorus together with full eye contact—zero laughing!"
+    },
+    {
+      "mission": "DREAM TRIP ARCHITECTS",
+      "prompt": "You just won R50,000 you MUST spend together on a 3-day trip. Agree on the destination and 2 activities in 20 seconds!"
+    },
+    {
+      "mission": "MIRROR DANCE",
+      "prompt": "One leads slow-motion dance moves for 15 seconds while the other mirrors them live—then swap!"
+    },
+    {
+      "mission": "GROUP CHAT ENERGY",
+      "prompt": "Agree on ONE emoji that describes each other's personality—and explain why in one sentence!"
+    },
+    {
+      "mission": "STORY IN ONE WORD EACH",
+      "prompt": "Build a ridiculous 12-word story about a lost taxi in Johannesburg by alternating ONE word each without pausing!"
+    },
+    {
+      "mission": "UNEXPECTED COMPLIMENT",
+      "prompt": "Tell the room ONE skill or personality trait you genuinely respect about your rival—make it specific!"
+    },
+    {
+      "mission": "START-UP PITCH DUO",
+      "prompt": "Invent a chaotic South African business together and pitch it to the room in 20 seconds (both must speak!)."
+    },
+    {
+      "mission": "SYNCED CLAP",
+      "prompt": "Count '3, 2, 1' in your heads WITHOUT looking at each other—if you clap at the exact same moment within 3 tries, you both win!"
+    },
+    {
+      "mission": "COMPLIMENT TENNIS",
+      "prompt": "Volley 6 genuine compliments back and forth (3 each) in 20 seconds—no repeating words!"
+    },
+    {
+      "mission": "ROCK-PAPER-SCISSORS TELEPATHY",
+      "prompt": "Instead of trying to beat each other, try to throw the EXACT SAME sign twice in 20 seconds!"
+    },
+    {
+      "mission": "HUM THAT TUNE",
+      "prompt": "One player silently picks a famous song and hums it; if their rival guesses it within 20 seconds, BOTH teams score!"
+    },
+    {
+      "mission": "MOVIE TRAILER VOICE",
+      "prompt": "Together, narrate a 15-second dramatic movie trailer about what happened in this room tonight!"
+    },
+    {
+      "mission": "THE SUSPECT CHALLENGE",
+      "prompt": "One player jogs in place like they're running from the police while their rival narrates a funny, family-friendly 'Suspect!' roast—then swap!"
+    },
+    {
+      "mission": "SA TIKTOK 10s DANCE SYNC",
+      "prompt": "Pick ANY viral SA TikTok dance (Xigubu, Biri Marung, Tshwala Bam, or Jerusalema) and hit 10 seconds completely in sync!"
+    },
+    {
+      "mission": "JET2 HOLIDAY VOICEOVER",
+      "prompt": "Together, perform the most dramatic 'Nothing beats a Jet2 holiday!' commercial voiceover—about something hilariously annoying that happened this week!"
+    },
+    {
+      "mission": "TYPE A vs. TYPE B",
+      "prompt": "Decide in 15 seconds which of you is the super-organized Type A friend and which is the chaotic Type B friend—and give 1 real example each!"
+    },
+    {
+      "mission": "LOW-CORTISOL NONCHALANT TEST",
+      "prompt": "Lock eyes for 15 seconds with ZERO smiling while the rest of the room tries to make you laugh—stay completely 'low cortisol' to win!"
+    }
+  ]
+}

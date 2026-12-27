@@ -1,0 +1,162 @@
+{
+  "instructions": {
+    "groove-check": {
+      "title": "GROOVE CHECK: Mzansi Dance Floor",
+      "mode": "Live SA Dance Battle • Built-in Beat",
+      "host": [
+        "Click 'Spin Dancers' to drag two rival individuals onto the living-room floor (or declare a Whole Team Cypher!).",
+        "Pick a beat (Amapiano, Gqom, or Lekompo) and hit 'Drop Beat & 20s Battle!'.",
+        "Hit 'FREEZE!' randomly mid-dance to cut the beat—anyone caught still moving loses bragging rights!",
+        "Let the room cheer for the winner and award +150 pts (+50 Crowd Hype Bonus if they really committed)."
+      ],
+      "players": [
+        "When your name hits the TV, get up and hit the South African dance move shown—WITH the chaotic twist!",
+        "Don't know the move? Follow the quick How-To guide on the TV and sell it with confidence.",
+        "If the beat suddenly cuts and 'FREEZE!' flashes, turn into a statue immediately!"
+      ]
+    },
+    "step-charades": {
+      "title": "STEP CHARADES: Guess the SA Dance",
+      "mode": "Solo Dancer • Team Guessing",
+      "host": [
+        "Click 'Spin Solo Dancer' to choose ONE player to come to the front.",
+        "Make sure their teammates turn away (or read the move privately on Host Remote), then click 'Blur Move Name' before starting.",
+        "Drop the beat and hit 'Start 20s Clock'—award +150 pts if their team guesses the exact SA dance or vibe in time!"
+      ],
+      "players": [
+        "Solo Dancer: ZERO talking, lip-syncing, or spelling—use ONLY your body and footwork to act out the move!",
+        "Teammates: Shout out South African dances and party vibes as fast as you can before 20 seconds run out!"
+      ]
+    }
+  },
+  "grooveCheck": [
+    {
+      "move": "THE VOSHO",
+      "era": "Durban Gqom Classic",
+      "beat": "gqom",
+      "howTo": "Feet wider than shoulders, drop smoothly into a low squat on the beat, then pop back up with attitude.",
+      "twist": "TWIST: Keep a 100% serious newsreader face the entire time—no smiling!"
+    },
+    {
+      "move": "GWARA GWARA",
+      "era": "2016 Durban Icon (DJ Bongz)",
+      "beat": "gqom",
+      "howTo": "Swing your bent right arm in a smooth rhythmic circle while rolling your right leg and knee in sync.",
+      "twist": "TWIST: Switch to your OPPOSITE arm and leg halfway when the Host shouts SWITCH!"
+    },
+    {
+      "move": "POUNCING CAT",
+      "era": "Amapiano Essential",
+      "beat": "amapiano",
+      "howTo": "Closed fists at chest height like cat paws, bounce shoulders back and forth while hopping side-to-side on the log drum.",
+      "twist": "TWIST: Start in ultra slow-motion, then go 2x turbo speed for the last 8 seconds!"
+    },
+    {
+      "move": "LEKOMPO BOUNCE",
+      "era": "Limpopo 2025–2026 Wave",
+      "beat": "lekompo",
+      "howTo": "High-energy bouncy footwork, rapid shoulder grooves, and big joyful Limpopo festive energy.",
+      "twist": "TWIST: You must hype up your rival while dancing—point at them and cheer them on!"
+    },
+    {
+      "move": "TSHWALA BAM STEP",
+      "era": "2024–2026 Viral Amapiano",
+      "beat": "amapiano",
+      "howTo": "Sway your shoulders side-to-side, bounce lightly on the balls of your feet (left, right, left), and raise an imaginary cup.",
+      "twist": "TWIST: Pretend the imaginary cup is boiling hot Rooibos tea—don't spill a drop!"
+    },
+    {
+      "move": "ISIPANTSULA FOOTWORK",
+      "era": "Alex & Sophiatown Heritage",
+      "beat": "amapiano",
+      "howTo": "Lightning-fast flat-footed steps on the spot with tilted posture, smooth hand gestures, and pure township swag.",
+      "twist": "TWIST: Add an imaginary bucket hat adjustment every 4 beats!"
+    },
+    {
+      "move": "DURBAN BHENGA",
+      "era": "Gqom Floor Shaker",
+      "beat": "gqom",
+      "howTo": "Bend your knees loosely, alternate crisp toe-taps left and right, and wave your arms fluidly on the bass drop.",
+      "twist": "TWIST: Dance like your favourite auntie just walked into the room watching you!"
+    },
+    {
+      "move": "BALEKA (MZANSI MOONWALK)",
+      "era": "Township Street Classic",
+      "beat": "amapiano",
+      "howTo": "Plant one foot and glide the other smoothly backward without lifting it, switching feet on every beat.",
+      "twist": "TWIST: Glide all the way across the room and high-five a seated rival!"
+    },
+    {
+      "move": "XIGUBU / TEZE GROOVE",
+      "era": "2026 SA TikTok Trend",
+      "beat": "amapiano",
+      "howTo": "Crisp rhythmic hand hits synced to the log drum, smooth hip grooves, and confident camera eye contact.",
+      "twist": "TWIST: Pretend someone is filming you for a million-view TikTok—give full face card!"
+    },
+    {
+      "move": "PATA PATA GROOVE",
+      "era": "1967 Miriam Makeba Classic",
+      "beat": "lekompo",
+      "howTo": "Tap your shoulders, hips, and knees in rhythm, twist smoothly side-to-side, and flash a massive smile.",
+      "twist": "TWIST: Drag ONE extra seated person from your team up to do it with you!"
+    },
+    {
+      "move": "BACARDI / PITORI BOUNCE",
+      "era": "Pretoria Street Energy",
+      "beat": "lekompo",
+      "howTo": "Sharp, bouncy Pretoria shoulder pops, lively foot taps, and non-stop groove energy.",
+      "twist": "TWIST: Do the whole dance without moving your feet out of one tiny imaginary square!"
+    },
+    {
+      "move": "JERUSALEMA LINE DANCE",
+      "era": "Global SA Anthem",
+      "beat": "amapiano",
+      "howTo": "Step forward-back with the classic 4-count foot tap, turn smoothly 90 degrees, and keep the whole line locked in.",
+      "twist": "TWIST: BOTH rival dancers must stay 100% in sync like a wedding flash mob!"
+    },
+    {
+      "move": "INDLAMU WARRIOR STOMP",
+      "era": "Traditional Zulu Pride",
+      "beat": "gqom",
+      "howTo": "Lift your knee high with proud posture and bring your foot down with rhythm and power (go easy on the tiles!).",
+      "twist": "TWIST: End your final stomp with a dramatic freeze pose like an action movie poster!"
+    },
+    {
+      "move": "ZEP / GUMBA FIRE CHALLENGE",
+      "era": "2026 Street Banger Vibe",
+      "beat": "amapiano",
+      "howTo": "Clean synchronized shoulder drops, quick step-touches, and sharp arms on every log-drum hit.",
+      "twist": "TWIST: Every time you hear the heavy log drum, spin 360 degrees!"
+    },
+    {
+      "move": "KWAITO OLD-SCHOOL GROOVE",
+      "era": "90s/2000s Mzansi Gold",
+      "beat": "amapiano",
+      "howTo": "Laid-back slow bounce, relaxed knees, cool head nod, and smooth hand waves like a 1999 music video.",
+      "twist": "TWIST: Pretend you're holding a braai plate in one hand and a cold drink in the other!"
+    },
+    {
+      "move": "DECEMBER GROOVE FREESTYLE",
+      "era": "Mzansi Festive Finale",
+      "beat": "lekompo",
+      "howTo": "Combine ANY 3 South African dance moves you know into one unstoppable 20-second freestyle!",
+      "twist": "TWIST: Whole room claps on the beat—whoever gets the loudest cheers takes the crown!"
+    }
+  ],
+  "stepCharades": [
+    { "move": "The Vosho", "hint": "Low squat drop from Durban Gqom", "beat": "gqom" },
+    { "move": "Gwara Gwara", "hint": "Circular arm & leg roll", "beat": "gqom" },
+    { "move": "Pouncing Cat", "hint": "Amapiano cat-paw chest bounce", "beat": "amapiano" },
+    { "move": "Jerusalema Line Dance", "hint": "Famous 2020 wedding/global line step", "beat": "amapiano" },
+    { "move": "IsiPantsula", "hint": "Fast township footwork", "beat": "amapiano" },
+    { "move": "Tshwala Bam", "hint": "Shoulder sway + raising an imaginary drink", "beat": "amapiano" },
+    { "move": "Uncle Dancing at a Sunday Braai", "hint": "Holding tongs, two-step with maximum confidence", "beat": "lekompo" },
+    { "move": "Indlamu (High Stomp)", "hint": "Traditional proud high-knee stomp", "beat": "gqom" },
+    { "move": "Baleka / Moonwalk", "hint": "Smooth backward sliding footwork", "beat": "amapiano" },
+    { "move": "Auntie Ululating at a Wedding", "hint": "Joyful step-dance + celebratory ululation motion", "beat": "lekompo" },
+    { "move": "Durban Bhenga", "hint": "Loose wobbly knees & wavy arms", "beat": "gqom" },
+    { "move": "Lekompo Party Groove", "hint": "High-energy Limpopo bounce", "beat": "lekompo" },
+    { "move": "Pata Pata", "hint": "Touch-touch hip and shoulder groove", "beat": "lekompo" },
+    { "move": "Springbok Try Celebration", "hint": "Dive over the line and celebrate with the crowd!", "beat": "gqom" }
+  ]
+}

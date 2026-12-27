@@ -1,0 +1,2702 @@
+{
+  "meta": {
+    "title": "Family TV Trivia Night",
+    "ageRating": "13+",
+    "minPlayers": 3
+  },
+  "familyFeud": [
+    {
+      "id": "ff1",
+      "question": "Name something you always find at a South African Sunday braai.",
+      "answers": [
+        {
+          "text": "Boerewors",
+          "points": 32
+        },
+        {
+          "text": "Pap & Chakalaka",
+          "points": 24
+        },
+        {
+          "text": "Potato Salad",
+          "points": 16
+        },
+        {
+          "text": "Lamb Chops / Steak",
+          "points": 13
+        },
+        {
+          "text": "Garlic Bread / Braaibroodjie",
+          "points": 9
+        },
+        {
+          "text": "Cooler Box & Drinks",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "ff2",
+      "question": "Name something people pretend to understand when they really don't.",
+      "answers": [
+        {
+          "text": "Taxes / SARS",
+          "points": 29
+        },
+        {
+          "text": "Crypto & Stocks",
+          "points": 22
+        },
+        {
+          "text": "Car Engines",
+          "points": 18
+        },
+        {
+          "text": "Terms & Conditions",
+          "points": 14
+        },
+        {
+          "text": "Wine Tasting",
+          "points": 10
+        },
+        {
+          "text": "Cricket / Offside Rules",
+          "points": 7
+        }
+      ]
+    },
+    {
+      "id": "ff3",
+      "question": "Name a common reason someone arrives late to a family gathering.",
+      "answers": [
+        {
+          "text": "Heavy Traffic",
+          "points": 31
+        },
+        {
+          "text": "Taking Too Long to Get Ready",
+          "points": 25
+        },
+        {
+          "text": "Stopped for Ice or Food",
+          "points": 17
+        },
+        {
+          "text": "Left the House Late",
+          "points": 14
+        },
+        {
+          "text": "Couldn't Find Keys / Parking",
+          "points": 8
+        },
+        {
+          "text": "Kids Slowing Them Down",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff4",
+      "question": "Name an app people check within 5 minutes of waking up.",
+      "answers": [
+        {
+          "text": "WhatsApp",
+          "points": 36
+        },
+        {
+          "text": "TikTok",
+          "points": 21
+        },
+        {
+          "text": "Instagram",
+          "points": 16
+        },
+        {
+          "text": "Alarm / Weather",
+          "points": 11
+        },
+        {
+          "text": "YouTube",
+          "points": 9
+        },
+        {
+          "text": "Email / Work Messages",
+          "points": 7
+        }
+      ]
+    },
+    {
+      "id": "ff5",
+      "question": "Name something you never want to run out of during a power outage.",
+      "answers": [
+        {
+          "text": "Phone Battery / Power Bank",
+          "points": 35
+        },
+        {
+          "text": "Rechargeable Lights / Candles",
+          "points": 24
+        },
+        {
+          "text": "Mobile Data / Wi-Fi Backup",
+          "points": 17
+        },
+        {
+          "text": "Gas / Braai Coals",
+          "points": 12
+        },
+        {
+          "text": "Snacks & Cooked Food",
+          "points": 7
+        },
+        {
+          "text": "Cold Water / Ice",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff6",
+      "question": "Name a movie genre families argue over on movie night.",
+      "answers": [
+        {
+          "text": "Horror",
+          "points": 30
+        },
+        {
+          "text": "Action",
+          "points": 24
+        },
+        {
+          "text": "Comedy",
+          "points": 19
+        },
+        {
+          "text": "Romance / Rom-Com",
+          "points": 13
+        },
+        {
+          "text": "Sci-Fi / Fantasy",
+          "points": 9
+        },
+        {
+          "text": "Documentary",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff7",
+      "question": "Name something South African parents say when you ask for takeaways.",
+      "answers": [
+        {
+          "text": "There Is Food at Home",
+          "points": 42
+        },
+        {
+          "text": "Do You Have Money?",
+          "points": 21
+        },
+        {
+          "text": "We Just Ate",
+          "points": 14
+        },
+        {
+          "text": "Wait Until Month-End",
+          "points": 11
+        },
+        {
+          "text": "Go Make a Sandwich",
+          "points": 7
+        },
+        {
+          "text": "You Think Money Grows on Trees?",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff8",
+      "question": "Name something you always hear or see inside a South African minibus taxi.",
+      "answers": [
+        {
+          "text": "Short Left / After Robot",
+          "points": 34
+        },
+        {
+          "text": "Counting Taxi Fare / Change",
+          "points": 26
+        },
+        {
+          "text": "Loud Music / Amapiano",
+          "points": 16
+        },
+        {
+          "text": "Sliding Door Slamming",
+          "points": 11
+        },
+        {
+          "text": "Hooting at Pedestrians",
+          "points": 8
+        },
+        {
+          "text": "Squeezing 4 in a Row",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff9",
+      "question": "Name something families pack for a December road trip.",
+      "answers": [
+        {
+          "text": "Padkos (Boiled Eggs / Chicken)",
+          "points": 35
+        },
+        {
+          "text": "Cooler Box & Drinks",
+          "points": 22
+        },
+        {
+          "text": "Phone Chargers / Power Bank",
+          "points": 16
+        },
+        {
+          "text": "Extra Clothes & Swimwear",
+          "points": 12
+        },
+        {
+          "text": "Sunscreen & Sunglasses",
+          "points": 9
+        },
+        {
+          "text": "Snacks / Biltong & Chips",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "ff10",
+      "question": "Name something that always happens at a big South African family wedding.",
+      "answers": [
+        {
+          "text": "Ululating & Singing",
+          "points": 31
+        },
+        {
+          "text": "Long Speeches",
+          "points": 24
+        },
+        {
+          "text": "Aunties Taking Food Home",
+          "points": 18
+        },
+        {
+          "text": "Step Dancing / Amapiano",
+          "points": 13
+        },
+        {
+          "text": "Starting Late",
+          "points": 9
+        },
+        {
+          "text": "Matching Outfits",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff11",
+      "question": "Name something you always find inside a South African Gogo's house.",
+      "answers": [
+        {
+          "text": "Biscuit Tin Full of Sewing Stuff",
+          "points": 33
+        },
+        {
+          "text": "Plastic-Covered Couch / Doilies",
+          "points": 24
+        },
+        {
+          "text": "Framed Family Photos",
+          "points": 17
+        },
+        {
+          "text": "Rooibos Tea & Enamel Mugs",
+          "points": 12
+        },
+        {
+          "text": "Vaseline / Vicks VapoRub",
+          "points": 9
+        },
+        {
+          "text": "Heavy Wool Blankets",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff12",
+      "question": "Name an excuse people use when cancelling plans at the last minute.",
+      "answers": [
+        {
+          "text": "Not Feeling Well / Headache",
+          "points": 34
+        },
+        {
+          "text": "Family Emergency",
+          "points": 23
+        },
+        {
+          "text": "Broke / Waiting for Payday",
+          "points": 16
+        },
+        {
+          "text": "Stuck at Work / Studying",
+          "points": 12
+        },
+        {
+          "text": "Transport / Car Trouble",
+          "points": 9
+        },
+        {
+          "text": "Fell Asleep / Exhausted",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "ff13",
+      "question": "Name a sound that instantly ruins a peaceful Sunday afternoon.",
+      "answers": [
+        {
+          "text": "Lawnmower / Weed-Eater",
+          "points": 31
+        },
+        {
+          "text": "Neighbour's Loud Music",
+          "points": 25
+        },
+        {
+          "text": "Barking Dogs",
+          "points": 18
+        },
+        {
+          "text": "Generator / Inverter Beeping",
+          "points": 12
+        },
+        {
+          "text": "Kids Screaming",
+          "points": 8
+        },
+        {
+          "text": "Work Call / Email Ping",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "ff14",
+      "question": "Name something you always forget to buy until you get back from the shops.",
+      "answers": [
+        {
+          "text": "Bread",
+          "points": 30
+        },
+        {
+          "text": "Milk",
+          "points": 25
+        },
+        {
+          "text": "Toilet Paper",
+          "points": 18
+        },
+        {
+          "text": "Eggs",
+          "points": 12
+        },
+        {
+          "text": "Electricity / Airtime",
+          "points": 9
+        },
+        {
+          "text": "Cooking Oil / Salt",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "ff15",
+      "question": "Name a classic South African tuckshop or spaza snack.",
+      "answers": [
+        {
+          "text": "NikNaks / Simba Chips",
+          "points": 35
+        },
+        {
+          "text": "Chappies Bubblegum",
+          "points": 23
+        },
+        {
+          "text": "Ghost Pops",
+          "points": 16
+        },
+        {
+          "text": "Lunch Bar / Tempo",
+          "points": 12
+        },
+        {
+          "text": "Wilson's Toffees / Speckled Eggs",
+          "points": 9
+        },
+        {
+          "text": "Ice Lollies / Sip-Sip",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff16",
+      "question": "Name something people do in the car when they think nobody is watching.",
+      "answers": [
+        {
+          "text": "Singing at Full Volume",
+          "points": 37
+        },
+        {
+          "text": "Picking Their Nose",
+          "points": 24
+        },
+        {
+          "text": "Dancing in the Seat",
+          "points": 15
+        },
+        {
+          "text": "Talking to Themselves",
+          "points": 11
+        },
+        {
+          "text": "Checking the Mirror",
+          "points": 8
+        },
+        {
+          "text": "Eating Messily",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff17",
+      "question": "Name something that instantly starts drama in a family WhatsApp group.",
+      "answers": [
+        {
+          "text": "Money / Contributions",
+          "points": 32
+        },
+        {
+          "text": "Forwarded Fake News",
+          "points": 22
+        },
+        {
+          "text": "Politics & Religion",
+          "points": 18
+        },
+        {
+          "text": "Someone Leaving the Group",
+          "points": 13
+        },
+        {
+          "text": "Blue-Ticking / Ignoring Messages",
+          "points": 9
+        },
+        {
+          "text": "Arguing Over Event Dates",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "ff18",
+      "question": "Name a household item that disappears the second you actually need it.",
+      "answers": [
+        {
+          "text": "TV Remote",
+          "points": 33
+        },
+        {
+          "text": "Phone Charger",
+          "points": 25
+        },
+        {
+          "text": "Scissors",
+          "points": 17
+        },
+        {
+          "text": "Car / House Keys",
+          "points": 12
+        },
+        {
+          "text": "A Working Pen",
+          "points": 8
+        },
+        {
+          "text": "Matching Socks",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff19",
+      "question": "Name something Ama2000 (Gen Z) do that confuses older relatives.",
+      "answers": [
+        {
+          "text": "Using Internet Slang",
+          "points": 31
+        },
+        {
+          "text": "Filming TikToks Everywhere",
+          "points": 26
+        },
+        {
+          "text": "Never Answering Phone Calls",
+          "points": 17
+        },
+        {
+          "text": "Ordering Everything on Apps",
+          "points": 12
+        },
+        {
+          "text": "Oversized / Baggy Fashion",
+          "points": 9
+        },
+        {
+          "text": "Sleeping Until Midday",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff20",
+      "question": "Name a place where you NEVER want your phone to ring on full volume.",
+      "answers": [
+        {
+          "text": "Church",
+          "points": 34
+        },
+        {
+          "text": "Movie Theatre / Cinema",
+          "points": 24
+        },
+        {
+          "text": "Funeral",
+          "points": 18
+        },
+        {
+          "text": "Exam Room / Library",
+          "points": 12
+        },
+        {
+          "text": "Job Interview",
+          "points": 7
+        },
+        {
+          "text": "Work Meeting",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff-tt1",
+      "question": "Name a classic TikTok trend or challenge almost everyone tried or watched.",
+      "answers": [
+        {
+          "text": "Amapiano / Dance Challenges",
+          "points": 36
+        },
+        {
+          "text": "Get Ready With Me (GRWM)",
+          "points": 21
+        },
+        {
+          "text": "Suspect Challenge",
+          "points": 16
+        },
+        {
+          "text": "Lip-Syncing / Viral Audios",
+          "points": 12
+        },
+        {
+          "text": "Cooking / Recipe Hacks",
+          "points": 9
+        },
+        {
+          "text": "Try Not To Laugh / Filters",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "ff-tt2",
+      "question": "Name something people always write in TikTok comments when a video blows up.",
+      "answers": [
+        {
+          "text": "Drop the Song Name!",
+          "points": 32
+        },
+        {
+          "text": "Part 2 Please / Storytime",
+          "points": 24
+        },
+        {
+          "text": "Tagging a Friend",
+          "points": 18
+        },
+        {
+          "text": "SA TikTok Never Disappoints",
+          "points": 12
+        },
+        {
+          "text": "Viral Slang (Clock It / 6-7)",
+          "points": 9
+        },
+        {
+          "text": "Who Else Is Watching at 2 AM?",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ff-tt3",
+      "question": "Name a type of TikTok video that ruins your sleep schedule at 2 AM.",
+      "answers": [
+        {
+          "text": "Drama / Storytimes (Part 1 of 12)",
+          "points": 33
+        },
+        {
+          "text": "Comedy Skits & Memes",
+          "points": 24
+        },
+        {
+          "text": "Amapiano & Dance Battles",
+          "points": 17
+        },
+        {
+          "text": "Food / Mukbang / Recipes",
+          "points": 12
+        },
+        {
+          "text": "Cute Pets & Funny Cats",
+          "points": 8
+        },
+        {
+          "text": "Weird Facts / Conspiracies",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "ff-tt4",
+      "question": "Name a sign that someone spends WAY too much time on TikTok.",
+      "answers": [
+        {
+          "text": "Using Slang Like '6-7' or 'Cortisol Spike'",
+          "points": 31
+        },
+        {
+          "text": "Quoting Viral Audios in Real Life",
+          "points": 25
+        },
+        {
+          "text": "Doing Random Dance Moves in Public",
+          "points": 18
+        },
+        {
+          "text": "Saying 'Nothing Beats a Jet2 Holiday'",
+          "points": 12
+        },
+        {
+          "text": "Filming Their Food Before Eating",
+          "points": 8
+        },
+        {
+          "text": "Buying Random Viral Gadgets",
+          "points": 6
+        }
+      ]
+    }
+  ],
+  "brands": [
+    {
+      "id": "br1",
+      "name": "Nike",
+      "region": "Global",
+      "svgKey": "nike",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Global sportswear giant whose slogan is 'Just Do It'.",
+      "fact": "The iconic Swoosh was designed in 1971 by Carolyn Davidson for $35."
+    },
+    {
+      "id": "br2",
+      "name": "MTN",
+      "region": "South Africa",
+      "svgKey": "mtn",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Africa's largest mobile network operator, famous for its bright yellow branding and 'Y'ello!' greeting.",
+      "fact": "Founded in South Africa in 1994, MTN now operates across Africa and the Middle East."
+    },
+    {
+      "id": "br3",
+      "name": "McDonald's",
+      "region": "Global",
+      "svgKey": "mcdonalds",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Fast-food giant famous for the Big Mac and its Golden Arches.",
+      "fact": "The first McDonald's in South Africa opened in Blackheath, Johannesburg, in November 1995."
+    },
+    {
+      "id": "br4",
+      "name": "Nando's",
+      "region": "South Africa",
+      "svgKey": "nandos",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Flame-grilled peri-peri chicken brand born in Rosettenville, Johannesburg.",
+      "fact": "Founded in 1987, Nando's uses the Barci rooster symbol inspired by Portuguese folk heritage."
+    },
+    {
+      "id": "br5",
+      "name": "Spotify",
+      "region": "Global",
+      "svgKey": "spotify",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Swedish audio streaming platform known for annual 'Wrapped' playlists.",
+      "fact": "Launched in 2008, its logo features three tilted sound waves inside a vibrant green circle."
+    },
+    {
+      "id": "br6",
+      "name": "Checkers Sixty60",
+      "region": "South Africa",
+      "svgKey": "sixty60",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Teal scooter fleet delivering South African groceries in about an hour.",
+      "fact": "Launched in 2019 by the Shoprite Group, Sixty60 transformed on-demand grocery delivery in SA."
+    },
+    {
+      "id": "br7",
+      "name": "Mercedes-Benz",
+      "region": "Global",
+      "svgKey": "mercedes",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "German luxury automaker represented by a three-pointed star.",
+      "fact": "The three points symbolize engines dominating land, sea, and air."
+    },
+    {
+      "id": "br8",
+      "name": "PlayStation",
+      "region": "Global",
+      "svgKey": "playstation",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Sony gaming console ecosystem recognized by four iconic geometric controller symbols.",
+      "fact": "The shapes represent viewpoint (triangle), menu (square), yes (circle), and no (cross)."
+    },
+    {
+      "id": "br9",
+      "name": "Mastercard",
+      "region": "Global",
+      "svgKey": "mastercard",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Global payment network symbolized by overlapping red and amber circles.",
+      "fact": "Since 2019, the brand dropped its wordmark from the logo, relying purely on its two interlocking circles."
+    },
+    {
+      "id": "br10",
+      "name": "Adidas",
+      "region": "Global",
+      "svgKey": "adidas",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "German athletic brand famous for its Three Stripes forming a mountain.",
+      "fact": "Founded by Adolf 'Adi' Dassler in 1949; the slanted bars represent challenges to overcome."
+    },
+    {
+      "id": "br11",
+      "name": "Target",
+      "region": "Global",
+      "svgKey": "target",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Major American retail chain with a bold red bullseye emblem.",
+      "fact": "First introduced in 1962, the bullseye originally had three red rings before being simplified in 1968."
+    },
+    {
+      "id": "br12",
+      "name": "Woolworths",
+      "region": "South Africa",
+      "svgKey": "woolworths",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Upscale South African food and fashion retailer known for sleek black-and-white minimalism.",
+      "fact": "Opened its very first store in Cape Town in 1931 and is affectionately called 'Woolies'."
+    },
+    {
+      "id": "br13",
+      "name": "FNB (First National Bank)",
+      "region": "South Africa",
+      "svgKey": "fnb",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "One of South Africa's 'Big Four' banks, represented by a turquoise acacia tree and rising sun.",
+      "fact": "Tracing its roots back to 1838, FNB is the oldest bank in South Africa."
+    },
+    {
+      "id": "br14",
+      "name": "Vodacom",
+      "region": "South Africa",
+      "svgKey": "vodacom",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Major South African telecoms network known for its red speech-mark emblem.",
+      "fact": "Vodacom switched from its classic blue branding to red in 2011 to align with parent company Vodafone."
+    },
+    {
+      "id": "br15",
+      "name": "Capitec",
+      "region": "South Africa",
+      "svgKey": "capitec",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "South Africa's largest retail bank by customer count, known for its red-and-blue ribbon emblem.",
+      "fact": "Founded in Stellenbosch in 2001, it disrupted SA banking with simplified, low-fee accounts."
+    },
+    {
+      "id": "br16",
+      "name": "Netflix",
+      "region": "Global",
+      "svgKey": "netflix",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Streaming giant famous for its red ribbon 'N' and 'Ta-Dum' intro sound.",
+      "fact": "Started in 1997 as a DVD-by-mail rental service before launching streaming in 2007."
+    },
+    {
+      "id": "br17",
+      "name": "YouTube",
+      "region": "Global",
+      "svgKey": "youtube",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "World's largest video-sharing platform, symbolized by a white play triangle in a red rectangle.",
+      "fact": "The first video ever uploaded was 'Me at the zoo' in April 2005."
+    },
+    {
+      "id": "br18",
+      "name": "Pick n Pay",
+      "region": "South Africa",
+      "svgKey": "pnp",
+      "imageUrl": "",
+      "points": 150,
+      "hint": "Iconic South African supermarket chain with navy blue and bright magenta/red branding.",
+      "fact": "Raymond Ackerman bought the first four Pick n Pay stores in Cape Town in 1967."
+    },
+    {
+      "id": "br-extra-acer",
+      "name": "Acer",
+      "region": "Global",
+      "svgKey": "acer",
+      "imageUrl": "assets/brands/acer.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-activision",
+      "name": "Activision",
+      "region": "Global",
+      "svgKey": "activision",
+      "imageUrl": "assets/brands/activision.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-airbnb",
+      "name": "Airbnb",
+      "region": "Global",
+      "svgKey": "airbnb",
+      "imageUrl": "assets/brands/airbnb.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-aliexpress",
+      "name": "AliExpress",
+      "region": "Global",
+      "svgKey": "aliexpress",
+      "imageUrl": "assets/brands/aliexpress.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-amd",
+      "name": "AMD",
+      "region": "Global",
+      "svgKey": "amd",
+      "imageUrl": "assets/brands/amd.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-americanexpress",
+      "name": "American Express",
+      "region": "Global",
+      "svgKey": "americanexpress",
+      "imageUrl": "assets/brands/americanexpress.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-android",
+      "name": "Android",
+      "region": "Global",
+      "svgKey": "android",
+      "imageUrl": "assets/brands/android.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-apple",
+      "name": "Apple",
+      "region": "Global",
+      "svgKey": "apple",
+      "imageUrl": "assets/brands/apple.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-asus",
+      "name": "ASUS",
+      "region": "Global",
+      "svgKey": "asus",
+      "imageUrl": "assets/brands/asus.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-audi",
+      "name": "Audi",
+      "region": "Global",
+      "svgKey": "audi",
+      "imageUrl": "assets/brands/audi.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-binance",
+      "name": "Binance",
+      "region": "Global",
+      "svgKey": "binance",
+      "imageUrl": "assets/brands/binance.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-bitcoin",
+      "name": "Bitcoin",
+      "region": "Global",
+      "svgKey": "bitcoin",
+      "imageUrl": "assets/brands/bitcoin.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-bmw",
+      "name": "BMW",
+      "region": "Global",
+      "svgKey": "bmw",
+      "imageUrl": "assets/brands/bmw.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-bookingdotcom",
+      "name": "Booking.com",
+      "region": "Global",
+      "svgKey": "bookingdotcom",
+      "imageUrl": "assets/brands/bookingdotcom.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-burgerking",
+      "name": "Burger King",
+      "region": "Global",
+      "svgKey": "burgerking",
+      "imageUrl": "assets/brands/burgerking.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-chevrolet",
+      "name": "Chevrolet",
+      "region": "Global",
+      "svgKey": "chevrolet",
+      "imageUrl": "assets/brands/chevrolet.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-cocacola",
+      "name": "Coca-Cola",
+      "region": "Global",
+      "svgKey": "cocacola",
+      "imageUrl": "assets/brands/cocacola.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-coinbase",
+      "name": "Coinbase",
+      "region": "Global",
+      "svgKey": "coinbase",
+      "imageUrl": "assets/brands/coinbase.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-dell",
+      "name": "Dell",
+      "region": "Global",
+      "svgKey": "dell",
+      "imageUrl": "assets/brands/dell.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-discord",
+      "name": "Discord",
+      "region": "Global",
+      "svgKey": "discord",
+      "imageUrl": "assets/brands/discord.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-dropbox",
+      "name": "Dropbox",
+      "region": "Global",
+      "svgKey": "dropbox",
+      "imageUrl": "assets/brands/dropbox.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-ea",
+      "name": "EA",
+      "region": "Global",
+      "svgKey": "ea",
+      "imageUrl": "assets/brands/ea.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-ebay",
+      "name": "eBay",
+      "region": "Global",
+      "svgKey": "ebay",
+      "imageUrl": "assets/brands/ebay.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-epicgames",
+      "name": "Epic Games",
+      "region": "Global",
+      "svgKey": "epicgames",
+      "imageUrl": "assets/brands/epicgames.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-ethereum",
+      "name": "Ethereum",
+      "region": "Global",
+      "svgKey": "ethereum",
+      "imageUrl": "assets/brands/ethereum.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-expedia",
+      "name": "Expedia",
+      "region": "Global",
+      "svgKey": "expedia",
+      "imageUrl": "assets/brands/expedia.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-facebook",
+      "name": "Facebook",
+      "region": "Global",
+      "svgKey": "facebook",
+      "imageUrl": "assets/brands/facebook.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-ferrari",
+      "name": "Ferrari",
+      "region": "Global",
+      "svgKey": "ferrari",
+      "imageUrl": "assets/brands/ferrari.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-fila",
+      "name": "Fila",
+      "region": "Global",
+      "svgKey": "fila",
+      "imageUrl": "assets/brands/fila.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-ford",
+      "name": "Ford",
+      "region": "Global",
+      "svgKey": "ford",
+      "imageUrl": "assets/brands/ford.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-google",
+      "name": "Google",
+      "region": "Global",
+      "svgKey": "google",
+      "imageUrl": "assets/brands/google.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-hbo",
+      "name": "HBO",
+      "region": "Global",
+      "svgKey": "hbo",
+      "imageUrl": "assets/brands/hbo.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-honda",
+      "name": "Honda",
+      "region": "Global",
+      "svgKey": "honda",
+      "imageUrl": "assets/brands/honda.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-hp",
+      "name": "HP",
+      "region": "Global",
+      "svgKey": "hp",
+      "imageUrl": "assets/brands/hp.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-huawei",
+      "name": "Huawei",
+      "region": "Global",
+      "svgKey": "huawei",
+      "imageUrl": "assets/brands/huawei.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-hyundai",
+      "name": "Hyundai",
+      "region": "Global",
+      "svgKey": "hyundai",
+      "imageUrl": "assets/brands/hyundai.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-ikea",
+      "name": "IKEA",
+      "region": "Global",
+      "svgKey": "ikea",
+      "imageUrl": "assets/brands/ikea.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-instagram",
+      "name": "Instagram",
+      "region": "Global",
+      "svgKey": "instagram",
+      "imageUrl": "assets/brands/instagram.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-intel",
+      "name": "Intel",
+      "region": "Global",
+      "svgKey": "intel",
+      "imageUrl": "assets/brands/intel.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-jeep",
+      "name": "Jeep",
+      "region": "Global",
+      "svgKey": "jeep",
+      "imageUrl": "assets/brands/jeep.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-jordan",
+      "name": "Jordan",
+      "region": "Global",
+      "svgKey": "jordan",
+      "imageUrl": "assets/brands/jordan.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-kfc",
+      "name": "KFC",
+      "region": "Global",
+      "svgKey": "kfc",
+      "imageUrl": "assets/brands/kfc.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-kia",
+      "name": "Kia",
+      "region": "Global",
+      "svgKey": "kia",
+      "imageUrl": "assets/brands/kia.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-lamborghini",
+      "name": "Lamborghini",
+      "region": "Global",
+      "svgKey": "lamborghini",
+      "imageUrl": "assets/brands/lamborghini.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-lenovo",
+      "name": "Lenovo",
+      "region": "Global",
+      "svgKey": "lenovo",
+      "imageUrl": "assets/brands/lenovo.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-lg",
+      "name": "LG",
+      "region": "Global",
+      "svgKey": "lg",
+      "imageUrl": "assets/brands/lg.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-mazda",
+      "name": "Mazda",
+      "region": "Global",
+      "svgKey": "mazda",
+      "imageUrl": "assets/brands/mazda.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-monster",
+      "name": "Monster",
+      "region": "Global",
+      "svgKey": "monster",
+      "imageUrl": "assets/brands/monster.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-motorola",
+      "name": "Motorola",
+      "region": "Global",
+      "svgKey": "motorola",
+      "imageUrl": "assets/brands/motorola.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-newbalance",
+      "name": "New Balance",
+      "region": "Global",
+      "svgKey": "newbalance",
+      "imageUrl": "assets/brands/newbalance.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-nissan",
+      "name": "Nissan",
+      "region": "Global",
+      "svgKey": "nissan",
+      "imageUrl": "assets/brands/nissan.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-nokia",
+      "name": "Nokia",
+      "region": "Global",
+      "svgKey": "nokia",
+      "imageUrl": "assets/brands/nokia.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-notion",
+      "name": "Notion",
+      "region": "Global",
+      "svgKey": "notion",
+      "imageUrl": "assets/brands/notion.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-nvidia",
+      "name": "NVIDIA",
+      "region": "Global",
+      "svgKey": "nvidia",
+      "imageUrl": "assets/brands/nvidia.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-paypal",
+      "name": "PayPal",
+      "region": "Global",
+      "svgKey": "paypal",
+      "imageUrl": "assets/brands/paypal.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-pinterest",
+      "name": "Pinterest",
+      "region": "Global",
+      "svgKey": "pinterest",
+      "imageUrl": "assets/brands/pinterest.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-porsche",
+      "name": "Porsche",
+      "region": "Global",
+      "svgKey": "porsche",
+      "imageUrl": "assets/brands/porsche.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-puma",
+      "name": "Puma",
+      "region": "Global",
+      "svgKey": "puma",
+      "imageUrl": "assets/brands/puma.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-redbull",
+      "name": "Red Bull",
+      "region": "Global",
+      "svgKey": "redbull",
+      "imageUrl": "assets/brands/redbull.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-reddit",
+      "name": "Reddit",
+      "region": "Global",
+      "svgKey": "reddit",
+      "imageUrl": "assets/brands/reddit.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-reebok",
+      "name": "Reebok",
+      "region": "Global",
+      "svgKey": "reebok",
+      "imageUrl": "assets/brands/reebok.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-revolut",
+      "name": "Revolut",
+      "region": "Global",
+      "svgKey": "revolut",
+      "imageUrl": "assets/brands/revolut.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-roblox",
+      "name": "Roblox",
+      "region": "Global",
+      "svgKey": "roblox",
+      "imageUrl": "assets/brands/roblox.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-rockstargames",
+      "name": "Rockstar Games",
+      "region": "Global",
+      "svgKey": "rockstargames",
+      "imageUrl": "assets/brands/rockstargames.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-samsung",
+      "name": "Samsung",
+      "region": "Global",
+      "svgKey": "samsung",
+      "imageUrl": "assets/brands/samsung.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-shopify",
+      "name": "Shopify",
+      "region": "Global",
+      "svgKey": "shopify",
+      "imageUrl": "assets/brands/shopify.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-snapchat",
+      "name": "Snapchat",
+      "region": "Global",
+      "svgKey": "snapchat",
+      "imageUrl": "assets/brands/snapchat.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-sony",
+      "name": "Sony",
+      "region": "Global",
+      "svgKey": "sony",
+      "imageUrl": "assets/brands/sony.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-starbucks",
+      "name": "Starbucks",
+      "region": "Global",
+      "svgKey": "starbucks",
+      "imageUrl": "assets/brands/starbucks.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-steam",
+      "name": "Steam",
+      "region": "Global",
+      "svgKey": "steam",
+      "imageUrl": "assets/brands/steam.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-stripe",
+      "name": "Stripe",
+      "region": "Global",
+      "svgKey": "stripe",
+      "imageUrl": "assets/brands/stripe.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-subaru",
+      "name": "Subaru",
+      "region": "Global",
+      "svgKey": "subaru",
+      "imageUrl": "assets/brands/subaru.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-suzuki",
+      "name": "Suzuki",
+      "region": "Global",
+      "svgKey": "suzuki",
+      "imageUrl": "assets/brands/suzuki.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-tacobell",
+      "name": "Taco Bell",
+      "region": "Global",
+      "svgKey": "tacobell",
+      "imageUrl": "assets/brands/tacobell.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-telegram",
+      "name": "Telegram",
+      "region": "Global",
+      "svgKey": "telegram",
+      "imageUrl": "assets/brands/telegram.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-tesla",
+      "name": "Tesla",
+      "region": "Global",
+      "svgKey": "tesla",
+      "imageUrl": "assets/brands/tesla.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-tiktok",
+      "name": "TikTok",
+      "region": "Global",
+      "svgKey": "tiktok",
+      "imageUrl": "assets/brands/tiktok.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-toyota",
+      "name": "Toyota",
+      "region": "Global",
+      "svgKey": "toyota",
+      "imageUrl": "assets/brands/toyota.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-trello",
+      "name": "Trello",
+      "region": "Global",
+      "svgKey": "trello",
+      "imageUrl": "assets/brands/trello.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-tripadvisor",
+      "name": "Tripadvisor",
+      "region": "Global",
+      "svgKey": "tripadvisor",
+      "imageUrl": "assets/brands/tripadvisor.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-twitch",
+      "name": "Twitch",
+      "region": "Global",
+      "svgKey": "twitch",
+      "imageUrl": "assets/brands/twitch.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-uber",
+      "name": "Uber",
+      "region": "Global",
+      "svgKey": "uber",
+      "imageUrl": "assets/brands/uber.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-ubereats",
+      "name": "Uber Eats",
+      "region": "Global",
+      "svgKey": "ubereats",
+      "imageUrl": "assets/brands/ubereats.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-ubisoft",
+      "name": "Ubisoft",
+      "region": "Global",
+      "svgKey": "ubisoft",
+      "imageUrl": "assets/brands/ubisoft.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-underarmour",
+      "name": "Under Armour",
+      "region": "Global",
+      "svgKey": "underarmour",
+      "imageUrl": "assets/brands/underarmour.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-visa",
+      "name": "Visa",
+      "region": "Global",
+      "svgKey": "visa",
+      "imageUrl": "assets/brands/visa.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-volkswagen",
+      "name": "Volkswagen",
+      "region": "Global",
+      "svgKey": "volkswagen",
+      "imageUrl": "assets/brands/volkswagen.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-volvo",
+      "name": "Volvo",
+      "region": "Global",
+      "svgKey": "volvo",
+      "imageUrl": "assets/brands/volvo.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-whatsapp",
+      "name": "WhatsApp",
+      "region": "Global",
+      "svgKey": "whatsapp",
+      "imageUrl": "assets/brands/whatsapp.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-wise",
+      "name": "Wise",
+      "region": "Global",
+      "svgKey": "wise",
+      "imageUrl": "assets/brands/wise.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-x",
+      "name": "X",
+      "region": "Global",
+      "svgKey": "x",
+      "imageUrl": "assets/brands/x.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-xiaomi",
+      "name": "Xiaomi",
+      "region": "Global",
+      "svgKey": "xiaomi",
+      "imageUrl": "assets/brands/xiaomi.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-zara",
+      "name": "Zara",
+      "region": "Global",
+      "svgKey": "zara",
+      "imageUrl": "assets/brands/zara.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    },
+    {
+      "id": "br-extra-zoom",
+      "name": "Zoom",
+      "region": "Global",
+      "svgKey": "zoom",
+      "imageUrl": "assets/brands/zoom.svg",
+      "points": 150,
+      "hint": "Look closely at the logo and name the brand.",
+      "fact": "This round uses the brand logo as its visual clue."
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm1",
+      "name": "Table Mountain",
+      "location": "Cape Town, South Africa",
+      "continent": "Africa",
+      "svgKey": "table-mountain",
+      "imageUrl": "",
+      "hint": "A flat-topped sandstone icon often draped in a cloud formation called the 'tablecloth'.",
+      "fact": "At over 260 million years old, its sandstone plateau is older than the Himalayas."
+    },
+    {
+      "id": "lm2",
+      "name": "Eiffel Tower",
+      "location": "Paris, France",
+      "continent": "Europe",
+      "svgKey": "eiffel",
+      "imageUrl": "",
+      "hint": "Wrought-iron lattice tower built for the 1889 World's Fair.",
+      "fact": "Thermal expansion makes the tower grow up to 15 centimeters taller during hot summer days."
+    },
+    {
+      "id": "lm3",
+      "name": "Great Pyramids of Giza",
+      "location": "Giza, Egypt",
+      "continent": "Africa",
+      "svgKey": "pyramids",
+      "imageUrl": "",
+      "hint": "Ancient royal tombs on the edge of Cairo and the oldest of the Seven Wonders of the Ancient World.",
+      "fact": "The Great Pyramid of Khufu held the record as the tallest human-made structure for over 3,800 years."
+    },
+    {
+      "id": "lm4",
+      "name": "Taj Mahal",
+      "location": "Agra, India",
+      "continent": "Asia",
+      "svgKey": "taj-mahal",
+      "imageUrl": "",
+      "hint": "Ivory-white marble mausoleum commissioned in 1632 by Mughal emperor Shah Jahan.",
+      "fact": "Its white marble appears pinkish in the morning, bright white by day, and golden under moonlight."
+    },
+    {
+      "id": "lm5",
+      "name": "Sydney Opera House",
+      "location": "Sydney, Australia",
+      "continent": "Oceania",
+      "svgKey": "sydney-opera",
+      "imageUrl": "",
+      "hint": "Harbourfront performing arts center topped with interlocking sail-shaped shells.",
+      "fact": "Its roof is covered in more than one million Swedish ceramic tiles."
+    },
+    {
+      "id": "lm6",
+      "name": "Statue of Liberty",
+      "location": "New York City, USA",
+      "continent": "North America",
+      "svgKey": "liberty",
+      "imageUrl": "",
+      "hint": "Copper figure holding a torch above a harbour island—a gift from France in 1886.",
+      "fact": "The statue was originally shiny reddish-brown copper before oxidizing to its famous green patina."
+    },
+    {
+      "id": "lm7",
+      "name": "Colosseum",
+      "location": "Rome, Italy",
+      "continent": "Europe",
+      "svgKey": "colosseum",
+      "imageUrl": "",
+      "hint": "Oval amphitheatre with tiered arches that hosted Roman gladiator contests.",
+      "fact": "Completed in 80 AD, it could seat between 50,000 and 80,000 spectators."
+    },
+    {
+      "id": "lm8",
+      "name": "Burj Khalifa",
+      "location": "Dubai, United Arab Emirates",
+      "continent": "Asia",
+      "svgKey": "burj-khalifa",
+      "imageUrl": "",
+      "hint": "Stepped Y-shaped needle skyscraper standing 828 meters tall.",
+      "fact": "It is the tallest building in the world and has 163 habitable floors."
+    },
+    {
+      "id": "lm9",
+      "name": "Leaning Tower of Pisa",
+      "location": "Pisa, Italy",
+      "continent": "Europe",
+      "svgKey": "pisa",
+      "imageUrl": "",
+      "hint": "Freestanding marble bell tower famous for its unintended 4-degree tilt.",
+      "fact": "Construction began in 1173, and soft ground beneath one side caused it to tilt before the third floor was done."
+    },
+    {
+      "id": "lm10",
+      "name": "Big Ben (Elizabeth Tower)",
+      "location": "London, United Kingdom",
+      "continent": "Europe",
+      "svgKey": "big-ben",
+      "imageUrl": "",
+      "hint": "Gothic Revival clock tower beside the River Thames at the Palace of Westminster.",
+      "fact": "'Big Ben' is actually the nickname of the 13.7-tonne Great Bell inside the tower."
+    },
+    {
+      "id": "lm11",
+      "name": "Christ the Redeemer",
+      "location": "Rio de Janeiro, Brazil",
+      "continent": "South America",
+      "svgKey": "christ-redeemer",
+      "imageUrl": "",
+      "hint": "Art Deco statue with outstretched arms atop Mount Corcovado.",
+      "fact": "Standing 30 meters tall (excluding its pedestal), it was completed in 1931 and is one of the New7Wonders of the World."
+    },
+    {
+      "id": "lm12",
+      "name": "Great Wall of China",
+      "location": "Northern China",
+      "continent": "Asia",
+      "svgKey": "great-wall",
+      "imageUrl": "",
+      "hint": "Ancient series of stone fortifications winding across mountain ridges for thousands of kilometers.",
+      "fact": "Built across multiple dynasties over 2,000 years, its total length exceeds 21,000 kilometers."
+    },
+    {
+      "id": "lm13",
+      "name": "Nelson Mandela Bridge",
+      "location": "Johannesburg, South Africa",
+      "continent": "Africa",
+      "svgKey": "mandela-bridge",
+      "imageUrl": "",
+      "hint": "Cable-stayed landmark linking Braamfontein and Newtown across railway lines.",
+      "fact": "Opened in 2003, it is the largest cable-stayed bridge in Southern Africa at 284 meters long."
+    },
+    {
+      "id": "lm14",
+      "name": "Machu Picchu",
+      "location": "Cusco Region, Peru",
+      "continent": "South America",
+      "svgKey": "machu-picchu",
+      "imageUrl": "",
+      "hint": "15th-century Incan stone citadel perched high in the Andes Mountains.",
+      "fact": "Its dry-stone walls were fitted so precisely that not even a knife blade fits between the blocks."
+    }
+  ],
+  "saLyrics": [
+    {
+      "id": "ly1",
+      "title": "Jerusalema",
+      "artist": "Master KG ft. Nomcebo Zikode",
+      "year": 2019,
+      "genre": "Afro-House / Gospel",
+      "theme": "A spiritual plea for guidance, protection, and safe passage to a heavenly home.",
+      "prompt": "“Jerusalema ikhaya lami, ngilondoloze...”",
+      "answer": "“Uhambe nami, zungangishiyi lana”"
+    },
+    {
+      "id": "ly2",
+      "title": "Weekend Special",
+      "artist": "Brenda Fassie & The Big Dudes",
+      "year": 1983,
+      "genre": "Bubblegum Pop",
+      "theme": "A bold dancefloor classic about refusing to be treated as a weekend-only romance.",
+      "prompt": "“You don't come around to see me in the week...”",
+      "answer": "“You're just a weekend special”"
+    },
+    {
+      "id": "ly3",
+      "title": "Vulindlela",
+      "artist": "Brenda Fassie",
+      "year": 1997,
+      "genre": "Afro-Pop",
+      "theme": "A joyful wedding celebration about a proud mother opening the way for her son's marriage.",
+      "prompt": "“Vulindlela, wemamgobhozi...”",
+      "answer": "“Unyana wam uyeza, uyatshata”"
+    },
+    {
+      "id": "ly4",
+      "title": "Shosholoza",
+      "artist": "Traditional Southern African Folk Anthem",
+      "year": 1900,
+      "genre": "Traditional / Stadium Anthem",
+      "theme": "Originally sung by migrant workers, now a unifying national anthem about pushing forward together.",
+      "prompt": "“Shosholoza, ku lezontaba...”",
+      "answer": "“Stimela siphum' eSouth Africa”"
+    },
+    {
+      "id": "ly5",
+      "title": "Pata Pata",
+      "artist": "Miriam Makeba",
+      "year": 1967,
+      "genre": "Afro-Jazz",
+      "theme": "An infectious tribute to a lively Johannesburg weekend dance shared across the community.",
+      "prompt": "“Every Friday and Saturday night, it's Pata Pata time...”",
+      "answer": "“The dance keeps going all night long, till the morning sun begins to shine”"
+    },
+    {
+      "id": "ly6",
+      "title": "Ndihamba Nawe",
+      "artist": "Mafikizolo",
+      "year": 2002,
+      "genre": "Kwaito-House / Afro-Pop",
+      "theme": "A timeless romantic groove about staying faithfully by your partner's side wherever life goes.",
+      "prompt": "“Ndihamba nawe, ndihamba nawe...”",
+      "answer": "“Wena uthando lwam, ndihamba nawe”"
+    },
+    {
+      "id": "ly7",
+      "title": "Scatterlings of Africa",
+      "artist": "Johnny Clegg & Savuka",
+      "year": 1987,
+      "genre": "Afro-Pop / Rock",
+      "theme": "A cross-cultural anthem celebrating humanity's shared roots and resilience across Africa.",
+      "prompt": "“We are the scatterlings of Africa...”",
+      "answer": "“Each uprooted one, on the road to Phelamanga”"
+    },
+    {
+      "id": "ly8",
+      "title": "Impi",
+      "artist": "Johnny Clegg & Juluka",
+      "year": 1981,
+      "genre": "Maskandi Rock",
+      "theme": "A dramatic stadium-favorite track evoking the historic 1879 Battle of Isandlwana.",
+      "prompt": "“Impi! Wo 'nans' impi iyeza...”",
+      "answer": "“Obani bengathinta amabhubesi?”"
+    },
+    {
+      "id": "ly9",
+      "title": "Doo Be Doo",
+      "artist": "Freshlyground",
+      "year": 2004,
+      "genre": "Afro-Fusion",
+      "theme": "A breezy feel-good hit about letting music and warm memories lift your spirits.",
+      "prompt": "“Doo be doo, I think of you...”",
+      "answer": "“And everything that you do”"
+    },
+    {
+      "id": "ly10",
+      "title": "Water",
+      "artist": "Tyla",
+      "year": 2023,
+      "genre": "Popiano / Amapiano",
+      "theme": "A Grammy-winning global hit capturing high-energy dancefloor chemistry.",
+      "prompt": "“Make me sweat, make me hotter...”",
+      "answer": "“Make me lose my breath, make me water”"
+    },
+    {
+      "id": "ly11",
+      "title": "Umqombothi",
+      "artist": "Yvonne Chaka Chaka",
+      "year": 1987,
+      "genre": "Afro-Pop",
+      "theme": "An upbeat tribute to traditional South African sorghum beer and community celebration.",
+      "prompt": "“Umqombothi, it's African beer...”",
+      "answer": "“Come and drink it, it's brewed right here”"
+    },
+    {
+      "id": "ly12",
+      "title": "Special Star",
+      "artist": "Mango Groove",
+      "year": 1989,
+      "genre": "Afro-Pop / Pennywhistle",
+      "theme": "A bright, joyful anthem honoring legendary pennywhistle player Spokes Mashiyane.",
+      "prompt": "“Special star, you're my...”",
+      "answer": "“Special star, shining so bright”"
+    },
+    {
+      "id": "ly13",
+      "title": "Waka Waka (This Time for Africa)",
+      "artist": "Shakira ft. Freshlyground",
+      "year": 2010,
+      "genre": "Afro-Pop / World Cup Anthem",
+      "theme": "The official 2010 FIFA World Cup anthem celebrating African unity and resilience.",
+      "prompt": "“Tsamina mina, eh eh, waka waka, eh eh...”",
+      "answer": "“Tsamina mina zangalewa, this time for Africa!”"
+    },
+    {
+      "id": "ly14",
+      "title": "Remember Me",
+      "artist": "Lucky Dube",
+      "year": 1990,
+      "genre": "Reggae",
+      "theme": "A heartfelt reggae classic from a child calling out to an absent father.",
+      "prompt": "“Daddy, wherever you are...”",
+      "answer": "“Remember me, in whatever you do”"
+    },
+    {
+      "id": "ly15",
+      "title": "Shibobo",
+      "artist": "TKZee",
+      "year": 1998,
+      "genre": "Kwaito",
+      "theme": "An iconic Bafana Bafana football anthem celebrating striker Benni McCarthy.",
+      "prompt": "“Shibobo, Benni's in the 18 area...”",
+      "answer": "“The crowd is going wild!”"
+    },
+    {
+      "id": "ly16",
+      "title": "Homeless",
+      "artist": "Ladysmith Black Mambazo",
+      "year": 1986,
+      "genre": "Isicathamiya",
+      "theme": "A Grammy-winning a cappella masterpiece about struggle, faith, and home.",
+      "prompt": "“Emaweni webaba...”",
+      "answer": "“Silale maweni”"
+    },
+    {
+      "id": "ly17",
+      "title": "Loliwe",
+      "artist": "Zahara",
+      "year": 2011,
+      "genre": "Afro-Soul",
+      "theme": "A soulful Eastern Cape ballad welcoming a symbolic train bringing hope and love.",
+      "prompt": "“Loliwe, wayidudula nants' itrain...”",
+      "answer": "“Sondela, sondela”"
+    },
+    {
+      "id": "ly18",
+      "title": "Khona",
+      "artist": "Mafikizolo ft. Uhuru",
+      "year": 2013,
+      "genre": "Afro-House",
+      "theme": "A massive comeback dance hit celebrating love that never fades.",
+      "prompt": "“Khona, khona, khona...”",
+      "answer": "“Uthando lwakho lukhona”"
+    },
+    {
+      "id": "ly19",
+      "title": "Hell Naw",
+      "artist": "Nasty C",
+      "year": 2016,
+      "genre": "SA Hip-Hop",
+      "theme": "A breakout youth anthem about refusing to quit or lower your ambition.",
+      "prompt": "“Should I stop right now?...”",
+      "answer": "“Hell naw, hell naw!”"
+    },
+    {
+      "id": "ly20",
+      "title": "Doc Shebeleza",
+      "artist": "Cassper Nyovest",
+      "year": 2014,
+      "genre": "SA Hip-Hop",
+      "theme": "A high-energy tribute to kwaito legend Doc Shebeleza that dominated SA radio.",
+      "prompt": "“I'm feeling like...”",
+      "answer": "“Doc Shebeleza!”"
+    }
+  ],
+  "generalKnowledge": [
+    {
+      "category": "Mzansi & Africa",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Which South African city is nicknamed the 'Jacaranda City' for its purple spring blossoms?",
+          "options": [
+            "Bloemfontein",
+            "Pretoria (Tshwane)",
+            "Durban",
+            "Gqeberha"
+          ],
+          "answer": "Pretoria (Tshwane)",
+          "explain": "Tens of thousands of jacaranda trees bloom across Pretoria every October."
+        },
+        {
+          "points": 200,
+          "question": "Which river is the longest in Africa and flows northward into the Mediterranean Sea?",
+          "options": [
+            "Congo River",
+            "Zambezi River",
+            "Nile River",
+            "Orange River"
+          ],
+          "answer": "Nile River",
+          "explain": "Stretching roughly 6,650 km, the Nile passes through 11 African countries."
+        },
+        {
+          "points": 300,
+          "question": "Including South African Sign Language (added in 2023), how many official languages does South Africa have?",
+          "options": [
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          "answer": "12",
+          "explain": "South African Sign Language became the 12th official language in July 2023."
+        },
+        {
+          "points": 400,
+          "question": "Which historic Malian city was renowned in the 14th–16th centuries for its universities and ancient manuscripts?",
+          "options": [
+            "Timbuktu",
+            "Marrakesh",
+            "Carthage",
+            "Axum"
+          ],
+          "answer": "Timbuktu",
+          "explain": "Timbuktu's Sankore Mosque and libraries housed hundreds of thousands of scholarly manuscripts."
+        },
+        {
+          "points": 500,
+          "question": "Which two countries are completely landlocked inside South Africa's borders (or share borders only with SA and Mozambique)?",
+          "options": [
+            "Lesotho & Eswatini",
+            "Botswana & Namibia",
+            "Lesotho & Botswana",
+            "Eswatini & Zimbabwe"
+          ],
+          "answer": "Lesotho & Eswatini",
+          "explain": "Lesotho is completely surrounded by South Africa, while Eswatini borders South Africa and Mozambique."
+        },
+        {
+          "points": 600,
+          "question": "What is the local Lozi name for Victoria Falls, which translates to 'The Smoke That Thunders'?",
+          "options": [
+            "Mosi-oa-Tunya",
+            "uKhahlamba",
+            "Mapungubwe",
+            "Augrabies"
+          ],
+          "answer": "Mosi-oa-Tunya",
+          "explain": "The spray from Victoria Falls can be seen from over 30 kilometers away."
+        },
+        {
+          "points": 700,
+          "question": "Which UNESCO World Heritage site northwest of Johannesburg has yielded over a third of all early hominid fossils ever found?",
+          "options": [
+            "Mapungubwe",
+            "Cradle of Humankind",
+            "Richtersveld",
+            "iSimangaliso"
+          ],
+          "answer": "Cradle of Humankind",
+          "explain": "Sites like Sterkfontein Caves uncovered famous fossils including 'Mrs Ples' and 'Little Foot'."
+        },
+        {
+          "points": 800,
+          "question": "Which viral 2025 South African Amapiano hit by CIZA, Jazzworx, and Thukuthela dominated TikTok's Songs of Summer SA chart?",
+          "options": [
+            "Isaka (6am)",
+            "Tshwala Bam",
+            "Mnike",
+            "Water"
+          ],
+          "answer": "Isaka (6am)",
+          "explain": "'Isaka (6am)' became one of South Africa's most-used TikTok grooves alongside Khadeair's 'Magumba'."
+        }
+      ]
+    },
+    {
+      "category": "Science & Tech",
+      "questions": [
+        {
+          "points": 100,
+          "question": "What gas do green plants primarily absorb from the air during photosynthesis?",
+          "options": [
+            "Oxygen",
+            "Nitrogen",
+            "Carbon Dioxide",
+            "Hydrogen"
+          ],
+          "answer": "Carbon Dioxide",
+          "explain": "Plants use sunlight, water, and CO₂ to produce glucose and release oxygen."
+        },
+        {
+          "points": 200,
+          "question": "In web technology, what does 'HTTP' stand for?",
+          "options": [
+            "High Transfer Text Protocol",
+            "HyperText Transfer Protocol",
+            "Host Terminal Transmission Path",
+            "Hyperlink Tool Transport Process"
+          ],
+          "answer": "HyperText Transfer Protocol",
+          "explain": "HTTP is the foundation of data communication on the World Wide Web."
+        },
+        {
+          "points": 300,
+          "question": "Which planet in our solar system holds the record for the highest number of confirmed moons?",
+          "options": [
+            "Jupiter",
+            "Saturn",
+            "Uranus",
+            "Neptune"
+          ],
+          "answer": "Saturn",
+          "explain": "Saturn leads the solar system with well over 140 confirmed moons, including Titan and Enceladus."
+        },
+        {
+          "points": 400,
+          "question": "What is the only metallic element that is liquid at standard room temperature?",
+          "options": [
+            "Gallium",
+            "Sodium",
+            "Mercury",
+            "Lead"
+          ],
+          "answer": "Mercury",
+          "explain": "Mercury melts at −38.8 °C, keeping it liquid at room temperature."
+        },
+        {
+          "points": 500,
+          "question": "In 1967, which South African surgeon performed the world's first successful human-to-human heart transplant?",
+          "options": [
+            "Dr. Christiaan Barnard",
+            "Dr. Hamilton Naki",
+            "Dr. Aaron Motsoaledi",
+            "Dr. Max Theiler"
+          ],
+          "answer": "Dr. Christiaan Barnard",
+          "explain": "The groundbreaking operation took place at Groote Schuur Hospital in Cape Town."
+        },
+        {
+          "points": 600,
+          "question": "In computing, what does the acronym 'RAM' stand for?",
+          "options": [
+            "Read Always Memory",
+            "Random Access Memory",
+            "Rapid Array Module",
+            "Runtime Allocation Manager"
+          ],
+          "answer": "Random Access Memory",
+          "explain": "RAM is fast, temporary memory that holds active apps and data while your device is on."
+        },
+        {
+          "points": 700,
+          "question": "Which precious metal has the chemical symbol 'Au' on the periodic table?",
+          "options": [
+            "Silver",
+            "Aluminum",
+            "Gold",
+            "Platinum"
+          ],
+          "answer": "Gold",
+          "explain": "'Au' comes from the Latin word 'aurum', meaning shining dawn."
+        },
+        {
+          "points": 800,
+          "question": "In the viral 2026 TikTok 'cortisol spike' meme, what actually IS cortisol inside the human body?",
+          "options": [
+            "A sleep vitamin",
+            "A stress hormone",
+            "A muscle protein",
+            "A brain nerve"
+          ],
+          "answer": "A stress hormone",
+          "explain": "Released by the adrenal glands, cortisol triggers your fight-or-flight response during stress."
+        }
+      ]
+    },
+    {
+      "category": "Movies & Culture",
+      "questions": [
+        {
+          "points": 100,
+          "question": "In the Marvel Cinematic Universe, what fictional African nation is home to Black Panther?",
+          "options": [
+            "Zamunda",
+            "Wakanda",
+            "Genosha",
+            "Sokovia"
+          ],
+          "answer": "Wakanda",
+          "explain": "Wakanda's spoken language in the films is based on isiXhosa, led by actor John Kani."
+        },
+        {
+          "points": 200,
+          "question": "Which 2020 South African film filmed in False Bay won the Oscar for Best Documentary Feature?",
+          "options": [
+            "Tsotsi",
+            "My Octopus Teacher",
+            "District 9",
+            "Searching for Sugar Man"
+          ],
+          "answer": "My Octopus Teacher",
+          "explain": "Directed by Pippa Ehrlich and James Reed, it follows Craig Foster's bond with a wild octopus."
+        },
+        {
+          "points": 300,
+          "question": "Which 2024 Pixar sequel introduced Anxiety, Envy, Ennui, and Embarrassment inside Riley's mind?",
+          "options": [
+            "Soul 2",
+            "Inside Out 2",
+            "Turning Red 2",
+            "Elemental 2"
+          ],
+          "answer": "Inside Out 2",
+          "explain": "Inside Out 2 became one of the highest-grossing animated movies of all time."
+        },
+        {
+          "points": 400,
+          "question": "Which South African comedian hosted 'The Daily Show' from 2015 to 2022 and wrote 'Born a Crime'?",
+          "options": [
+            "Loyiso Gola",
+            "Trevor Noah",
+            "Kagiso Lediga",
+            "Marc Lottering"
+          ],
+          "answer": "Trevor Noah",
+          "explain": "Noah also hosted the Grammy Awards multiple consecutive years."
+        },
+        {
+          "points": 500,
+          "question": "Which 2005 South African film set in Soweto won the Academy Award for Best Foreign Language Film?",
+          "options": [
+            "Sarafina!",
+            "Tsotsi",
+            "Jerusalema",
+            "Four Corners"
+          ],
+          "answer": "Tsotsi",
+          "explain": "Directed by Gavin Hood and adapted from Athol Fugard's novel, it starred Presley Chweneyagae."
+        },
+        {
+          "points": 600,
+          "question": "Which 2009 sci-fi film directed by Neill Blomkamp imagined extraterrestrial refugees living in a Johannesburg township?",
+          "options": [
+            "Chappie",
+            "Elysium",
+            "District 9",
+            "Arrival"
+          ],
+          "answer": "District 9",
+          "explain": "Filmed in Soweto and Johannesburg, it earned four Oscar nominations including Best Picture."
+        },
+        {
+          "points": 700,
+          "question": "Who won the inaugural Grammy Award for Best African Music Performance in 2024?",
+          "options": [
+            "Burna Boy",
+            "Tyla",
+            "Black Coffee",
+            "Wizkid"
+          ],
+          "answer": "Tyla",
+          "explain": "Johannesburg-born Tyla won the historic category for her global hit 'Water'."
+        },
+        {
+          "points": 800,
+          "question": "Which 2025 movie caused wild TikTok cinema chaos whenever Jack Black shouted 'Chicken Jockey!'?",
+          "options": [
+            "Sonic the Hedgehog 3",
+            "A Minecraft Movie",
+            "Super Mario Bros. 2",
+            "Five Nights at Freddy's 2"
+          ],
+          "answer": "A Minecraft Movie",
+          "explain": "Audiences filmed themselves cheering and throwing popcorn during the baby-zombie-on-a-chicken fight scene."
+        }
+      ]
+    },
+    {
+      "category": "Sports & Games",
+      "questions": [
+        {
+          "points": 100,
+          "question": "How many Rugby World Cup titles have the South African Springboks won (through 2023)?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": "4",
+          "explain": "The Springboks won in 1995, 2007, 2019, and 2023—the most of any nation."
+        },
+        {
+          "points": 200,
+          "question": "In chess, which piece is the only one allowed to leap over other pieces?",
+          "options": [
+            "Bishop",
+            "Rook",
+            "Knight",
+            "Queen"
+          ],
+          "answer": "Knight",
+          "explain": "Knights move in an L-shape (two squares in one direction, then one perpendicular)."
+        },
+        {
+          "points": 300,
+          "question": "In tennis scoring, what word represents a score of zero?",
+          "options": [
+            "Deuce",
+            "Love",
+            "Ace",
+            "Fault"
+          ],
+          "answer": "Love",
+          "explain": "Many historians link 'love' to the French word 'l'œuf' (egg), resembling the shape of a zero."
+        },
+        {
+          "points": 400,
+          "question": "Which country hosted the first FIFA World Cup ever staged on the African continent in 2010?",
+          "options": [
+            "Morocco",
+            "Egypt",
+            "Nigeria",
+            "South Africa"
+          ],
+          "answer": "South Africa",
+          "explain": "Spain lifted the trophy at Soccer City (FNB Stadium) in Johannesburg."
+        },
+        {
+          "points": 500,
+          "question": "Which South African sprinter broke the 400m world record at the 2016 Rio Olympics with a time of 43.03 seconds?",
+          "options": [
+            "Akani Simbine",
+            "Wayde van Niekerk",
+            "Caster Semenya",
+            "Oscar Pistorius"
+          ],
+          "answer": "Wayde van Niekerk",
+          "explain": "Running from lane 8, Van Niekerk shattered Michael Johnson's 17-year-old world record."
+        },
+        {
+          "points": 600,
+          "question": "Which famous South African ultra-marathon (~89 km) is run annually between Durban and Pietermaritzburg?",
+          "options": [
+            "Two Oceans Marathon",
+            "Comrades Marathon",
+            "Cape Town Marathon",
+            "Soweto Marathon"
+          ],
+          "answer": "Comrades Marathon",
+          "explain": "First run in 1921, the direction alternates each year between an 'Up' run and a 'Down' run."
+        },
+        {
+          "points": 700,
+          "question": "How many total squares are on a standard chessboard?",
+          "options": [
+            "48",
+            "56",
+            "64",
+            "72"
+          ],
+          "answer": "64",
+          "explain": "An 8 × 8 grid gives 64 alternating light and dark squares."
+        },
+        {
+          "points": 800,
+          "question": "Which viral nonsense number phrase—sparked by a rap track and a youth basketball clip—was named Dictionary.com's 2025 Word of the Year?",
+          "options": [
+            "4-20",
+            "6-7",
+            "7×7",
+            "10-10"
+          ],
+          "answer": "6-7",
+          "explain": "Originating from Skrilla's 'Doot Doot (6 7)', the intentionally meaningless catchphrase took over TikTok globally."
+        }
+      ]
+    },
+    {
+      "category": "World & History",
+      "questions": [
+        {
+          "points": 100,
+          "question": "In which South American country is the ancient Incan citadel of Machu Picchu located?",
+          "options": [
+            "Chile",
+            "Peru",
+            "Colombia",
+            "Bolivia"
+          ],
+          "answer": "Peru",
+          "explain": "Machu Picchu sits high in the Andes Mountains above the Urubamba River valley."
+        },
+        {
+          "points": 200,
+          "question": "In what year was Nelson Mandela inaugurated as President of South Africa?",
+          "options": [
+            "1990",
+            "1992",
+            "1994",
+            "1996"
+          ],
+          "answer": "1994",
+          "explain": "Mandela was inaugurated at the Union Buildings in Pretoria on 10 May 1994."
+        },
+        {
+          "points": 300,
+          "question": "Which famous barrier fell in November 1989, symbolizing the end of the Cold War?",
+          "options": [
+            "Hadrian's Wall",
+            "The Berlin Wall",
+            "The Great Wall",
+            "The Iron Gate"
+          ],
+          "answer": "The Berlin Wall",
+          "explain": "It had divided East and West Berlin for 28 years since 1961."
+        },
+        {
+          "points": 400,
+          "question": "Which ocean is both the largest and deepest on Earth?",
+          "options": [
+            "Atlantic Ocean",
+            "Indian Ocean",
+            "Pacific Ocean",
+            "Southern Ocean"
+          ],
+          "answer": "Pacific Ocean",
+          "explain": "Covering about a third of Earth's surface, it contains the Mariana Trench (~11 km deep)."
+        },
+        {
+          "points": 500,
+          "question": "Which ancient trade route connected East Asia with the Mediterranean world for over 1,500 years?",
+          "options": [
+            "The Amber Road",
+            "The Silk Road",
+            "The Spice Route",
+            "The Royal Road"
+          ],
+          "answer": "The Silk Road",
+          "explain": "It facilitated the exchange of silk, spices, paper, science, and culture across Eurasia."
+        },
+        {
+          "points": 600,
+          "question": "What is the smallest independent country in the world by both land area and population?",
+          "options": [
+            "Monaco",
+            "San Marino",
+            "Liechtenstein",
+            "Vatican City"
+          ],
+          "answer": "Vatican City",
+          "explain": "Covering just 0.49 square kilometers inside Rome, it is roughly half the size of a golf course."
+        },
+        {
+          "points": 700,
+          "question": "Which ancient Arab kingdom carved the rose-red rock city of Petra in modern-day Jordan?",
+          "options": [
+            "Phoenicians",
+            "Nabataeans",
+            "Babylonians",
+            "Persians"
+          ],
+          "answer": "Nabataeans",
+          "explain": "They built ingenious water channels to turn a desert canyon into a thriving caravan hub."
+        },
+        {
+          "points": 800,
+          "question": "The viral late-2025 TikTok trend 'Wabi-Sabi'—celebrating charm in imperfect things—comes from the philosophy of which country?",
+          "options": [
+            "South Korea",
+            "Sweden",
+            "Japan",
+            "Greece"
+          ],
+          "answer": "Japan",
+          "explain": "Wabi-sabi finds quiet beauty in imperfection, aging, and impermanence."
+        }
+      ]
+    }
+  ]
+}
