@@ -15,6 +15,8 @@ npm start
 
 Open the TV screen at `http://localhost:3000/`. The server prints the host-remote and player-buzzer addresses; phones must use the same Wi-Fi or LAN as the computer running the server. On Windows, `Family Games Night.bat` provides start, stop, and restart options.
 
+Use **Restart Night** in the TV header to clear scores and round progress while keeping the configured teams. Players joining from the buzzer page mid-game receive the current team list.
+
 ## Run checks
 
 ```sh

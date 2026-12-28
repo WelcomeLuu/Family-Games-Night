@@ -226,7 +226,8 @@ async function checkServer() {
 
     const teams = [
       { id: 1, name: "Team One", color: "#ef4444" },
-      { id: 2, name: "Team Two", color: "#3b82f6" }
+      { id: 2, name: "Team Two", color: "#3b82f6" },
+      { id: 3, name: "New Team", color: "#22c55e" }
     ];
     const tvSync = waitForMessage(tv, "STATE_SYNC");
     host.send(JSON.stringify({ type: "STATE_SYNC", payload: { activeScreen: "screen-hub", teams } }));
@@ -265,6 +266,22 @@ async function checkServer() {
     ]);
     host.send(JSON.stringify({ type: "BUZZER_RESET" }));
     await unlocked;
+
+    const latePhone = await connectSocket(wsUrl);
+    sockets.push(latePhone);
+    const latePhoneSync = waitForMessage(latePhone, "STATE_SYNC");
+    latePhone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    const sync = await latePhoneSync;
+    assert.deepEqual(sync.payload.teams.map((team) => team.name), ["Team One", "Team Two", "New Team"]);
+    latePhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { teamId: 3 } }));
+    const lateTeamLock = waitForMessage(host, "BUZZER_LOCKED");
+    latePhone.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 3 } }));
+    const lock = await lateTeamLock;
+    assert.equal(lock.payload.teamId, 3);
+    assert.equal(lock.payload.teamName, "New Team");
+    const latePhoneUnlocked = waitForMessage(latePhone, "BUZZER_UNLOCKED");
+    host.send(JSON.stringify({ type: "BUZZER_RESET" }));
+    await latePhoneUnlocked;
 
     const danceLaunch = waitForMessage(tv, "LAUNCH_GAME");
     host.send(JSON.stringify({ type: "LAUNCH_GAME", payload: { game: "groove-check" } }));

@@ -652,6 +652,36 @@ function showPodium() {
   showScreen("screen-podium");
 }
 
+function restartGameNight() {
+  if (!window.confirm("Restart game night? This will clear scores and round progress but keep your teams.")) return;
+
+  stopAllTimers();
+  unlockBuzzer();
+  state.teams.forEach((team) => (team.score = 0));
+  state.gkUsed.clear();
+  state.gkTurnTeamIdx = 0;
+  state.gkCurrentCell = null;
+  state.gkTimeLeft = 25;
+  state.feudIndex = 0;
+  state.feudRevealed.clear();
+  state.feudStrikes = 0;
+  state.feudPot = 0;
+  state.brandIndex = 0;
+  state.brandHintUsed = false;
+  state.brandTimeLeft = 20;
+  state.landmarkIndex = 0;
+  state.landmarkTimeLeft = 25;
+  state.lyricsIndex = 0;
+  spotlightHistory.clear();
+  $("gk-modal").classList.add("hidden");
+  $("strike-overlay").classList.add("hidden");
+  clearGameState();
+  saveGameState();
+  renderScoreboard();
+  showScreen("screen-hub");
+  showToast("Game night restarted. Your teams are ready!");
+}
+
 /* ---------- Global Event Wiring & Initialization ---------- */
 function bindEvents() {
   // Header controls
@@ -671,6 +701,7 @@ function bindEvents() {
       document.exitFullscreen?.();
     }
   });
+  $("btn-restart-night").addEventListener("click", restartGameNight);
 
   // Lobby setup
   $("btn-add-team").addEventListener("click", () => {
@@ -722,20 +753,7 @@ function bindEvents() {
   });
 
   $("btn-show-podium").addEventListener("click", showPodium);
-  $("btn-reset-scores").addEventListener("click", () => {
-    state.teams.forEach((t) => (t.score = 0));
-    state.gkUsed.clear();
-    state.gkTurnTeamIdx = 0;
-    state.feudIndex = 0;
-    state.brandIndex = 0;
-    state.landmarkIndex = 0;
-    state.lyricsIndex = 0;
-    clearGameState();
-    saveGameState();
-    renderScoreboard();
-    showToast("All scores & boards reset!");
-    showScreen("screen-hub");
-  });
+  $("btn-reset-scores").addEventListener("click", restartGameNight);
 
   // Family Feud controls
   $("btn-feud-strike").addEventListener("click", triggerFeudStrike);

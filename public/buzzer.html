@@ -376,7 +376,7 @@
         if (socket !== connection) return;
         connStatus.textContent = "Live Connected";
         connStatus.style.color = "var(--green)";
-        connection.send(JSON.stringify({ type: "REQUEST_SYNC" }));
+        connection.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
         updateBuzzerUI();
       };
 
@@ -444,7 +444,7 @@
 
     function refreshConnection() {
       if (socket?.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify({ type: "REQUEST_SYNC" }));
+        socket.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
       } else {
         scheduleReconnect();
       }

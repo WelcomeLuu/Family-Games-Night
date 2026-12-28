@@ -117,6 +117,18 @@ wss.on("connection", (ws) => {
     }
 
     const { type, payload = {} } = message;
+    if (type === "REQUEST_SYNC") {
+      if (payload.role === "player") {
+        ws.send(JSON.stringify({
+          type: "STATE_SYNC",
+          payload: { teams: wss.teams, buzzerLock: wss.buzzerLock || null }
+        }));
+      } else {
+        sendToClients((client) => client !== ws && !client.isPlayer, message);
+      }
+      return;
+    }
+
     if (type === "REGISTER_PLAYER") {
       const team = wss.teams.find((candidate) => Number(candidate.id) === Number(payload.teamId)) ||
         wss.teams.find((candidate) => typeof payload.teamName === "string" && candidate.name === payload.teamName);
@@ -324,9 +336,9 @@ wss.on("connection", (ws) => {
     }
 
     if (type === "STATE_SYNC") {
-      sendToClients((client) => client !== ws && !client.isPlayer, message);
       wss.teams = Array.isArray(payload.teams) ? payload.teams : [];
       if (typeof wss.buzzerLock === "undefined") wss.buzzerLock = payload.buzzerLock || null;
+      sendToClients((client) => client !== ws && !client.isPlayer, message);
       const safePayload = {
         activeScreen: payload.activeScreen,
         teams: wss.teams,
