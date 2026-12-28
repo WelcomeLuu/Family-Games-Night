@@ -6,7 +6,7 @@ const CHAOS_TILES = [
   { game: "fetch-sprint", cls: "tile-feud", tag: "RUNNING • SOLO DUEL", title: "FETCH! House Sprint", desc: "Targeted runners sprint through the house to bring back chaotic items in 20s!", meta: "14 Sprints" },
   { game: "mic-drop", cls: "tile-lyrics", tag: "SINGING • 12S BOMB", title: "MIC DROP: 2K Sing-Off", desc: "Belt a real song lyric with the trigger word before the 12-second bomb blows!", meta: "16 Words" },
   { game: "rage-bait", cls: "tile-brands", tag: "SHOUTING • HOT SEAT", title: "Rage Bait Court", desc: "One targeted player must defend a toxic 2K hot take for 30s while rivals grill them.", meta: "14 Takes" },
-  { game: "number-panic", cls: "tile-gk", tag: "NUMBERS • PRESSURE", title: "Number Panic", desc: "10s mental math while rivals shout distractions, plus closest-number stats!", meta: "16 Rounds" },
+  { game: "number-panic", cls: "tile-gk", tag: "NUMBERS • PRESSURE", title: "Number Panic", desc: "25s mental math while rivals shout distractions, plus closest-number stats!", meta: "16 Rounds" },
   { game: "brain-cell", cls: "tile-landmarks", tag: "2K MEETS EDUCATION", title: "Brain Rot vs. Brain Cell", desc: "Real finance, tech, science & SA history—with a solo Double-or-Lose gamble!", meta: "14 Questions" },
   { game: "vibe-check", cls: "tile-feud", tag: "ALLIANCE • BONDING", title: "Vibe Check: Make a Friend", desc: "Pairs 2 rivals from different teams—succeed together and BOTH teams win +100 pts!", meta: "12 Missions" }
 ];
@@ -148,7 +148,7 @@ function loadNumberPanic(idx) {
 
   $("num-progress").textContent = `Round ${chaosState.numIdx + 1} of ${list.length}`;
   $("num-submode").textContent = item.submode;
-  $("num-timer").textContent = "10s";
+  $("num-timer").textContent = "25s";
   $("num-timer").classList.remove("urgent");
   $("num-question").textContent = item.question;
   $("num-answer-val").textContent = item.answer;
@@ -268,7 +268,7 @@ function setupChaosGames() {
   $("btn-rage-next").addEventListener("click", () => loadRageBait(chaosState.rageIdx + 1));
 
   $("btn-num-spin").addEventListener("click", () => spinTargets("num-targets", "single-solo", ["SOLO HOT SEAT"]));
-  $("btn-num-timer").addEventListener("click", () => startChaosTimer("num-timer", 10, 3));
+  $("btn-num-timer").addEventListener("click", () => startChaosTimer("num-timer", 25, 3));
   $("btn-num-reveal").addEventListener("click", () => { stopChaosTimer(); SFX.ding(); $("num-answer-box").classList.remove("hidden"); });
   $("btn-num-prev").addEventListener("click", () => loadNumberPanic(chaosState.numIdx - 1));
   $("btn-num-next").addEventListener("click", () => loadNumberPanic(chaosState.numIdx + 1));

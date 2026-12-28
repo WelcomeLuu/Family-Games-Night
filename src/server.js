@@ -13,6 +13,27 @@ if (!Number.isInteger(PORT) || PORT < 0 || PORT > 65535) {
 const ROOT = path.resolve(__dirname, "..");
 const PUBLIC_ROOT = path.join(ROOT, "public");
 const DATA_ROOT = path.join(ROOT, "data");
+const ROOM_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ROOM_MAX_COUNT = 50;
+const ROOM_IDLE_TTL_MS = Number(process.env.ROOM_IDLE_TTL_MS || 15 * 60 * 1000);
+if (!Number.isFinite(ROOM_IDLE_TTL_MS) || ROOM_IDLE_TTL_MS <= 0) {
+  throw new Error(`Invalid ROOM_IDLE_TTL_MS value: ${process.env.ROOM_IDLE_TTL_MS}`);
+}
+const ROOM_CLEANUP_INTERVAL_MS = Math.min(15_000, Math.max(100, Math.floor(ROOM_IDLE_TTL_MS / 4)));
+const rooms = new Map();
+
+function createRoom() {
+  return {
+    teams: [],
+    buzzerLock: null,
+    partyMode: null,
+    chameleonRound: null,
+    colorClashTarget: null,
+    colorClashWon: false,
+    clients: new Set(),
+    lastActivity: Date.now()
+  };
+}
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -27,24 +48,80 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer(async (req, res) => {
-  let cleanUrl;
+  let requestUrl;
   try {
-    cleanUrl = decodeURIComponent(new URL(req.url || "/", `http://${req.headers.host || "localhost"}`).pathname);
+    requestUrl = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   } catch {
     res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end("Bad request");
   }
+  let cleanUrl;
+  try {
+    cleanUrl = decodeURIComponent(requestUrl.pathname);
+  } catch {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    return res.end("Bad request");
+  }
+
+  if (cleanUrl === "/api/sessions" && req.method === "POST") {
+    expireInactiveRooms();
+    if (rooms.size >= ROOM_MAX_COUNT) {
+      res.writeHead(503, { "Content-Type": "application/json; charset=utf-8" });
+      return res.end(JSON.stringify({
+        error: `All ${ROOM_MAX_COUNT} game rooms are in use. Close a TV room or wait for an inactive room to expire.`
+      }));
+    }
+    const roomId = crypto.randomUUID();
+    rooms.set(roomId, createRoom());
+    res.writeHead(201, { "Content-Type": "application/json; charset=utf-8" });
+    return res.end(JSON.stringify({ roomId }));
+  }
+
+  const sessionMatch = cleanUrl.match(/^\/api\/sessions\/([^/]+)$/);
+  if (sessionMatch && req.method === "DELETE") {
+    expireInactiveRooms();
+    if (!ROOM_ID_PATTERN.test(sessionMatch[1]) || !rooms.has(sessionMatch[1])) {
+      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+      return res.end(JSON.stringify({ error: "Game room not found" }));
+    }
+    closeRoom(sessionMatch[1], "ROOM_CLOSED", "This game room was closed by its host.");
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    return res.end(JSON.stringify({ closed: true }));
+  }
+
+  if (sessionMatch && req.method === "GET") {
+    expireInactiveRooms();
+    const room = rooms.get(sessionMatch[1]);
+    if (!ROOM_ID_PATTERN.test(sessionMatch[1]) || !room) {
+      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+      return res.end(JSON.stringify({ error: "Game session not found" }));
+    }
+    room.lastActivity = Date.now();
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    return res.end(JSON.stringify({ valid: true }));
+  }
+
   if (cleanUrl === "/api/host-qr" || cleanUrl === "/api/buzzer-qr") {
+    expireInactiveRooms();
+    const roomId = requestUrl.searchParams.get("room");
+    const room = rooms.get(roomId);
+    if (!roomId || !ROOM_ID_PATTERN.test(roomId) || !room) {
+      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+      return res.end(JSON.stringify({ error: "Game session not found" }));
+    }
+    room.lastActivity = Date.now();
     const target = cleanUrl === "/api/host-qr" ? "host.html" : "buzzer.html";
     try {
-      const pageUrl = `${getBaseUrl(req)}/${target}`;
-      const qrDataUrl = await QRCode.toDataURL(pageUrl, {
+      const pageUrl = new URL(`${getBaseUrl(req)}/${target}`);
+      pageUrl.searchParams.set("room", roomId);
+      const pageUrlString = pageUrl.toString();
+      const qrDataUrl = await QRCode.toDataURL(pageUrlString, {
         width: 240,
         margin: 2,
         color: { dark: "#090d1f", light: "#ffffff" }
       });
       res.writeHead(200, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ url: pageUrl, qrDataUrl }));
+      return res.end(JSON.stringify({ url: pageUrlString, qrDataUrl }));
     } catch (error) {
       console.error(`Could not generate QR code for ${target}:`, error);
       res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
@@ -82,9 +159,8 @@ const server = http.createServer(async (req, res) => {
 });
 
 // WebSocket relay on the same port
-const wss = new WebSocketServer({ server });
+const wss = new WebSocketServer({ server, maxPayload: 64 * 1024, perMessageDeflate: false });
 const COLOR_NAMES = new Set(["RED", "BLUE", "GREEN", "YELLOW", "ORANGE", "PURPLE", "PINK", "CYAN"]);
-wss.teams = [];
 
 const heartbeat = setInterval(() => {
   wss.clients.forEach((client) => {
@@ -96,18 +172,64 @@ const heartbeat = setInterval(() => {
 heartbeat.unref();
 wss.on("close", () => clearInterval(heartbeat));
 
-function sendToClients(predicate, message) {
+function closeRoom(roomId, messageType, message) {
+  const room = rooms.get(roomId);
+  if (!room) return false;
+  rooms.delete(roomId);
+  room.clients.forEach((client) => {
+    if (client.readyState !== 1) return;
+    client.send(JSON.stringify({ type: messageType, payload: { message } }));
+    client.close(1000, "Game room closed");
+  });
+  return true;
+}
+
+function expireInactiveRooms(now = Date.now()) {
+  for (const [roomId, room] of rooms) {
+    if (now - room.lastActivity >= ROOM_IDLE_TTL_MS) {
+      closeRoom(roomId, "ROOM_EXPIRED", "This game room was removed after 15 minutes without activity.");
+    }
+  }
+}
+
+const roomCleanup = setInterval(() => {
+  expireInactiveRooms();
+}, ROOM_CLEANUP_INTERVAL_MS);
+roomCleanup.unref();
+server.on("close", () => clearInterval(roomCleanup));
+
+function sendToRoom(room, predicate, message) {
   const serialized = JSON.stringify(message);
-  wss.clients.forEach((client) => {
+  room.clients.forEach((client) => {
     if (client.readyState === 1 && predicate(client)) client.send(serialized);
   });
 }
 
-wss.on("connection", (ws) => {
+wss.on("connection", (ws, request) => {
+  let roomId;
+  try {
+    roomId = new URL(request.url || "/", "http://localhost").searchParams.get("room");
+  } catch {
+    ws.close(1008, "Invalid game session");
+    return;
+  }
+  const room = rooms.get(roomId);
+  if (!roomId || !ROOM_ID_PATTERN.test(roomId) || !room) {
+    ws.close(1008, "Invalid game session");
+    return;
+  }
+  room.clients.add(ws);
+  room.lastActivity = Date.now();
   ws.isAlive = true;
   ws.on("pong", () => { ws.isAlive = true; });
+  ws.on("close", () => {
+    room.clients.delete(ws);
+    room.lastActivity = Date.now();
+  });
 
   ws.on("message", (raw) => {
+    room.lastActivity = Date.now();
+    const sendToClients = (predicate, message) => sendToRoom(room, predicate, message);
     let message;
     try {
       message = JSON.parse(raw.toString());
@@ -121,7 +243,7 @@ wss.on("connection", (ws) => {
       if (payload.role === "player") {
         ws.send(JSON.stringify({
           type: "STATE_SYNC",
-          payload: { teams: wss.teams, buzzerLock: wss.buzzerLock || null }
+          payload: { teams: room.teams, buzzerLock: room.buzzerLock }
         }));
       } else {
         sendToClients((client) => client !== ws && !client.isPlayer, message);
@@ -130,8 +252,8 @@ wss.on("connection", (ws) => {
     }
 
     if (type === "REGISTER_PLAYER") {
-      const team = wss.teams.find((candidate) => Number(candidate.id) === Number(payload.teamId)) ||
-        wss.teams.find((candidate) => typeof payload.teamName === "string" && candidate.name === payload.teamName);
+      const team = room.teams.find((candidate) => Number(candidate.id) === Number(payload.teamId)) ||
+        room.teams.find((candidate) => typeof payload.teamName === "string" && candidate.name === payload.teamName);
       if (!team) {
         ws.send(JSON.stringify({ type: "PLAYER_REGISTRATION_ERROR" }));
         return;
@@ -142,8 +264,8 @@ wss.on("connection", (ws) => {
       }
       ws.playerTeamId = Number(team.id);
       ws.playerTeam = String(team.name || payload.teamName || "Player").slice(0, 32);
-      if (wss.partyMode && ["bluff-input", "bluff-vote", "chameleon-vote", "herd-input", "color-clash"].includes(wss.partyMode.mode)) {
-        ws.send(JSON.stringify({ type: "PARTY_MODE", payload: wss.partyMode }));
+      if (room.partyMode && ["bluff-input", "bluff-vote", "chameleon-vote", "herd-input", "color-clash"].includes(room.partyMode.mode)) {
+        ws.send(JSON.stringify({ type: "PARTY_MODE", payload: room.partyMode }));
       }
       return;
     }
@@ -158,8 +280,8 @@ wss.on("connection", (ws) => {
     if (type === "DEAL_CHAMELEON" && !ws.isPlayer) {
       const { category, secretWord } = payload;
       if (typeof category !== "string" || typeof secretWord !== "string") return;
-      const players = [...wss.clients].filter((client) => client.readyState === 1 && client.isPlayer);
-      wss.chameleonRound = null;
+      const players = [...room.clients].filter((client) => client.readyState === 1 && client.isPlayer);
+      room.chameleonRound = null;
       if (players.length < 3) {
         ws.send(JSON.stringify({
           type: "CHAMELEON_ERROR",
@@ -172,7 +294,7 @@ wss.on("connection", (ws) => {
         id: player.playerId,
         label: `${player.playerTeam || "Player"} (${index + 1})`
       }));
-      wss.chameleonRound = {
+      room.chameleonRound = {
         category,
         secretWord,
         imposterId: players[imposterIndex].playerId,
@@ -197,7 +319,7 @@ wss.on("connection", (ws) => {
     }
 
     if (type === "CHAMELEON_VOTE_OPEN" && !ws.isPlayer) {
-      const round = wss.chameleonRound;
+      const round = room.chameleonRound;
       if (!round) {
         ws.send(JSON.stringify({
           type: "CHAMELEON_ERROR",
@@ -207,8 +329,8 @@ wss.on("connection", (ws) => {
       }
       round.votes.clear();
       round.votingOpen = true;
-      wss.partyMode = { mode: "chameleon-vote", candidates: round.candidates };
-      sendToClients((client) => client.isPlayer, { type: "PARTY_MODE", payload: wss.partyMode });
+      room.partyMode = { mode: "chameleon-vote", candidates: round.candidates };
+      sendToClients((client) => client.isPlayer, { type: "PARTY_MODE", payload: room.partyMode });
       sendToClients((client) => !client.isPlayer, {
         type: "CHAMELEON_VOTE_UPDATE",
         payload: {
@@ -221,7 +343,7 @@ wss.on("connection", (ws) => {
     }
 
     if (type === "CHAMELEON_VOTE" && ws.isPlayer) {
-      const round = wss.chameleonRound;
+      const round = room.chameleonRound;
       const candidateId = payload.candidateId;
       if (!round?.votingOpen || !round.candidates.some((candidate) => candidate.id === candidateId) || round.votes.has(ws.playerId)) return;
       round.votes.set(ws.playerId, candidateId);
@@ -237,7 +359,7 @@ wss.on("connection", (ws) => {
     }
 
     if (type === "CHAMELEON_REVEAL" && !ws.isPlayer) {
-      const round = wss.chameleonRound;
+      const round = room.chameleonRound;
       if (!round) {
         ws.send(JSON.stringify({
           type: "CHAMELEON_ERROR",
@@ -254,7 +376,7 @@ wss.on("connection", (ws) => {
       const caught = highestVoteCount > 0 && tally.some((candidate) =>
         candidate.id === round.imposterId && candidate.votes === highestVoteCount
       );
-      wss.partyMode = { mode: "buzzer" };
+      room.partyMode = { mode: "buzzer" };
       sendToClients((client) => !client.isPlayer, {
         type: "CHAMELEON_REVEAL_RESULT",
         payload: {
@@ -264,85 +386,84 @@ wss.on("connection", (ws) => {
           tally
         }
       });
-      sendToClients((client) => client.isPlayer, { type: "PARTY_MODE", payload: wss.partyMode });
-      wss.chameleonRound = null;
+      sendToClients((client) => client.isPlayer, { type: "PARTY_MODE", payload: room.partyMode });
+      room.chameleonRound = null;
       return;
     }
 
     if (type === "COLOR_CLASH_START" && !ws.isPlayer) {
       if (!COLOR_NAMES.has(payload.targetColor)) return;
-      wss.colorClashTarget = payload.targetColor;
-      wss.colorClashWon = false;
-      wss.partyMode = { mode: "color-clash" };
-      sendToClients((client) => client.isPlayer, { type: "PARTY_MODE", payload: wss.partyMode });
+      room.colorClashTarget = payload.targetColor;
+      room.colorClashWon = false;
+      room.partyMode = { mode: "color-clash" };
+      sendToClients((client) => client.isPlayer, { type: "PARTY_MODE", payload: room.partyMode });
       return;
     }
     if (type === "COLOR_TAP" && ws.isPlayer) {
-      if (!wss.colorClashWon && payload.color === wss.colorClashTarget && COLOR_NAMES.has(payload.color)) {
-        wss.colorClashWon = true;
+      if (!room.colorClashWon && payload.color === room.colorClashTarget && COLOR_NAMES.has(payload.color)) {
+        room.colorClashWon = true;
         sendToClients(() => true, {
           type: "COLOR_CLASH_WIN",
           payload: { teamName: ws.playerTeam || payload.teamName || "A player", color: payload.color }
         });
-        wss.partyMode = { mode: "buzzer" };
+        room.partyMode = { mode: "buzzer" };
       }
       return;
     }
 
     if (type === "PARTY_MODE" && !ws.isPlayer) {
       if (typeof payload.mode === "string") {
-        wss.partyMode = payload;
-        if (payload.mode === "buzzer") wss.chameleonRound = null;
+        room.partyMode = payload;
+        if (payload.mode === "buzzer") room.chameleonRound = null;
       }
       sendToClients((client) => client !== ws, message);
       return;
     }
 
     if (type === "BUZZ_IN" && ws.isPlayer) {
-      const team = wss.teams.find((candidate) => Number(candidate.id) === ws.playerTeamId);
-      if (!wss.buzzerLock && team && Number(payload.teamId) === ws.playerTeamId) {
-        wss.buzzerLock = {
+      const team = room.teams.find((candidate) => Number(candidate.id) === ws.playerTeamId);
+      if (!room.buzzerLock && team && Number(payload.teamId) === ws.playerTeamId) {
+        room.buzzerLock = {
           teamId: ws.playerTeamId,
           teamName: String(team.name || ws.playerTeam || "A team"),
           color: String(team.color || "#fbbf24")
         };
-        sendToClients(() => true, { type: "BUZZER_LOCKED", payload: wss.buzzerLock });
+        sendToClients(() => true, { type: "BUZZER_LOCKED", payload: room.buzzerLock });
       }
       return;
     }
 
     if (type === "BUZZER_LOCKED" && !ws.isPlayer) {
-      if (!wss.buzzerLock && payload.teamId != null) {
-        wss.buzzerLock = {
+      if (!room.buzzerLock && payload.teamId != null) {
+        room.buzzerLock = {
           teamId: Number(payload.teamId),
           teamName: String(payload.teamName || "A team"),
           color: String(payload.color || "#fbbf24")
         };
-        sendToClients((client) => client !== ws, { type, payload: wss.buzzerLock });
+        sendToClients((client) => client !== ws, { type, payload: room.buzzerLock });
       }
       return;
     }
 
     if (type === "BUZZER_UNLOCKED" && !ws.isPlayer) {
-      wss.buzzerLock = null;
+      room.buzzerLock = null;
       sendToClients((client) => client !== ws, { type });
       return;
     }
 
     if (type === "BUZZER_RESET" && !ws.isPlayer) {
-      wss.buzzerLock = null;
+      room.buzzerLock = null;
       sendToClients((client) => client !== ws, { type: "BUZZER_UNLOCKED" });
       return;
     }
 
     if (type === "STATE_SYNC") {
-      wss.teams = Array.isArray(payload.teams) ? payload.teams : [];
-      if (typeof wss.buzzerLock === "undefined") wss.buzzerLock = payload.buzzerLock || null;
+      room.teams = Array.isArray(payload.teams) ? payload.teams : [];
       sendToClients((client) => client !== ws && !client.isPlayer, message);
       const safePayload = {
         activeScreen: payload.activeScreen,
-        teams: wss.teams,
-        buzzerLock: wss.buzzerLock
+        teams: room.teams,
+        buzzerLock: room.buzzerLock
       };
       sendToClients((client) => client.isPlayer, { type: "STATE_SYNC", payload: safePayload });
       return;
@@ -414,10 +535,9 @@ function getPort() {
 
 server.listen(PORT, "0.0.0.0", () => {
   const port = getPort();
-  const ip = getLocalIP();
   console.log("\n=== FAMILY TV TRIVIA SERVER RUNNING ===");
   console.log(`TV Screen:     http://localhost:${port}`);
-  console.log(`Host Remote:   http://${ip}:${port}/host.html`);
-  console.log(`Player Buzzer: http://${ip}:${port}/buzzer.html`);
+  console.log(`Host Remote:   Scan the Host Remote QR code on the TV screen`);
+  console.log(`Player Buzzer: Scan the Player Buzzer QR code on the TV screen`);
   console.log("Phones must be connected to the same Wi-Fi/LAN as this computer.\n");
 });

@@ -13,9 +13,11 @@ npm install
 npm start
 ```
 
-Open the TV screen at `http://localhost:3000/`. The server prints the host-remote and player-buzzer addresses; phones must use the same Wi-Fi or LAN as the computer running the server. On Windows, `Family Games Night.bat` provides start, stop, and restart options.
+Open the TV screen at `http://localhost:3000/`. Each TV creates its own game session; scan that screen's Host Remote and Player Buzzer QR codes to connect only to that game. The server allows 50 concurrent rooms. Close a room from its TV hub, or it is removed after 15 minutes without game activity. The host and player devices must use the same Wi-Fi or LAN as the computer running the server. On Windows, `Family Games Night.bat` provides start, stop, and restart options.
 
-Use **Restart Night** in the TV header to clear scores and round progress while keeping the configured teams. Players joining from the buzzer page mid-game receive the current team list.
+Use **Restart Night** in the TV header to clear scores and round progress while keeping the configured teams. The TV hub shows its room ID and has a **Log Out / Close Room** button. Players joining from the buzzer page mid-game receive the current team list. Math Panic runs for 25 seconds. The smoke test verifies room limits, room cleanup, isolated sessions, and more than 50 player devices in one session.
+
+Groove Check and matching Step Charades moves have optional short YouTube example previews.
 
 ## Run checks
 

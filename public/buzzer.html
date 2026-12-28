@@ -67,6 +67,10 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .status-dot.reconnecting {
+      background: var(--yellow);
+    }
+
     .change-btn {
       background: var(--card-light);
       color: var(--ink);
@@ -327,6 +331,7 @@
     let teams = [];
     let myTeam = null;
     let currentLock = null;
+    let roomEnded = false;
 
     const connStatus = document.getElementById("conn-status");
     const viewPicker = document.getElementById("view-picker");
@@ -359,7 +364,7 @@
     }
 
     function scheduleReconnect() {
-      if (reconnectTimer || document.visibilityState === "hidden") return;
+      if (roomEnded || reconnectTimer || document.visibilityState === "hidden") return;
       reconnectTimer = setTimeout(() => {
         reconnectTimer = null;
         connect();
@@ -367,15 +372,17 @@
     }
 
     function connect() {
+      if (roomEnded) return;
       if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
       const proto = location.protocol === "https:" ? "wss" : "ws";
-      const connection = new WebSocket(`${proto}://${location.host}`);
+      const roomId = new URLSearchParams(location.search).get("room");
+      const connection = new WebSocket(`${proto}://${location.host}?room=${encodeURIComponent(roomId || "")}`);
       socket = connection;
 
       connection.onopen = () => {
         if (socket !== connection) return;
         connStatus.textContent = "Live Connected";
-        connStatus.style.color = "var(--green)";
+        connStatus.classList.remove("reconnecting");
         connection.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
         updateBuzzerUI();
       };
@@ -383,11 +390,12 @@
       connection.onclose = () => {
         if (socket !== connection) return;
         socket = null;
+        if (roomEnded) return;
         registeredSocket = null;
         registeredTeamId = null;
         registeredTeamName = null;
         connStatus.textContent = "Reconnecting...";
-        connStatus.style.color = "var(--yellow)";
+        connStatus.classList.add("reconnecting");
         updateBuzzerUI();
         scheduleReconnect();
       };
@@ -399,7 +407,17 @@
         let msg;
         try { msg = JSON.parse(event.data); } catch { return; }
 
-        if (msg.type === "STATE_SYNC" && msg.payload?.teams) {
+        if (msg.type === "ROOM_CLOSED" || msg.type === "ROOM_EXPIRED") {
+          roomEnded = true;
+          clearTimeout(reconnectTimer);
+          reconnectTimer = null;
+          connStatus.textContent = "Game room closed";
+          teamListEl.textContent = msg.payload?.message || "This game room is no longer available.";
+          viewParty.classList.add("hidden");
+          viewBuzzer.classList.add("hidden");
+          viewPicker.classList.remove("hidden");
+          btnChange.classList.add("hidden");
+        } else if (msg.type === "STATE_SYNC" && msg.payload?.teams) {
           teams = msg.payload.teams;
           currentLock = msg.payload.buzzerLock || null;
           renderTeamPicker();

@@ -78,6 +78,10 @@
       <div class="hub-intro">
         <h2>Choose Your Next Game</h2>
         <p>Scores carry across every game automatically. Crown the champion at the end of the night!</p>
+        <div class="room-controls">
+          <span class="pill-badge accent">ROOM <code id="room-id-label"></code></span>
+          <button id="btn-close-room" class="btn btn-danger btn-sm" type="button">Log Out / Close Room</button>
+        </div>
       </div>
 
       <div class="game-grid">
@@ -644,7 +648,7 @@
       <div class="arena-topbar">
         <button class="btn btn-ghost back-to-hub">&larr; Game Hub</button>
         <div class="round-pill" id="num-progress">Round 1 of 16</div>
-        <div class="timer-pill" id="num-timer">10s</div>
+        <div class="timer-pill" id="num-timer">25s</div>
       </div>
       <div class="lyrics-stage extra-center">
         <span class="pill-badge accent" id="num-submode">MATH PANIC</span>
@@ -657,7 +661,7 @@
         </div>
         <div class="btn-row center">
           <button id="btn-num-spin" class="btn btn-secondary">Spin Solo Player</button>
-          <button id="btn-num-timer" class="btn btn-secondary">Start 10s Clock</button>
+          <button id="btn-num-timer" class="btn btn-secondary">Start 25s Clock</button>
           <button id="btn-num-reveal" class="btn btn-gold">Reveal Number</button>
           <button id="btn-num-prev" class="btn btn-ghost">&larr; Prev</button>
           <button id="btn-num-next" class="btn btn-primary">Next &rarr;</button>
@@ -752,6 +756,11 @@
           <div id="groove-twist" class="dance-twist-pill"></div>
         </div>
 
+        <div class="dance-example-controls">
+          <button id="btn-groove-example" class="btn btn-secondary btn-sm" type="button">Show Dance Example</button>
+          <div id="groove-example-player" class="dance-example-player hidden"></div>
+        </div>
+
         <div class="btn-row center">
           <button id="btn-groove-spin" class="btn btn-secondary">Spin Dancers</button>
           <button id="btn-groove-cypher" class="btn btn-primary">Whole Family Cypher!</button>
@@ -794,6 +803,11 @@
           <div class="beat-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
           <h2 id="charade-move" class="dance-move-title">THE VOSHO</h2>
           <p id="charade-hint" class="dance-howto"></p>
+        </div>
+
+        <div class="dance-example-controls">
+          <button id="btn-charade-example" class="btn btn-secondary btn-sm" type="button">Show Dance Example (Dancer Only)</button>
+          <div id="charade-example-player" class="dance-example-player hidden"></div>
         </div>
 
         <div class="btn-row center">

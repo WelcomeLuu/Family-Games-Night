@@ -44,6 +44,8 @@ const state = {
 };
 
 const $ = (id) => document.getElementById(id);
+let gameRoomId = null;
+let gameRoomEnded = false;
 const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
@@ -154,6 +156,36 @@ function showToast(message) {
   toast.classList.remove("hidden");
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => toast.classList.add("hidden"), 2600);
+}
+
+function showGameRoomEnded(message) {
+  if (gameRoomEnded) return;
+  gameRoomEnded = true;
+  clearTimeout(tvReconnectTimer);
+  const screen = document.createElement("main");
+  screen.className = "room-ended-view";
+  const heading = document.createElement("h1");
+  heading.textContent = "Game Room Closed";
+  const detail = document.createElement("p");
+  detail.textContent = message;
+  const restart = document.createElement("a");
+  restart.href = "/";
+  restart.className = "btn btn-gold";
+  restart.textContent = "Start a New TV Room";
+  screen.append(heading, detail, restart);
+  document.body.replaceChildren(screen);
+}
+
+async function closeGameRoom() {
+  if (!window.confirm("Log out and close this room? All connected players and the host remote will be disconnected.")) return;
+  try {
+    const response = await fetch(`/api/sessions/${encodeURIComponent(gameRoomId)}`, { method: "DELETE" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+    showGameRoomEnded("This room was closed by its host.");
+  } catch (error) {
+    showToast(`Could not close the room: ${error.message}`);
+  }
 }
 
 function stopAllTimers() {
@@ -702,6 +734,7 @@ function bindEvents() {
     }
   });
   $("btn-restart-night").addEventListener("click", restartGameNight);
+  $("btn-close-room").addEventListener("click", closeGameRoom);
 
   // Lobby setup
   $("btn-add-team").addEventListener("click", () => {
@@ -854,6 +887,26 @@ function bindEvents() {
 
 async function initApp() {
   try {
+    const requestedRoomId = new URLSearchParams(location.search).get("room");
+    if (requestedRoomId) {
+      const sessionResponse = await fetch(`/api/sessions/${encodeURIComponent(requestedRoomId)}`);
+      if (!sessionResponse.ok) throw new Error("This game session has expired. Start a new game from the TV screen.");
+      gameRoomId = requestedRoomId;
+    } else {
+      const sessionResponse = await fetch("/api/sessions", { method: "POST" });
+      if (!sessionResponse.ok) {
+        const result = await sessionResponse.json();
+        throw new Error(result.error || `Could not create a game session (HTTP ${sessionResponse.status})`);
+      }
+      const session = await sessionResponse.json();
+      if (typeof session.roomId !== "string") throw new Error("The server returned an invalid game session.");
+      gameRoomId = session.roomId;
+      const url = new URL(location.href);
+      url.searchParams.set("room", gameRoomId);
+      history.replaceState(null, "", url);
+    }
+    $("room-id-label").textContent = gameRoomId;
+
     const res = await fetch("/data/data.json");
     if (!res.ok) throw new Error("Failed to load data.json");
     state.data = await res.json();
@@ -870,13 +923,14 @@ async function initApp() {
     renderScoreboard();
     bindEvents();
     loadHostQR();
+    connectTVSocket();
     if (restored) showToast("Previous game session restored!");
   } catch (err) {
     document.body.innerHTML = `
       <div style="padding:3rem;text-align:center;color:#fff;font-family:sans-serif;">
-        <h1>Could not load data.json</h1>
+        <h1>Could not start game night</h1>
         <p style="margin-top:1rem;color:#94a3b8;">
-          Start the app with <code>Family Games Night.bat</code> so the TV can load its game data from the local server.
+          ${escapeHTML(err.message || "Check that the server is running, then refresh this page.")}
         </p>
       </div>`;
     console.error(err);
@@ -1030,9 +1084,10 @@ function handleHostCommand(message) {
 }
 
 function connectTVSocket() {
+  if (gameRoomEnded) return;
   if (!(location.protocol === "http:" || location.protocol === "https:") || !("WebSocket" in window)) return;
   if (tvSocket && (tvSocket.readyState === WebSocket.OPEN || tvSocket.readyState === WebSocket.CONNECTING)) return;
-  const socket = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}`);
+  const socket = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}?room=${encodeURIComponent(gameRoomId)}`);
   tvSocket = socket;
   tvSocketMessageSubscribers.forEach((handler) => socket.addEventListener("message", handler));
   socket.addEventListener("open", () => broadcastState());
@@ -1043,6 +1098,8 @@ function connectTVSocket() {
         lockBuzzer(message.payload);
       } else if (message?.type === "BUZZER_UNLOCKED") {
         unlockBuzzer(false);
+      } else if (message?.type === "ROOM_CLOSED" || message?.type === "ROOM_EXPIRED") {
+        showGameRoomEnded(message.payload?.message || "This game room is no longer available.");
       } else if (message?.type !== "STATE_SYNC") {
         handleHostCommand(message);
       }
@@ -1053,6 +1110,7 @@ function connectTVSocket() {
   socket.addEventListener("close", () => {
     if (tvSocket !== socket) return;
     tvSocket = null;
+    if (gameRoomEnded) return;
     clearTimeout(tvReconnectTimer);
     tvReconnectTimer = setTimeout(connectTVSocket, 2000);
   });
@@ -1062,8 +1120,8 @@ function connectTVSocket() {
 async function loadHostQR() {
   try {
     const endpoints = [
-      { endpoint: "/api/host-qr", image: "host-qr-img", url: "host-qr-url", box: "host-qr-box" },
-      { endpoint: "/api/buzzer-qr", image: "buzzer-qr-img", url: "buzzer-qr-url", box: "buzzer-qr-box" }
+      { endpoint: `/api/host-qr?room=${encodeURIComponent(gameRoomId)}`, image: "host-qr-img", url: "host-qr-url", box: "host-qr-box" },
+      { endpoint: `/api/buzzer-qr?room=${encodeURIComponent(gameRoomId)}`, image: "buzzer-qr-img", url: "buzzer-qr-url", box: "buzzer-qr-box" }
     ];
     const results = await Promise.all(endpoints.map(async ({ endpoint, ...targets }) => {
       const response = await fetch(endpoint);
@@ -1122,7 +1180,11 @@ showScreen = (screenId) => {
 };
 
 /* ---------- Auto-Save & Restore (localStorage) ---------- */
-const STORAGE_KEY = "family_tv_trivia_state_v1";
+const LEGACY_STORAGE_KEY = "family_tv_trivia_state_v1";
+
+function getStorageKey() {
+  return `${LEGACY_STORAGE_KEY}_${gameRoomId || "default"}`;
+}
 
 function saveGameState() {
   try {
@@ -1136,7 +1198,7 @@ function saveGameState() {
       landmarkIndex: state.landmarkIndex,
       lyricsIndex: state.lyricsIndex
     };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+    localStorage.setItem(getStorageKey(), JSON.stringify(snapshot));
   } catch (err) {
     console.warn("Could not save to localStorage:", err);
   }
@@ -1144,7 +1206,15 @@ function saveGameState() {
 
 function loadGameState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const storageKey = getStorageKey();
+    let raw = localStorage.getItem(storageKey);
+    if (!raw && gameRoomId) {
+      raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (raw) {
+        localStorage.setItem(storageKey, raw);
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+      }
+    }
     if (!raw) return false;
     const saved = JSON.parse(raw);
 
@@ -1192,7 +1262,7 @@ function loadGameState() {
 
 function clearGameState() {
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(getStorageKey());
   } catch (err) {
     console.warn("Could not clear saved game state:", err);
   }
@@ -1237,5 +1307,4 @@ function pickCrossTeamPair() {
   return shuffled.slice(0, 2).map((team) => pickIndividualFromTeam(team));
 }
 
-connectTVSocket();
 initApp();

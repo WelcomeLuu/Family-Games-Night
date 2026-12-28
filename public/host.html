@@ -390,6 +390,7 @@
   <script>
     let socket = null;
     let latestState = null;
+    let roomEnded = false;
     const statusEl = document.getElementById("sync-status");
 
     function escapeHTML(value) {
@@ -399,18 +400,21 @@
     }
 
     function connectHost() {
+      if (roomEnded) return;
       const proto = location.protocol === "https:" ? "wss" : "ws";
-      socket = new WebSocket(`${proto}://${location.host}`);
+      const roomId = new URLSearchParams(location.search).get("room");
+      socket = new WebSocket(`${proto}://${location.host}?room=${encodeURIComponent(roomId || "")}`);
 
       socket.onopen = () => {
         statusEl.textContent = "Connected to TV Screen";
-        statusEl.style.color = "var(--green)";
+        statusEl.classList.remove("reconnecting");
         send("REQUEST_SYNC");
       };
 
       socket.onclose = () => {
+        if (roomEnded) return;
         statusEl.textContent = "Reconnecting...";
-        statusEl.style.color = "var(--yellow)";
+        statusEl.classList.add("reconnecting");
         setTimeout(connectHost, 2000);
       };
 
@@ -420,6 +424,10 @@
           if (msg.type === "STATE_SYNC") {
             latestState = msg.payload;
             renderHostUI();
+          } else if (msg.type === "ROOM_CLOSED" || msg.type === "ROOM_EXPIRED") {
+            roomEnded = true;
+            statusEl.textContent = msg.payload?.message || "Game room closed";
+            statusEl.classList.add("reconnecting");
           }
         } catch {}
       };

@@ -50,6 +50,8 @@ function checkClientFiles() {
   for (const screenId of ["screen-groove-check", "screen-step-charades"]) {
     assert.ok(index.includes(`id="${screenId}"`), `Index is missing ${screenId}`);
   }
+  assert.ok(index.includes('id="room-id-label"'), "TV hub does not show its room ID");
+  assert.ok(index.includes('id="btn-close-room"'), "TV hub is missing its close-room control");
 
   const host = fs.readFileSync(path.join(PUBLIC_ROOT, "host.html"), "utf8");
   for (const screenId of ["screen-groove-check", "screen-step-charades"]) {
@@ -64,6 +66,16 @@ function checkClientFiles() {
     assert.ok(dance.includes(command), `Dance game command is missing: ${command}`);
   }
   assert.ok(dance.includes("onTVSocketMessage((event) =>"), "Dance host commands are not reconnect-safe");
+  assert.ok(dance.includes("www.youtube-nocookie.com/embed/"), "Dance example videos do not use YouTube's privacy-enhanced embed");
+  assert.ok(index.includes('id="btn-charade-example"'), "Step Charades is missing its example-video control");
+  const danceData = JSON.parse(fs.readFileSync(path.join(DATA_ROOT, "games-mzansi-dance.json"), "utf8"));
+  assert.equal(danceData.grooveCheck.length, 16, "Expected 16 Groove Check clips");
+  assert.ok(danceData.grooveCheck.every((move) =>
+    /^[\w-]{11}$/.test(move.exampleVideoId) && Number.isInteger(move.exampleVideoSeconds) && move.exampleVideoSeconds > 0
+  ), "A Groove Check move is missing valid example clip data");
+  assert.ok(danceData.stepCharades.some((move) => move.exampleVideoId), "Step Charades has no matching example clips");
+  const chaos = fs.readFileSync(path.join(PUBLIC_ROOT, "js", "games-chaos.js"), "utf8");
+  assert.ok(chaos.includes('startChaosTimer("num-timer", 25, 3)'), "Number Panic timer is not 25 seconds");
 
   for (const filename of fs.readdirSync(DATA_ROOT).filter((name) => name.endsWith(".json"))) {
     JSON.parse(fs.readFileSync(path.join(DATA_ROOT, filename), "utf8"));
@@ -141,7 +153,7 @@ function startServer() {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [path.join(ROOT, "src", "server.js")], {
       cwd: ROOT,
-      env: { ...process.env, PORT: "0" },
+      env: { ...process.env, PORT: "0", ROOM_IDLE_TTL_MS: "3000" },
       stdio: ["ignore", "pipe", "pipe"]
     });
     let output = "";
@@ -189,17 +201,24 @@ async function checkServer() {
       assert.equal(response.status, 200, `${resource} did not load`);
     }
 
-    const qrResponse = await fetch(`${baseUrl}/api/host-qr`);
+    const sessionResponse = await fetch(`${baseUrl}/api/sessions`, { method: "POST" });
+    assert.equal(sessionResponse.status, 201, "Game session could not be created");
+    const { roomId } = await sessionResponse.json();
+    assert.match(roomId, /^[0-9a-f-]{36}$/i, "Game session ID is invalid");
+    const sessionCheck = await fetch(`${baseUrl}/api/sessions/${roomId}`);
+    assert.equal(sessionCheck.status, 200, "Created game session could not be restored");
+
+    const qrResponse = await fetch(`${baseUrl}/api/host-qr?room=${roomId}`);
     assert.equal(qrResponse.status, 200, "Host QR endpoint failed");
     const qr = await qrResponse.json();
-    assert.match(qr.url, /\/host\.html$/);
+    assert.match(qr.url, new RegExp(`/host\\.html\\?room=${roomId}$`));
     assert.match(qr.qrDataUrl, /^data:image\/png;base64,/);
 
     const cloudQrResponse = await new Promise((resolve, reject) => {
       const request = http.get({
         hostname: "127.0.0.1",
         port,
-        path: "/api/buzzer-qr",
+        path: `/api/buzzer-qr?room=${roomId}`,
         headers: { host: "family-night.onrender.com", "x-forwarded-proto": "https" }
       }, (response) => {
         let body = "";
@@ -211,13 +230,13 @@ async function checkServer() {
     });
     assert.equal(cloudQrResponse.status, 200, "Cloud buzzer QR endpoint failed");
     const cloudQr = JSON.parse(cloudQrResponse.body);
-    assert.equal(cloudQr.url, "https://family-night.onrender.com/buzzer.html");
+    assert.equal(cloudQr.url, `https://family-night.onrender.com/buzzer.html?room=${roomId}`);
 
     const traversal = await fetch(`${baseUrl}/data/%2e%2e%2fsrc%2fserver.js`);
     assert.ok(traversal.status >= 400, "Data route allowed traversal outside the data folder");
     assert.ok(!(await traversal.text()).includes("WebSocketServer"), "Traversal exposed server source");
 
-    const wsUrl = `ws://127.0.0.1:${port}`;
+    const wsUrl = `ws://127.0.0.1:${port}?room=${roomId}`;
     const host = await connectSocket(wsUrl);
     const tv = await connectSocket(wsUrl);
     const phoneA = await connectSocket(wsUrl);
@@ -297,6 +316,76 @@ async function checkServer() {
     phoneB.send(JSON.stringify({ type: "BLUFF_VOTE", payload: { choiceIdx: 1 } }));
     const votes = await votesReceived;
     assert.equal(new Set(votes.map((vote) => vote.payload.playerId)).size, 2, "Votes from separate phones were not both accepted");
+
+    const otherSessionResponse = await fetch(`${baseUrl}/api/sessions`, { method: "POST" });
+    assert.equal(otherSessionResponse.status, 201);
+    const otherRoomId = (await otherSessionResponse.json()).roomId;
+    const otherWsUrl = `ws://127.0.0.1:${port}?room=${otherRoomId}`;
+    const otherHost = await connectSocket(otherWsUrl);
+    const otherTv = await connectSocket(otherWsUrl);
+    const otherPhone = await connectSocket(otherWsUrl);
+    sockets.push(otherHost, otherTv, otherPhone);
+    const otherTeams = [{ id: 8, name: "Separate Session", color: "#a855f7" }];
+    let leakedSessionState = false;
+    const detectLeakedState = (raw) => {
+      try {
+        const message = JSON.parse(raw.toString());
+        leakedSessionState ||= message.type === "STATE_SYNC" &&
+          message.payload.teams?.some((team) => team.name === "Separate Session");
+      } catch {}
+    };
+    tv.on("message", detectLeakedState);
+    const otherTvSync = waitForMessage(otherTv, "STATE_SYNC");
+    otherHost.send(JSON.stringify({ type: "STATE_SYNC", payload: { activeScreen: "screen-hub", teams: otherTeams } }));
+    await otherTvSync;
+    const otherSync = waitForMessage(otherPhone, "STATE_SYNC");
+    otherPhone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    assert.deepEqual((await otherSync).payload.teams.map((team) => team.name), ["Separate Session"]);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    tv.off("message", detectLeakedState);
+    assert.equal(leakedSessionState, false, "A session's state leaked to another TV");
+
+    const manyPhones = await Promise.all(
+      Array.from({ length: 52 }, () => connectSocket(wsUrl))
+    );
+    sockets.push(...manyPhones);
+    const registeredSyncs = manyPhones.map((phone, index) => {
+      const sync = waitForMessage(phone, "STATE_SYNC");
+      phone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { teamId: index % 2 + 1 } }));
+      phone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+      return sync;
+    });
+    const massSyncs = await Promise.all(registeredSyncs);
+    assert.ok(massSyncs.every((sync) => sync.payload.teams.length === teams.length));
+    const massPartyMessages = manyPhones.map((phone) => waitForMessage(phone, "PARTY_MODE"));
+    host.send(JSON.stringify({ type: "PARTY_MODE", payload: { mode: "bluff-vote" } }));
+    await Promise.all(massPartyMessages);
+
+    const roomSync = waitForMessage(otherPhone, "STATE_SYNC");
+    otherPhone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    await roomSync;
+    const reservedRooms = await Promise.all(Array.from({ length: 48 }, async () => {
+      const response = await fetch(`${baseUrl}/api/sessions`, { method: "POST" });
+      assert.equal(response.status, 201, "Server rejected a room before reaching capacity");
+      return (await response.json()).roomId;
+    }));
+    const fullResponse = await fetch(`${baseUrl}/api/sessions`, { method: "POST" });
+    assert.equal(fullResponse.status, 503, "Server accepted a TV room beyond its 50-room limit");
+    assert.match((await fullResponse.json()).error, /50 game rooms are in use/i);
+
+    const closedNotification = waitForMessage(otherPhone, "ROOM_CLOSED");
+    const closeResponse = await fetch(`${baseUrl}/api/sessions/${otherRoomId}`, { method: "DELETE" });
+    assert.equal(closeResponse.status, 200, "Host could not close its room");
+    await closedNotification;
+    assert.equal((await fetch(`${baseUrl}/api/sessions/${otherRoomId}`)).status, 404);
+
+    assert.equal((await fetch(`${baseUrl}/api/sessions/${reservedRooms[0]}`, { method: "DELETE" })).status, 200);
+    const idleRoomResponse = await fetch(`${baseUrl}/api/sessions`, { method: "POST" });
+    assert.equal(idleRoomResponse.status, 201);
+    const idleRoomId = (await idleRoomResponse.json()).roomId;
+    await new Promise((resolve) => setTimeout(resolve, 4000));
+    assert.equal((await fetch(`${baseUrl}/api/sessions/${idleRoomId}`)).status, 404, "Inactive room survived the 15-minute timeout");
+    assert.equal((await fetch(`${baseUrl}/api/sessions`, { method: "POST" })).status, 201, "Expired room did not free a slot");
   } finally {
     sockets.forEach((socket) => socket.close());
     child.kill();
@@ -307,7 +396,7 @@ async function checkServer() {
 async function main() {
   checkClientFiles();
   await checkServer();
-  console.log("Smoke tests passed: resources, data, host wiring, phone voting, and buzzer relay.");
+  console.log("Smoke tests passed: resources, phone voting, isolated sessions, and 55 player clients.");
 }
 
 main().catch((error) => {

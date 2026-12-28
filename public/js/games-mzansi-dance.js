@@ -201,6 +201,58 @@ function renderDanceTargets(containerId, mode, labels = []) {
   broadcastState();
 }
 
+function configureDanceExample(buttonId, playerId, item, label) {
+  const button = $(buttonId);
+  const player = $(playerId);
+  player.replaceChildren();
+  const videoId = String(item.exampleVideoId || "");
+  const seconds = Number(item.exampleVideoSeconds);
+  const hasExample = /^[\w-]{11}$/.test(videoId) && Number.isInteger(seconds) && seconds > 0;
+  button.hidden = !hasExample;
+  button.setAttribute("aria-expanded", "false");
+  if (!hasExample) return;
+  button.dataset.videoId = videoId;
+  button.dataset.seconds = String(Math.min(seconds, 60));
+  button.dataset.label = label;
+  button.textContent = `Show ${Math.min(seconds, 60)}s Dance Example`;
+}
+
+function toggleDanceExample(buttonId, playerId) {
+  const button = $(buttonId);
+  const player = $(playerId);
+  if (player.firstElementChild) {
+    player.replaceChildren();
+    player.classList.add("hidden");
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = `Show ${button.dataset.seconds}s Dance Example`;
+    return;
+  }
+
+  const videoId = button.dataset.videoId;
+  if (!/^[\w-]{11}$/.test(videoId || "")) return;
+  const seconds = Math.max(1, Math.min(60, Number.parseInt(button.dataset.seconds, 10) || 20));
+  const frame = document.createElement("iframe");
+  frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?start=0&end=${seconds}&rel=0`;
+  frame.title = `${button.dataset.label || "Dance"} example`;
+  frame.loading = "lazy";
+  frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.allowFullscreen = true;
+  player.replaceChildren(frame);
+  player.classList.remove("hidden");
+  button.setAttribute("aria-expanded", "true");
+  button.textContent = "Hide Dance Example";
+}
+
+function hideDanceExample(buttonId, playerId) {
+  const button = $(buttonId);
+  const player = $(playerId);
+  player.replaceChildren();
+  player.classList.add("hidden");
+  button.setAttribute("aria-expanded", "false");
+  button.textContent = `Show ${button.dataset.seconds}s Dance Example`;
+}
+
 function stopDanceTimer() {
   clearInterval(danceState.timerId);
   danceState.timerId = null;
@@ -247,6 +299,7 @@ function loadGrooveRound(idx) {
   $("groove-howto").textContent = `HOW TO: ${item.howTo}`;
   $("groove-twist").textContent = item.twist;
   $("chk-groove-hype").checked = false;
+  configureDanceExample("btn-groove-example", "groove-example-player", item, item.move);
 
   renderDanceTargets("groove-targets", "two-rivals", ["DANCER 1", "DANCER 2"]);
   renderAwardButtons("groove-award-buttons", (team) => {
@@ -278,6 +331,7 @@ function loadStepCharade(idx) {
   $("charade-move").textContent = item.move;
   $("charade-hint").textContent = item.hint;
   $("charade-card").classList.remove("blurred-card");
+  configureDanceExample("btn-charade-example", "charade-example-player", item, item.move);
 
   renderDanceTargets("charade-targets", "single-solo", ["SOLO DANCER"]);
   renderAwardButtons("charade-award-buttons", (team) => awardPoints(team.id, 150, `Step Charades: ${item.move}`));
@@ -327,6 +381,8 @@ function setupMzansiDancePack() {
   showScreen = (screenId) => {
     stopDanceTimer();
     MzansiBeat.stop();
+    hideDanceExample("btn-groove-example", "groove-example-player");
+    hideDanceExample("btn-charade-example", "charade-example-player");
     prevShow(screenId);
   };
 
@@ -335,12 +391,14 @@ function setupMzansiDancePack() {
     danceState.selectedBeat = e.target.value;
     if (danceState.beatPlaying) MzansiBeat.start(danceState.selectedBeat);
   });
+  $("btn-groove-example").addEventListener("click", () => toggleDanceExample("btn-groove-example", "groove-example-player"));
   $("btn-groove-spin").addEventListener("click", () => renderDanceTargets("groove-targets", "two-rivals", ["DANCER 1", "DANCER 2"]));
   $("btn-groove-cypher").addEventListener("click", () => {
     $("groove-targets").innerHTML = `<div class="target-chip" style="--team-color:#ff5c8a"><span class="target-role">ALL HANDS ON DECK</span><strong>WHOLE FAMILY CYPHER!</strong><small>EVERYBODY STAND UP!</small></div>`;
     SFX.award();
   });
   $("btn-groove-battle").addEventListener("click", () => {
+    hideDanceExample("btn-groove-example", "groove-example-player");
     MzansiBeat.start($("groove-beat-select").value);
     startDanceCountdown("groove-timer", 20);
   });
@@ -353,9 +411,11 @@ function setupMzansiDancePack() {
   $("btn-groove-next").addEventListener("click", () => loadGrooveRound(danceState.grooveIdx + 1));
 
   // 6. Bind Step Charades controls
+  $("btn-charade-example").addEventListener("click", () => toggleDanceExample("btn-charade-example", "charade-example-player"));
   $("btn-charade-spin").addEventListener("click", () => renderDanceTargets("charade-targets", "single-solo", ["SOLO DANCER"]));
   $("btn-charade-hide").addEventListener("click", () => $("charade-card").classList.toggle("blurred-card"));
   $("btn-charade-start").addEventListener("click", () => {
+    hideDanceExample("btn-charade-example", "charade-example-player");
     $("charade-card").classList.add("blurred-card");
     MzansiBeat.start(danceState.selectedBeat);
     startDanceCountdown("charade-timer", 20);
