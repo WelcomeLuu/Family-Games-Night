@@ -89,6 +89,22 @@
       background: var(--yellow);
     }
 
+    .room-id-tag {
+      display: block;
+      margin-top: 0.2rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      overflow-wrap: anywhere;
+    }
+
+    .round-timer {
+      display: block;
+      margin-top: 0.2rem;
+      color: var(--yellow);
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
     .header-btns {
       display: flex;
       gap: 0.45rem;
@@ -324,6 +340,8 @@
   <header>
     <div>
       <strong>HOST REMOTE</strong>
+      <small class="room-id-tag" id="host-room-id"></small>
+      <small class="round-timer" id="round-timer"></small>
       <div class="status" id="sync-status">Connecting...</div>
     </div>
     <div class="header-btns">
@@ -391,7 +409,46 @@
     let socket = null;
     let latestState = null;
     let roomEnded = false;
+    let reconnectTimer = null;
+    let reconnectAttempt = 0;
+    let roundTimerEndsAt = null;
+    let roundTimerInterval = null;
     const statusEl = document.getElementById("sync-status");
+
+    function scheduleReconnect() {
+      if (roomEnded || reconnectTimer) return;
+      const delay = Math.min(30_000, 1_000 * (2 ** reconnectAttempt)) + Math.random() * 1_000;
+      reconnectAttempt++;
+      reconnectTimer = setTimeout(() => {
+        reconnectTimer = null;
+        connectHost();
+      }, delay);
+    }
+
+    function updateRoundTimer(endsAt) {
+      if (endsAt === roundTimerEndsAt) return;
+      roundTimerEndsAt = Number.isFinite(Number(endsAt)) && Number(endsAt) > Date.now()
+        ? Number(endsAt)
+        : null;
+      clearInterval(roundTimerInterval);
+      roundTimerInterval = null;
+      const timerEl = document.getElementById("round-timer");
+      if (!roundTimerEndsAt) {
+        timerEl.textContent = "";
+        return;
+      }
+      const render = () => {
+        const remaining = Math.max(0, Math.ceil((roundTimerEndsAt - Date.now()) / 1000));
+        timerEl.textContent = remaining ? `Round timer: ${remaining}s` : "Round timer: TIME!";
+        if (!remaining) {
+          clearInterval(roundTimerInterval);
+          roundTimerInterval = null;
+          roundTimerEndsAt = null;
+        }
+      };
+      render();
+      roundTimerInterval = setInterval(render, 1000);
+    }
 
     function escapeHTML(value) {
       return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -403,9 +460,13 @@
       if (roomEnded) return;
       const proto = location.protocol === "https:" ? "wss" : "ws";
       const roomId = new URLSearchParams(location.search).get("room");
+      document.getElementById("host-room-id").textContent = roomId
+        ? `TV room ${roomId}`
+        : "No TV room selected";
       socket = new WebSocket(`${proto}://${location.host}?room=${encodeURIComponent(roomId || "")}`);
 
       socket.onopen = () => {
+        reconnectAttempt = 0;
         statusEl.textContent = "Connected to TV Screen";
         statusEl.classList.remove("reconnecting");
         send("REQUEST_SYNC");
@@ -415,7 +476,7 @@
         if (roomEnded) return;
         statusEl.textContent = "Reconnecting...";
         statusEl.classList.add("reconnecting");
-        setTimeout(connectHost, 2000);
+        scheduleReconnect();
       };
 
       socket.onmessage = (event) => {
@@ -424,8 +485,22 @@
           if (msg.type === "STATE_SYNC") {
             latestState = msg.payload;
             renderHostUI();
+          } else if (msg.type === "SCORE_DELTA") {
+            const team = latestState?.teams?.find((item) => Number(item.id) === Number(msg.payload?.teamId));
+            if (team) {
+              team.score = Number(msg.payload.score) || 0;
+              renderHostUI();
+            }
+          } else if (msg.type === "TIMER_START") {
+            updateRoundTimer(msg.payload?.endsAt);
+          } else if (msg.type === "TIMER_STOP") {
+            updateRoundTimer(null);
+          } else if (msg.type === "RATE_LIMITED") {
+            statusEl.textContent = "Slow down before sending more controls";
           } else if (msg.type === "ROOM_CLOSED" || msg.type === "ROOM_EXPIRED") {
             roomEnded = true;
+            clearTimeout(reconnectTimer);
+            reconnectTimer = null;
             statusEl.textContent = msg.payload?.message || "Game room closed";
             statusEl.classList.add("reconnecting");
           }
@@ -441,6 +516,7 @@
 
     function renderHostUI() {
       if (!latestState) return;
+      updateRoundTimer(latestState.timerEndsAt);
       const { activeScreen, teams, context } = latestState;
 
       // Team quick-award buttons

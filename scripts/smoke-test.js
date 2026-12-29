@@ -54,6 +54,14 @@ function checkClientFiles() {
   assert.ok(index.includes('id="btn-close-room"'), "TV hub is missing its close-room control");
 
   const host = fs.readFileSync(path.join(PUBLIC_ROOT, "host.html"), "utf8");
+  assert.ok(host.includes('id="host-room-id"'), "Host remote does not show its TV room");
+  assert.ok(host.includes("Math.random() * 1_000"), "Host reconnects do not use jittered backoff");
+  assert.ok(host.includes('id="round-timer"'), "Host remote does not show the synchronized timer");
+  const buzzer = fs.readFileSync(path.join(PUBLIC_ROOT, "buzzer.html"), "utf8");
+  assert.ok(buzzer.includes('id="room-id-badge"'), "Player buzzer does not show its TV room");
+  assert.ok(buzzer.includes('navigator.wakeLock.request("screen")'), "Player buzzer does not request a screen wake lock");
+  assert.ok(buzzer.includes("Math.random() * 1_000"), "Player buzzer reconnects do not use jittered backoff");
+  assert.ok(buzzer.includes('id="round-timer"'), "Player buzzer does not show the synchronized timer");
   for (const screenId of ["screen-groove-check", "screen-step-charades"]) {
     assert.ok(host.includes(`activeScreen === "${screenId}"`), `Host does not handle ${screenId}`);
   }
@@ -67,6 +75,19 @@ function checkClientFiles() {
   }
   assert.ok(dance.includes("onTVSocketMessage((event) =>"), "Dance host commands are not reconnect-safe");
   assert.ok(dance.includes("www.youtube-nocookie.com/embed/"), "Dance example videos do not use YouTube's privacy-enhanced embed");
+  assert.ok(dance.includes("function ensureDancePack()"), "Dance data is not lazy-loaded");
+  const extra = fs.readFileSync(path.join(PUBLIC_ROOT, "js", "games-extra.js"), "utf8");
+  const chaosPack = fs.readFileSync(path.join(PUBLIC_ROOT, "js", "games-chaos.js"), "utf8");
+  assert.ok(extra.includes("function ensureExtraGames()"), "Extra game data is not lazy-loaded");
+  assert.ok(chaosPack.includes("function ensureChaosPack()"), "Chaos game data is not lazy-loaded");
+  assert.ok(!extra.includes("const extraGamesReady = (async"), "Extra data is fetched eagerly");
+  assert.ok(!chaosPack.includes("const chaosPackReady = (async"), "Chaos data is fetched eagerly");
+  const app = fs.readFileSync(path.join(PUBLIC_ROOT, "js", "app.js"), "utf8");
+  assert.ok(app.includes("function preloadUpcomingImages"), "Next-round images are not preloaded on demand");
+  assert.ok(app.includes("preloadUpcomingImages(list, state.brandIndex)"));
+  assert.ok(app.includes("preloadUpcomingImages(list, state.landmarkIndex)"));
+  assert.ok(app.includes("publishBuzzerMessage(\"SCORE_DELTA\""), "Score changes are not sent as delta packets");
+  assert.ok(app.includes("}, 300);"), "Local state writes are not debounced");
   assert.ok(index.includes('id="btn-charade-example"'), "Step Charades is missing its example-video control");
   const danceData = JSON.parse(fs.readFileSync(path.join(DATA_ROOT, "games-mzansi-dance.json"), "utf8"));
   assert.equal(danceData.grooveCheck.length, 16, "Expected 16 Groove Check clips");
@@ -149,11 +170,26 @@ function connectSocket(url) {
   });
 }
 
+function requestHttp(port, pathname, headers = {}) {
+  return new Promise((resolve, reject) => {
+    const request = http.get({ hostname: "127.0.0.1", port, path: pathname, headers }, (response) => {
+      const chunks = [];
+      response.on("data", (chunk) => chunks.push(chunk));
+      response.on("end", () => resolve({
+        status: response.statusCode,
+        headers: response.headers,
+        body: Buffer.concat(chunks)
+      }));
+    });
+    request.once("error", reject);
+  });
+}
+
 function startServer() {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [path.join(ROOT, "src", "server.js")], {
       cwd: ROOT,
-      env: { ...process.env, PORT: "0", ROOM_IDLE_TTL_MS: "3000" },
+      env: { ...process.env, PORT: "0", ROOM_IDLE_TTL_MS: "3000", HEARTBEAT_INTERVAL_MS: "200" },
       stdio: ["ignore", "pipe", "pipe"]
     });
     let output = "";
@@ -189,6 +225,15 @@ async function checkServer() {
   const baseUrl = `http://127.0.0.1:${port}`;
 
   try {
+    const initialHealth = await fetch(`${baseUrl}/healthz`);
+    assert.equal(initialHealth.status, 200, "Health endpoint did not respond");
+    assert.deepEqual(await initialHealth.json(), {
+      status: "ok",
+      activeRooms: 0,
+      activeSockets: 0,
+      playerSockets: 0
+    });
+
     const resources = [
       "/", "/host.html", "/buzzer.html", "/css/styles.css",
       "/js/app.js", "/js/games-extra.js", "/js/games-chaos.js",
@@ -199,7 +244,17 @@ async function checkServer() {
     for (const resource of resources) {
       const response = await fetch(`${baseUrl}${resource}`);
       assert.equal(response.status, 200, `${resource} did not load`);
+      assert.ok(response.headers.get("cache-control"), `${resource} is missing cache policy`);
     }
+    const compressed = await requestHttp(port, "/data/games-extra.json", { "accept-encoding": "gzip" });
+    assert.equal(compressed.status, 200);
+    assert.equal(compressed.headers["content-encoding"], "gzip", "Static JSON was not compressed");
+    assert.equal(compressed.body[0], 0x1f, "Compressed JSON is not gzip encoded");
+    assert.equal(compressed.headers.vary, "Accept-Encoding");
+    const cachedData = await fetch(`${baseUrl}/data/games-extra.json`, {
+      headers: { "if-none-match": compressed.headers.etag }
+    });
+    assert.equal(cachedData.status, 304, "Static asset ETag did not produce a cache hit");
 
     const sessionResponse = await fetch(`${baseUrl}/api/sessions`, { method: "POST" });
     assert.equal(sessionResponse.status, 201, "Game session could not be created");
@@ -213,6 +268,13 @@ async function checkServer() {
     const qr = await qrResponse.json();
     assert.match(qr.url, new RegExp(`/host\\.html\\?room=${roomId}$`));
     assert.match(qr.qrDataUrl, /^data:image\/png;base64,/);
+
+    const localBuzzerQrResponse = await fetch(`${baseUrl}/api/buzzer-qr?room=${roomId}`);
+    assert.equal(localBuzzerQrResponse.status, 200, "Player Buzzer QR endpoint failed");
+    const localBuzzerQr = await localBuzzerQrResponse.json();
+    assert.equal(new URL(localBuzzerQr.url).pathname, "/buzzer.html");
+    assert.equal(new URL(localBuzzerQr.url).searchParams.get("room"), roomId);
+    assert.match(localBuzzerQr.qrDataUrl, /^data:image\/png;base64,/);
 
     const cloudQrResponse = await new Promise((resolve, reject) => {
       const request = http.get({
@@ -236,12 +298,15 @@ async function checkServer() {
     assert.ok(traversal.status >= 400, "Data route allowed traversal outside the data folder");
     assert.ok(!(await traversal.text()).includes("WebSocketServer"), "Traversal exposed server source");
 
-    const wsUrl = `ws://127.0.0.1:${port}?room=${roomId}`;
+    const buzzerRoomId = new URL(localBuzzerQr.url).searchParams.get("room");
+    const wsUrl = `ws://127.0.0.1:${port}?room=${encodeURIComponent(buzzerRoomId)}`;
     const host = await connectSocket(wsUrl);
     const tv = await connectSocket(wsUrl);
     const phoneA = await connectSocket(wsUrl);
     const phoneB = await connectSocket(wsUrl);
     sockets.push(host, tv, phoneA, phoneB);
+    const connectedHealth = await (await fetch(`${baseUrl}/healthz`)).json();
+    assert.equal(connectedHealth.activeSockets, 4, "Health endpoint did not count connected sockets");
 
     const teams = [
       { id: 1, name: "Team One", color: "#ef4444" },
@@ -250,14 +315,64 @@ async function checkServer() {
     ];
     const tvSync = waitForMessage(tv, "STATE_SYNC");
     host.send(JSON.stringify({ type: "STATE_SYNC", payload: { activeScreen: "screen-hub", teams } }));
-    await tvSync;
+    assert.equal((await tvSync).payload.roomId, roomId);
 
     const phoneSyncA = waitForMessage(phoneA, "STATE_SYNC");
     const phoneSyncB = waitForMessage(phoneB, "STATE_SYNC");
-    host.send(JSON.stringify({ type: "STATE_SYNC", payload: { activeScreen: "screen-hub", teams } }));
-    await Promise.all([phoneSyncA, phoneSyncB]);
-    phoneA.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { teamId: 1 } }));
-    phoneB.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { teamId: 2 } }));
+    phoneA.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    phoneB.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    const playerSyncs = await Promise.all([phoneSyncA, phoneSyncB]);
+    assert.ok(playerSyncs.every((sync) => sync.payload.roomId === roomId), "Buzzer received state for another room");
+    phoneA.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 1 } }));
+    phoneB.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 2 } }));
+    const registeredHealth = await (await fetch(`${baseUrl}/healthz`)).json();
+    assert.equal(registeredHealth.playerSockets, 2, "Health endpoint did not count registered buzzer players");
+
+    let unchangedPlayerSyncs = 0;
+    const countUnchangedPlayerSyncs = (raw) => {
+      try {
+        if (JSON.parse(raw.toString()).type === "STATE_SYNC") unchangedPlayerSyncs++;
+      } catch {}
+    };
+    phoneA.on("message", countUnchangedPlayerSyncs);
+    const tvContextSync = waitForMessage(tv, "STATE_SYNC");
+    host.send(JSON.stringify({ type: "STATE_SYNC", payload: {
+      activeScreen: "screen-feud",
+      teams,
+      context: { question: "Context-only change" }
+    } }));
+    await tvContextSync;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    phoneA.off("message", countUnchangedPlayerSyncs);
+    assert.equal(unchangedPlayerSyncs, 0, "Context-only host updates resent full state to players");
+
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const timerEndsAt = Date.now() + 15_000;
+    const timerStart = waitForMessage(phoneA, "TIMER_START");
+    const timerStartForRemote = waitForMessage(tv, "TIMER_START");
+    host.send(JSON.stringify({ type: "TIMER_START", payload: { endsAt: timerEndsAt } }));
+    assert.equal((await timerStart).payload.endsAt, timerEndsAt);
+    assert.equal((await timerStartForRemote).payload.endsAt, timerEndsAt);
+    const timerSync = waitForMessage(phoneA, "STATE_SYNC");
+    phoneA.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    assert.equal((await timerSync).payload.timerEndsAt, timerEndsAt);
+    const timerStop = waitForMessage(phoneA, "TIMER_STOP");
+    const timerStopForRemote = waitForMessage(tv, "TIMER_STOP");
+    host.send(JSON.stringify({ type: "TIMER_STOP" }));
+    await timerStop;
+    await timerStopForRemote;
+
+    const scoreDelta = waitForMessage(phoneA, "SCORE_DELTA");
+    host.send(JSON.stringify({ type: "SCORE_DELTA", payload: { teamId: 1, delta: 17 } }));
+    assert.equal((await scoreDelta).payload.score, 17, "Score delta was not relayed");
+    const scoreSync = waitForMessage(phoneA, "STATE_SYNC");
+    phoneA.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    assert.equal((await scoreSync).payload.teams[0].score, 17, "Server did not retain score delta state");
+    const scoreRollback = waitForMessage(phoneA, "SCORE_DELTA");
+    host.send(JSON.stringify({ type: "SCORE_DELTA", payload: { teamId: 1, delta: -17 } }));
+    assert.equal((await scoreRollback).payload.score, 0);
+
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     const locked = Promise.all([
       waitForMessage(host, "BUZZER_LOCKED"),
@@ -286,13 +401,66 @@ async function checkServer() {
     host.send(JSON.stringify({ type: "BUZZER_RESET" }));
     await unlocked;
 
+    let simultaneousLockCount = 0;
+    const countSimultaneousLocks = (raw) => {
+      try {
+        if (JSON.parse(raw.toString()).type === "BUZZER_LOCKED") simultaneousLockCount++;
+      } catch {}
+    };
+    host.on("message", countSimultaneousLocks);
+    const simultaneousLock = waitForMessage(host, "BUZZER_LOCKED");
+    phoneA.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 1 } }));
+    phoneB.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 2 } }));
+    await simultaneousLock;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    host.off("message", countSimultaneousLocks);
+    assert.equal(simultaneousLockCount, 1, "Simultaneous buzzes produced more than one winner");
+    const simultaneousUnlock = waitForMessage(phoneA, "BUZZER_UNLOCKED");
+    host.send(JSON.stringify({ type: "BUZZER_RESET" }));
+    await simultaneousUnlock;
+
+    const ratePhone = await connectSocket(wsUrl);
+    sockets.push(ratePhone);
+    const rateSyncs = waitForMessages(ratePhone, "STATE_SYNC", 5);
+    const rateWarning = waitForMessage(ratePhone, "RATE_LIMITED");
+    for (let index = 0; index < 6; index++) {
+      ratePhone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    }
+    assert.equal((await rateSyncs).length, 5, "Per-socket rate limit allowed excess messages");
+    assert.equal((await rateWarning).payload.retryAfterMs, 1000);
+
+    const zombie = new WebSocket(wsUrl, { autoPong: false });
+    sockets.push(zombie);
+    await new Promise((resolve, reject) => {
+      zombie.once("open", resolve);
+      zombie.once("error", reject);
+    });
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error("Heartbeat did not terminate an unresponsive socket")), 2000);
+      zombie.once("close", () => {
+        clearTimeout(timeout);
+        resolve();
+      });
+    });
+    const healthAfterZombie = await (await fetch(`${baseUrl}/healthz`)).json();
+    assert.equal(healthAfterZombie.activeSockets, 5, "Heartbeat did not remove the zombie socket from its room");
+
     const latePhone = await connectSocket(wsUrl);
     sockets.push(latePhone);
     const latePhoneSync = waitForMessage(latePhone, "STATE_SYNC");
     latePhone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
     const sync = await latePhoneSync;
+    assert.equal(sync.payload.roomId, roomId, "Buzzer QR joined a different room than the TV");
     assert.deepEqual(sync.payload.teams.map((team) => team.name), ["Team One", "Team Two", "New Team"]);
-    latePhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { teamId: 3 } }));
+    const mismatchedRegistration = waitForMessage(latePhone, "PLAYER_REGISTRATION_ERROR");
+    latePhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId: "00000000-0000-4000-8000-000000000000", teamId: 3 } }));
+    const mismatchError = await mismatchedRegistration;
+    assert.equal(mismatchError.payload.code, "ROOM_MISMATCH");
+    assert.match(mismatchError.payload.message, /different TV room/i);
+    const missingTeam = waitForMessage(latePhone, "PLAYER_REGISTRATION_ERROR");
+    latePhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 999 } }));
+    assert.equal((await missingTeam).payload.code, "TEAM_NOT_FOUND");
+    latePhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 3 } }));
     const lateTeamLock = waitForMessage(host, "BUZZER_LOCKED");
     latePhone.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 3 } }));
     const lock = await lateTeamLock;
@@ -320,6 +488,11 @@ async function checkServer() {
     const otherSessionResponse = await fetch(`${baseUrl}/api/sessions`, { method: "POST" });
     assert.equal(otherSessionResponse.status, 201);
     const otherRoomId = (await otherSessionResponse.json()).roomId;
+    const otherBuzzerQrResponse = await fetch(`${baseUrl}/api/buzzer-qr?room=${otherRoomId}`);
+    assert.equal(otherBuzzerQrResponse.status, 200);
+    const otherBuzzerQr = await otherBuzzerQrResponse.json();
+    assert.equal(new URL(otherBuzzerQr.url).searchParams.get("room"), otherRoomId);
+    assert.notEqual(otherBuzzerQr.url, localBuzzerQr.url, "Different TV rooms received the same buzzer QR URL");
     const otherWsUrl = `ws://127.0.0.1:${port}?room=${otherRoomId}`;
     const otherHost = await connectSocket(otherWsUrl);
     const otherTv = await connectSocket(otherWsUrl);
@@ -340,7 +513,9 @@ async function checkServer() {
     await otherTvSync;
     const otherSync = waitForMessage(otherPhone, "STATE_SYNC");
     otherPhone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
-    assert.deepEqual((await otherSync).payload.teams.map((team) => team.name), ["Separate Session"]);
+    const otherPhoneSync = await otherSync;
+    assert.equal(otherPhoneSync.payload.roomId, otherRoomId);
+    assert.deepEqual(otherPhoneSync.payload.teams.map((team) => team.name), ["Separate Session"]);
     await new Promise((resolve) => setTimeout(resolve, 100));
     tv.off("message", detectLeakedState);
     assert.equal(leakedSessionState, false, "A session's state leaked to another TV");
@@ -351,12 +526,13 @@ async function checkServer() {
     sockets.push(...manyPhones);
     const registeredSyncs = manyPhones.map((phone, index) => {
       const sync = waitForMessage(phone, "STATE_SYNC");
-      phone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { teamId: index % 2 + 1 } }));
+      phone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: index % 2 + 1 } }));
       phone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
       return sync;
     });
     const massSyncs = await Promise.all(registeredSyncs);
     assert.ok(massSyncs.every((sync) => sync.payload.teams.length === teams.length));
+    await new Promise((resolve) => setTimeout(resolve, 1100));
     const massPartyMessages = manyPhones.map((phone) => waitForMessage(phone, "PARTY_MODE"));
     host.send(JSON.stringify({ type: "PARTY_MODE", payload: { mode: "bluff-vote" } }));
     await Promise.all(massPartyMessages);
@@ -384,7 +560,8 @@ async function checkServer() {
     assert.equal(idleRoomResponse.status, 201);
     const idleRoomId = (await idleRoomResponse.json()).roomId;
     await new Promise((resolve) => setTimeout(resolve, 4000));
-    assert.equal((await fetch(`${baseUrl}/api/sessions/${idleRoomId}`)).status, 404, "Inactive room survived the 15-minute timeout");
+    assert.equal((await fetch(`${baseUrl}/api/sessions/${idleRoomId}`)).status, 404, "Inactive room survived the two-hour timeout");
+    assert.equal((await fetch(`${baseUrl}/api/sessions/${roomId}`)).status, 200, "Room with connected clients expired despite active sockets");
     assert.equal((await fetch(`${baseUrl}/api/sessions`, { method: "POST" })).status, 201, "Expired room did not free a slot");
   } finally {
     sockets.forEach((socket) => socket.close());
@@ -396,7 +573,7 @@ async function checkServer() {
 async function main() {
   checkClientFiles();
   await checkServer();
-  console.log("Smoke tests passed: resources, phone voting, isolated sessions, and 55 player clients.");
+  console.log("Smoke tests passed: health, compression, rate limits, heartbeat cleanup, isolated rooms, and 55 clients.");
 }
 
 main().catch((error) => {

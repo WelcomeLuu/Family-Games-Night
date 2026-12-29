@@ -40,10 +40,12 @@ const state = {
   gkCurrentCell: null,
   gkTimerId: null,
   gkTimeLeft: 25,
-  buzzerLock: null
+  buzzerLock: null,
+  timerEndsAt: null
 };
 
 const $ = (id) => document.getElementById(id);
+const preloadedImageUrls = new Set();
 let gameRoomId = null;
 let gameRoomEnded = false;
 const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -148,6 +150,16 @@ function getLandmarkSVG(key) {
   return svgs[key] || `<svg viewBox="0 0 200 200"><rect x="40" y="40" width="120" height="120" fill="#64748B"/></svg>`;
 }
 
+function preloadUpcomingImages(items, currentIndex, count = 2) {
+  for (let offset = 1; offset <= count; offset++) {
+    const item = items[(currentIndex + offset) % items.length];
+    if (!item?.imageUrl || preloadedImageUrls.has(item.imageUrl)) continue;
+    preloadedImageUrls.add(item.imageUrl);
+    const image = new Image();
+    image.src = item.imageUrl;
+  }
+}
+
 /* ---------- Toast & Navigation Helpers ---------- */
 let toastTimeout = null;
 function showToast(message) {
@@ -189,12 +201,15 @@ async function closeGameRoom() {
 }
 
 function stopAllTimers() {
+  const timerWasRunning = Number.isFinite(state.timerEndsAt);
   clearInterval(state.brandTimerId);
   clearInterval(state.landmarkTimerId);
   clearInterval(state.gkTimerId);
   state.brandTimerId = null;
   state.landmarkTimerId = null;
   state.gkTimerId = null;
+  state.timerEndsAt = null;
+  if (timerWasRunning) publishBuzzerMessage("TIMER_STOP");
 }
 
 function showScreen(screenId) {
@@ -218,7 +233,6 @@ function renderScoreboard(highlightTeamId = null) {
       </div>`
     )
     .join("");
-  broadcastState();
 }
 
 function awardPoints(teamId, points, reason = "") {
@@ -229,6 +243,7 @@ function awardPoints(teamId, points, reason = "") {
   if (points > 0) SFX.award();
   else SFX.tick();
   renderScoreboard(team.id);
+  publishBuzzerMessage("SCORE_DELTA", { teamId: team.id, delta: points });
   if (typeof saveGameState === "function") saveGameState();
 
   const sign = points > 0 ? "+" : "";
@@ -283,6 +298,7 @@ function renderTeamsEditor() {
       const t = state.teams.find((x) => x.id === Number(e.target.dataset.name));
       if (t) t.name = e.target.value.trim() || "Team";
       renderScoreboard();
+      broadcastState();
       saveGameState();
     });
   });
@@ -318,6 +334,7 @@ function renderTeamsEditor() {
       state.teams = state.teams.filter((t) => t.id !== id);
       renderTeamsEditor();
       renderScoreboard();
+      broadcastState();
       saveGameState();
     });
   });
@@ -440,6 +457,7 @@ function loadBrand(index) {
   stage.innerHTML = item.imageUrl
     ? `<img class="photo-clue" src="${escapeHTML(item.imageUrl)}" alt="Mystery Brand" />`
     : getBrandSVG(item.svgKey);
+  preloadUpcomingImages(list, state.brandIndex);
 
   $("brand-hint-text").textContent = item.hint;
   $("brand-hint-text").classList.add("hidden");
@@ -459,13 +477,15 @@ function loadBrand(index) {
 
 function startBrandTimer() {
   stopAllTimers();
+  const endsAt = startSharedRoundTimer(20);
+  broadcastState();
   state.brandTimeLeft = 20;
   const el = $("brand-timer");
   el.textContent = "20s";
   el.classList.remove("urgent");
 
   state.brandTimerId = setInterval(() => {
-    state.brandTimeLeft--;
+    state.brandTimeLeft = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
     el.textContent = `${state.brandTimeLeft}s`;
     if (state.brandTimeLeft <= 5 && state.brandTimeLeft > 0) {
       el.classList.add("urgent");
@@ -497,6 +517,7 @@ function loadLandmark(index) {
   stage.innerHTML = item.imageUrl
     ? `<img class="photo-clue" src="${escapeHTML(item.imageUrl)}" alt="World Landmark" />`
     : getLandmarkSVG(item.svgKey);
+  preloadUpcomingImages(list, state.landmarkIndex);
 
   $("landmark-hint-text").textContent = item.hint;
   $("landmark-hint-text").classList.add("hidden");
@@ -517,13 +538,15 @@ function loadLandmark(index) {
 
 function startLandmarkTimer() {
   stopAllTimers();
+  const endsAt = startSharedRoundTimer(25);
+  broadcastState();
   state.landmarkTimeLeft = 25;
   const el = $("landmark-timer");
   el.textContent = "25s";
   el.classList.remove("urgent");
 
   state.landmarkTimerId = setInterval(() => {
-    state.landmarkTimeLeft--;
+    state.landmarkTimeLeft = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
     el.textContent = `${state.landmarkTimeLeft}s`;
     if (state.landmarkTimeLeft <= 5 && state.landmarkTimeLeft > 0) {
       el.classList.add("urgent");
@@ -629,10 +652,10 @@ function openGKModal(col, row, category, q) {
   });
 
   $("gk-modal").classList.remove("hidden");
+  const endsAt = startSharedRoundTimer(25);
   broadcastState();
-
   state.gkTimerId = setInterval(() => {
-    state.gkTimeLeft--;
+    state.gkTimeLeft = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
     timerEl.textContent = `${state.gkTimeLeft}s`;
     if (state.gkTimeLeft <= 5 && state.gkTimeLeft > 0) {
       timerEl.classList.add("urgent");
@@ -750,6 +773,7 @@ function bindEvents() {
     });
     renderTeamsEditor();
     renderScoreboard();
+    broadcastState();
     saveGameState();
   });
 
@@ -940,6 +964,7 @@ async function initApp() {
 /* ---------- Host Remote Sync (server.js WebSocket relay) ---------- */
 let tvSocket = null;
 let tvReconnectTimer = null;
+let broadcastStateTimer = null;
 const tvSocketMessageSubscribers = new Set();
 
 function onTVSocketMessage(handler) {
@@ -981,24 +1006,39 @@ function getHostContext() {
   return null;
 }
 
-function broadcastState() {
-  if (!state.data || !tvSocket || tvSocket.readyState !== WebSocket.OPEN) return;
-  tvSocket.send(JSON.stringify({
-    type: "STATE_SYNC",
-    payload: {
-      activeScreen: state.activeScreen,
-      teams: state.teams,
-      context: getHostContext(),
-      buzzerLock: state.buzzerLock
-    }
-  }));
+function broadcastState(immediate = false) {
+  sendTVStateSync({
+    activeScreen: state.activeScreen,
+    teams: state.teams,
+    context: getHostContext(),
+    buzzerLock: state.buzzerLock,
+    timerEndsAt: state.timerEndsAt
+  }, immediate);
+}
+
+function sendTVStateSync(payload, immediate = false) {
+  clearTimeout(broadcastStateTimer);
+  broadcastStateTimer = null;
+  const sendState = () => {
+    broadcastStateTimer = null;
+    if (!state.data || !tvSocket || tvSocket.readyState !== WebSocket.OPEN) return;
+    tvSocket.send(JSON.stringify({
+      type: "STATE_SYNC",
+      payload
+    }));
+  };
+  if (!immediate) {
+    broadcastStateTimer = setTimeout(sendState, 220);
+    return;
+  }
+  sendState();
 }
 
 function handleHostCommand(message) {
   const { type, payload = {} } = message;
   switch (type) {
     case "REQUEST_SYNC":
-      broadcastState();
+      broadcastState(true);
       break;
     case "NAV_HUB":
       showScreen("screen-hub");
@@ -1090,7 +1130,7 @@ function connectTVSocket() {
   const socket = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}?room=${encodeURIComponent(gameRoomId)}`);
   tvSocket = socket;
   tvSocketMessageSubscribers.forEach((handler) => socket.addEventListener("message", handler));
-  socket.addEventListener("open", () => broadcastState());
+  socket.addEventListener("open", () => broadcastState(true));
   socket.addEventListener("message", (event) => {
     try {
       const message = JSON.parse(event.data);
@@ -1100,6 +1140,8 @@ function connectTVSocket() {
         unlockBuzzer(false);
       } else if (message?.type === "ROOM_CLOSED" || message?.type === "ROOM_EXPIRED") {
         showGameRoomEnded(message.payload?.message || "This game room is no longer available.");
+      } else if (message?.type === "RATE_LIMITED") {
+        showToast("Too many rapid updates. Please slow down.");
       } else if (message?.type !== "STATE_SYNC") {
         handleHostCommand(message);
       }
@@ -1144,6 +1186,18 @@ function publishBuzzerMessage(type, payload = {}) {
   }
 }
 
+function startSharedRoundTimer(seconds) {
+  state.timerEndsAt = Date.now() + seconds * 1000;
+  publishBuzzerMessage("TIMER_START", { endsAt: state.timerEndsAt });
+  return state.timerEndsAt;
+}
+
+function stopSharedRoundTimer() {
+  if (!Number.isFinite(state.timerEndsAt)) return;
+  state.timerEndsAt = null;
+  publishBuzzerMessage("TIMER_STOP");
+}
+
 function lockBuzzer(payload) {
   if (!payload || state.buzzerLock) return;
   state.buzzerLock = {
@@ -1181,12 +1235,21 @@ showScreen = (screenId) => {
 
 /* ---------- Auto-Save & Restore (localStorage) ---------- */
 const LEGACY_STORAGE_KEY = "family_tv_trivia_state_v1";
+let saveGameStateTimer = null;
 
 function getStorageKey() {
   return `${LEGACY_STORAGE_KEY}_${gameRoomId || "default"}`;
 }
 
 function saveGameState() {
+  clearTimeout(saveGameStateTimer);
+  saveGameStateTimer = setTimeout(() => {
+    saveGameStateTimer = null;
+    persistGameState();
+  }, 300);
+}
+
+function persistGameState() {
   try {
     const snapshot = {
       teams: state.teams,
@@ -1203,6 +1266,13 @@ function saveGameState() {
     console.warn("Could not save to localStorage:", err);
   }
 }
+
+window.addEventListener("pagehide", () => {
+  if (!saveGameStateTimer) return;
+  clearTimeout(saveGameStateTimer);
+  saveGameStateTimer = null;
+  persistGameState();
+});
 
 function loadGameState() {
   try {

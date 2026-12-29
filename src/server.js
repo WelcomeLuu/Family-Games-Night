@@ -3,6 +3,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
+const zlib = require("zlib");
 const { WebSocketServer } = require("ws");
 const QRCode = require("qrcode");
 
@@ -15,11 +16,17 @@ const PUBLIC_ROOT = path.join(ROOT, "public");
 const DATA_ROOT = path.join(ROOT, "data");
 const ROOM_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ROOM_MAX_COUNT = 50;
-const ROOM_IDLE_TTL_MS = Number(process.env.ROOM_IDLE_TTL_MS || 15 * 60 * 1000);
+const ROOM_IDLE_TTL_MS = Number(process.env.ROOM_IDLE_TTL_MS || 2 * 60 * 60 * 1000);
 if (!Number.isFinite(ROOM_IDLE_TTL_MS) || ROOM_IDLE_TTL_MS <= 0) {
   throw new Error(`Invalid ROOM_IDLE_TTL_MS value: ${process.env.ROOM_IDLE_TTL_MS}`);
 }
 const ROOM_CLEANUP_INTERVAL_MS = Math.min(15_000, Math.max(100, Math.floor(ROOM_IDLE_TTL_MS / 4)));
+const HEARTBEAT_INTERVAL_MS = Number(process.env.HEARTBEAT_INTERVAL_MS || 30_000);
+if (!Number.isFinite(HEARTBEAT_INTERVAL_MS) || HEARTBEAT_INTERVAL_MS <= 0) {
+  throw new Error(`Invalid HEARTBEAT_INTERVAL_MS value: ${process.env.HEARTBEAT_INTERVAL_MS}`);
+}
+const SOCKET_MESSAGE_LIMIT = 5;
+const SOCKET_MESSAGE_WINDOW_MS = 1_000;
 const rooms = new Map();
 
 function createRoom() {
@@ -30,6 +37,8 @@ function createRoom() {
     chameleonRound: null,
     colorClashTarget: null,
     colorClashWon: false,
+    timerEndsAt: null,
+    playerSyncSnapshot: null,
     clients: new Set(),
     lastActivity: Date.now()
   };
@@ -66,26 +75,48 @@ const server = http.createServer(async (req, res) => {
   if (cleanUrl === "/api/sessions" && req.method === "POST") {
     expireInactiveRooms();
     if (rooms.size >= ROOM_MAX_COUNT) {
-      res.writeHead(503, { "Content-Type": "application/json; charset=utf-8" });
+      res.writeHead(503, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
       return res.end(JSON.stringify({
         error: `All ${ROOM_MAX_COUNT} game rooms are in use. Close a TV room or wait for an inactive room to expire.`
       }));
     }
     const roomId = crypto.randomUUID();
     rooms.set(roomId, createRoom());
-    res.writeHead(201, { "Content-Type": "application/json; charset=utf-8" });
+    res.writeHead(201, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
     return res.end(JSON.stringify({ roomId }));
+  }
+
+  if (cleanUrl === "/healthz" && req.method === "GET") {
+    expireInactiveRooms();
+    let activeSockets = 0;
+    let playerSockets = 0;
+    for (const room of rooms.values()) {
+      activeSockets += room.clients.size;
+      for (const client of room.clients) {
+        if (client.isPlayer) playerSockets++;
+      }
+    }
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
+    });
+    return res.end(JSON.stringify({
+      status: "ok",
+      activeRooms: rooms.size,
+      activeSockets,
+      playerSockets
+    }));
   }
 
   const sessionMatch = cleanUrl.match(/^\/api\/sessions\/([^/]+)$/);
   if (sessionMatch && req.method === "DELETE") {
     expireInactiveRooms();
     if (!ROOM_ID_PATTERN.test(sessionMatch[1]) || !rooms.has(sessionMatch[1])) {
-      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
       return res.end(JSON.stringify({ error: "Game room not found" }));
     }
     closeRoom(sessionMatch[1], "ROOM_CLOSED", "This game room was closed by its host.");
-    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
     return res.end(JSON.stringify({ closed: true }));
   }
 
@@ -93,11 +124,11 @@ const server = http.createServer(async (req, res) => {
     expireInactiveRooms();
     const room = rooms.get(sessionMatch[1]);
     if (!ROOM_ID_PATTERN.test(sessionMatch[1]) || !room) {
-      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
       return res.end(JSON.stringify({ error: "Game session not found" }));
     }
     room.lastActivity = Date.now();
-    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
     return res.end(JSON.stringify({ valid: true }));
   }
 
@@ -106,7 +137,7 @@ const server = http.createServer(async (req, res) => {
     const roomId = requestUrl.searchParams.get("room");
     const room = rooms.get(roomId);
     if (!roomId || !ROOM_ID_PATTERN.test(roomId) || !room) {
-      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
       return res.end(JSON.stringify({ error: "Game session not found" }));
     }
     room.lastActivity = Date.now();
@@ -120,11 +151,11 @@ const server = http.createServer(async (req, res) => {
         margin: 2,
         color: { dark: "#090d1f", light: "#ffffff" }
       });
-      res.writeHead(200, { "Content-Type": "application/json" });
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
       return res.end(JSON.stringify({ url: pageUrlString, qrDataUrl }));
     } catch (error) {
       console.error(`Could not generate QR code for ${target}:`, error);
-      res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
+      res.writeHead(500, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
       return res.end(JSON.stringify({ error: "QR generation failed" }));
     }
   }
@@ -153,7 +184,39 @@ const server = http.createServer(async (req, res) => {
       return res.end("404 Not Found");
     }
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
+    const contentType = MIME_TYPES[ext] || "application/octet-stream";
+    const etag = `"${crypto.createHash("sha1").update(content).digest("hex")}"`;
+    const cacheControl = ext === ".html" ? "no-cache" : "public, max-age=300";
+    const headers = {
+      "Content-Type": contentType,
+      "Cache-Control": cacheControl,
+      ETag: etag
+    };
+    if (req.headers["if-none-match"] === etag) {
+      res.writeHead(304, headers);
+      return res.end();
+    }
+
+    const compressible = /^(?:text\/|application\/(?:javascript|json|xml)|image\/svg\+xml)/.test(contentType);
+    const accepts = (encoding) => String(req.headers["accept-encoding"] || "")
+      .split(",")
+      .some((entry) => {
+        const [name, ...parameters] = entry.trim().toLowerCase().split(";");
+        const quality = parameters.find((parameter) => parameter.trim().startsWith("q="));
+        return name === encoding && (!quality || Number(quality.trim().slice(2)) > 0);
+      });
+    if (compressible && content.length >= 1024 && (accepts("br") || accepts("gzip"))) {
+      const encoding = accepts("br") ? "br" : "gzip";
+      const compressed = encoding === "br"
+        ? zlib.brotliCompressSync(content)
+        : zlib.gzipSync(content);
+      headers["Content-Encoding"] = encoding;
+      headers.Vary = "Accept-Encoding";
+      headers["Content-Length"] = compressed.length;
+      res.writeHead(200, headers);
+      return res.end(compressed);
+    }
+    res.writeHead(200, headers);
     res.end(content);
   });
 });
@@ -163,12 +226,17 @@ const wss = new WebSocketServer({ server, maxPayload: 64 * 1024, perMessageDefla
 const COLOR_NAMES = new Set(["RED", "BLUE", "GREEN", "YELLOW", "ORANGE", "PURPLE", "PINK", "CYAN"]);
 
 const heartbeat = setInterval(() => {
-  wss.clients.forEach((client) => {
-    if (!client.isAlive) return client.terminate();
-    client.isAlive = false;
-    client.ping();
-  });
-}, 30000);
+  for (const room of rooms.values()) {
+    for (const client of room.clients) {
+      if (!client.isAlive) {
+        client.terminate();
+        continue;
+      }
+      client.isAlive = false;
+      client.ping();
+    }
+  }
+}, HEARTBEAT_INTERVAL_MS);
 heartbeat.unref();
 wss.on("close", () => clearInterval(heartbeat));
 
@@ -186,8 +254,8 @@ function closeRoom(roomId, messageType, message) {
 
 function expireInactiveRooms(now = Date.now()) {
   for (const [roomId, room] of rooms) {
-    if (now - room.lastActivity >= ROOM_IDLE_TTL_MS) {
-      closeRoom(roomId, "ROOM_EXPIRED", "This game room was removed after 15 minutes without activity.");
+    if (room.clients.size === 0 && now - room.lastActivity >= ROOM_IDLE_TTL_MS) {
+      closeRoom(roomId, "ROOM_EXPIRED", "This game room was removed after 2 hours without activity.");
     }
   }
 }
@@ -205,6 +273,27 @@ function sendToRoom(room, predicate, message) {
   });
 }
 
+function getPlayerSyncPayload(roomId, room) {
+  return {
+    roomId,
+    teams: room.teams,
+    buzzerLock: room.buzzerLock,
+    timerEndsAt: room.timerEndsAt
+  };
+}
+
+function refreshPlayerSyncSnapshot(roomId, room) {
+  room.playerSyncSnapshot = JSON.stringify(getPlayerSyncPayload(roomId, room));
+}
+
+function syncPlayersIfChanged(roomId, room) {
+  const payload = getPlayerSyncPayload(roomId, room);
+  const snapshot = JSON.stringify(payload);
+  if (snapshot === room.playerSyncSnapshot) return;
+  room.playerSyncSnapshot = snapshot;
+  sendToRoom(room, (client) => client.isPlayer, { type: "STATE_SYNC", payload });
+}
+
 wss.on("connection", (ws, request) => {
   let roomId;
   try {
@@ -218,6 +307,7 @@ wss.on("connection", (ws, request) => {
     ws.close(1008, "Invalid game session");
     return;
   }
+  ws.roomId = roomId;
   room.clients.add(ws);
   room.lastActivity = Date.now();
   ws.isAlive = true;
@@ -228,7 +318,7 @@ wss.on("connection", (ws, request) => {
   });
 
   ws.on("message", (raw) => {
-    room.lastActivity = Date.now();
+    const now = Date.now();
     const sendToClients = (predicate, message) => sendToRoom(room, predicate, message);
     let message;
     try {
@@ -239,11 +329,28 @@ wss.on("connection", (ws, request) => {
     }
 
     const { type, payload = {} } = message;
+    const bucket = type === "STATE_SYNC" ? "stateSyncTimestamps" : "messageTimestamps";
+    ws[bucket] = (ws[bucket] || []).filter((timestamp) => now - timestamp < SOCKET_MESSAGE_WINDOW_MS);
+    if (ws[bucket].length >= SOCKET_MESSAGE_LIMIT) {
+      if (!ws.lastRateLimitNotice || now - ws.lastRateLimitNotice >= SOCKET_MESSAGE_WINDOW_MS) {
+        ws.lastRateLimitNotice = now;
+        ws.send(JSON.stringify({
+          type: "RATE_LIMITED",
+          payload: { retryAfterMs: SOCKET_MESSAGE_WINDOW_MS, messageType: type }
+        }));
+      }
+      return;
+    }
+    ws[bucket].push(now);
+    room.lastActivity = now;
+
     if (type === "REQUEST_SYNC") {
       if (payload.role === "player") {
+        const playerPayload = getPlayerSyncPayload(ws.roomId, room);
+        room.playerSyncSnapshot = JSON.stringify(playerPayload);
         ws.send(JSON.stringify({
           type: "STATE_SYNC",
-          payload: { teams: room.teams, buzzerLock: room.buzzerLock }
+          payload: playerPayload
         }));
       } else {
         sendToClients((client) => client !== ws && !client.isPlayer, message);
@@ -252,10 +359,23 @@ wss.on("connection", (ws, request) => {
     }
 
     if (type === "REGISTER_PLAYER") {
+      if (payload.roomId !== ws.roomId) {
+        ws.send(JSON.stringify({
+          type: "PLAYER_REGISTRATION_ERROR",
+          payload: {
+            code: "ROOM_MISMATCH",
+            message: "This buzzer is linked to a different TV room. Scan that TV's Player Buzzer QR code."
+          }
+        }));
+        return;
+      }
       const team = room.teams.find((candidate) => Number(candidate.id) === Number(payload.teamId)) ||
         room.teams.find((candidate) => typeof payload.teamName === "string" && candidate.name === payload.teamName);
       if (!team) {
-        ws.send(JSON.stringify({ type: "PLAYER_REGISTRATION_ERROR" }));
+        ws.send(JSON.stringify({
+          type: "PLAYER_REGISTRATION_ERROR",
+          payload: { code: "TEAM_NOT_FOUND", message: "That team is no longer available. Choose an available team." }
+        }));
         return;
       }
       if (!ws.isPlayer) {
@@ -421,15 +541,46 @@ wss.on("connection", (ws, request) => {
     }
 
     if (type === "BUZZ_IN" && ws.isPlayer) {
+      if (room.buzzerLock) return;
       const team = room.teams.find((candidate) => Number(candidate.id) === ws.playerTeamId);
-      if (!room.buzzerLock && team && Number(payload.teamId) === ws.playerTeamId) {
+      if (team && Number(payload.teamId) === ws.playerTeamId) {
         room.buzzerLock = {
           teamId: ws.playerTeamId,
           teamName: String(team.name || ws.playerTeam || "A team"),
           color: String(team.color || "#fbbf24")
         };
+        refreshPlayerSyncSnapshot(ws.roomId, room);
         sendToClients(() => true, { type: "BUZZER_LOCKED", payload: room.buzzerLock });
       }
+      return;
+    }
+
+    if (type === "SCORE_DELTA" && !ws.isPlayer) {
+      const team = room.teams.find((candidate) => Number(candidate.id) === Number(payload.teamId));
+      const delta = Number(payload.delta);
+      if (!team || !Number.isFinite(delta) || Math.abs(delta) > 10_000) return;
+      team.score = Math.max(0, (Number(team.score) || 0) + delta);
+      refreshPlayerSyncSnapshot(ws.roomId, room);
+      sendToClients((client) => client !== ws, {
+        type: "SCORE_DELTA",
+        payload: { teamId: Number(team.id), score: team.score, delta }
+      });
+      return;
+    }
+
+    if (type === "TIMER_START" && !ws.isPlayer) {
+      const endsAt = Number(payload.endsAt);
+      if (!Number.isFinite(endsAt) || endsAt <= Date.now() || endsAt > Date.now() + 5 * 60_000) return;
+      room.timerEndsAt = endsAt;
+      refreshPlayerSyncSnapshot(ws.roomId, room);
+      sendToClients((client) => client !== ws, { type, payload: { endsAt } });
+      return;
+    }
+
+    if (type === "TIMER_STOP" && !ws.isPlayer) {
+      room.timerEndsAt = null;
+      refreshPlayerSyncSnapshot(ws.roomId, room);
+      sendToClients((client) => client !== ws, { type });
       return;
     }
 
@@ -440,6 +591,7 @@ wss.on("connection", (ws, request) => {
           teamName: String(payload.teamName || "A team"),
           color: String(payload.color || "#fbbf24")
         };
+        refreshPlayerSyncSnapshot(ws.roomId, room);
         sendToClients((client) => client !== ws, { type, payload: room.buzzerLock });
       }
       return;
@@ -447,25 +599,29 @@ wss.on("connection", (ws, request) => {
 
     if (type === "BUZZER_UNLOCKED" && !ws.isPlayer) {
       room.buzzerLock = null;
+      refreshPlayerSyncSnapshot(ws.roomId, room);
       sendToClients((client) => client !== ws, { type });
       return;
     }
 
     if (type === "BUZZER_RESET" && !ws.isPlayer) {
       room.buzzerLock = null;
+      refreshPlayerSyncSnapshot(ws.roomId, room);
       sendToClients((client) => client !== ws, { type: "BUZZER_UNLOCKED" });
       return;
     }
 
     if (type === "STATE_SYNC") {
       room.teams = Array.isArray(payload.teams) ? payload.teams : [];
-      sendToClients((client) => client !== ws && !client.isPlayer, message);
-      const safePayload = {
-        activeScreen: payload.activeScreen,
-        teams: room.teams,
-        buzzerLock: room.buzzerLock
-      };
-      sendToClients((client) => client.isPlayer, { type: "STATE_SYNC", payload: safePayload });
+      sendToClients((client) => client !== ws && !client.isPlayer, {
+        ...message,
+        payload: { ...payload, roomId: ws.roomId }
+      });
+      room.timerEndsAt = Number.isFinite(Number(payload.timerEndsAt)) &&
+        Number(payload.timerEndsAt) > Date.now()
+        ? Number(payload.timerEndsAt)
+        : null;
+      syncPlayersIfChanged(ws.roomId, room);
       return;
     }
 

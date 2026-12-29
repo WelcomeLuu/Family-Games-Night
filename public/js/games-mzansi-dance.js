@@ -256,17 +256,19 @@ function hideDanceExample(buttonId, playerId) {
 function stopDanceTimer() {
   clearInterval(danceState.timerId);
   danceState.timerId = null;
+  stopSharedRoundTimer();
 }
 
 function startDanceCountdown(timerId, seconds = 20) {
   stopDanceTimer();
+  const endsAt = startSharedRoundTimer(seconds);
   danceState.timeLeft = seconds;
   const el = $(timerId);
   el.textContent = `${seconds}s`;
   el.classList.remove("urgent");
 
   danceState.timerId = setInterval(() => {
-    danceState.timeLeft--;
+    danceState.timeLeft = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
     el.textContent = `${danceState.timeLeft}s`;
     if (danceState.timeLeft <= 5 && danceState.timeLeft > 0) {
       el.classList.add("urgent");
@@ -345,6 +347,7 @@ function setupMzansiDancePack() {
   // 2. Append 2 Dance Tiles to Game Hub
   const grid = document.querySelector(".game-grid");
   DANCE_TILES.forEach((t) => {
+    if (grid.querySelector(`.game-tile[data-game="${t.game}"]`)) return;
     const el = document.createElement("article");
     el.className = `game-tile ${t.cls}`;
     el.dataset.game = t.game;
@@ -469,17 +472,45 @@ function setupMzansiDancePack() {
   });
 }
 
-const dancePackReady = (async function initMzansiDance() {
-  try {
-    if (!await chaosPackReady) return false;
-    const res = await fetch("/data/games-mzansi-dance.json");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    danceState.data = await res.json();
-    setupMzansiDancePack();
-    return true;
-  } catch (err) {
-    console.error("Could not load games-mzansi-dance.json:", err);
-    showToast("Mzansi dance games could not be loaded. Check games-mzansi-dance.json and refresh.");
-    return false;
-  }
-})();
+function renderDanceTiles() {
+  const grid = document.querySelector(".game-grid");
+  DANCE_TILES.forEach((tile) => {
+    if (grid.querySelector(`.game-tile[data-game="${tile.game}"]`)) return;
+    const element = document.createElement("article");
+    element.className = `game-tile ${tile.cls}`;
+    element.dataset.game = tile.game;
+    element.innerHTML = `
+      <div class="tile-tag">${escapeHTML(tile.tag)}</div>
+      <h3>${escapeHTML(tile.title)}</h3>
+      <p>${escapeHTML(tile.desc)}</p>
+      <span class="tile-meta">${escapeHTML(tile.meta)}</span>`;
+    grid.appendChild(element);
+  });
+}
+
+let dancePackPromise = null;
+function ensureDancePack() {
+  if (danceState.data) return Promise.resolve(true);
+  if (dancePackPromise) return dancePackPromise;
+  dancePackPromise = (async () => {
+    try {
+      if (!await ensureExtraGames()) {
+        dancePackPromise = null;
+        return false;
+      }
+      const response = await fetch("/data/games-mzansi-dance.json");
+      if (!response.ok) throw new Error(`games-mzansi-dance.json returned HTTP ${response.status}`);
+      danceState.data = await response.json();
+      setupMzansiDancePack();
+      return true;
+    } catch (error) {
+      dancePackPromise = null;
+      console.error("Could not load games-mzansi-dance.json:", error);
+      showToast("Mzansi dance games could not be loaded. Check games-mzansi-dance.json and refresh.");
+      return false;
+    }
+  })();
+  return dancePackPromise;
+}
+
+renderDanceTiles();

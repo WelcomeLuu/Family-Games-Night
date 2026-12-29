@@ -50,8 +50,17 @@ function sendPartyMsg(type, payload = {}) {
   }
 }
 
-function openInstructions(gameKey, isMidGame = false) {
-  const info = extraState.data.instructions[gameKey];
+async function openInstructions(gameKey, isMidGame = false) {
+  let ready = true;
+  if (EXTRA_TILES.some((tile) => tile.game === gameKey)) {
+    ready = await ensureExtraGames();
+  } else if (typeof CHAOS_TILES !== "undefined" && CHAOS_TILES.some((tile) => tile.game === gameKey)) {
+    ready = await ensureChaosPack();
+  } else if (typeof DANCE_TILES !== "undefined" && DANCE_TILES.some((tile) => tile.game === gameKey)) {
+    ready = await ensureDancePack();
+  }
+  if (!ready) return;
+  const info = extraState.data?.instructions?.[gameKey];
   if (!info) {
     launchGameDirectly(gameKey);
     return;
@@ -96,6 +105,7 @@ function launchGameDirectly(gameKey) {
 
 function loadThirtySeconds(idx) {
   clearInterval(extraState.tsTimerId);
+  stopSharedRoundTimer();
   const cards = extraState.data.thirtySeconds;
   extraState.tsIdx = (idx + cards.length) % cards.length;
   extraState.tsTimeLeft = 30;
@@ -126,12 +136,14 @@ function loadThirtySeconds(idx) {
 
 function startThirtySecondsTimer() {
   clearInterval(extraState.tsTimerId);
+  stopSharedRoundTimer();
+  const endsAt = startSharedRoundTimer(30);
   extraState.tsTimeLeft = 30;
   const timer = $("ts-timer");
   timer.textContent = "30s";
   timer.classList.remove("urgent");
   extraState.tsTimerId = setInterval(() => {
-    extraState.tsTimeLeft--;
+    extraState.tsTimeLeft = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
     timer.textContent = `${extraState.tsTimeLeft}s`;
     if (extraState.tsTimeLeft <= 5 && extraState.tsTimeLeft > 0) {
       timer.classList.add("urgent");
@@ -140,6 +152,7 @@ function startThirtySecondsTimer() {
     if (extraState.tsTimeLeft <= 0) {
       clearInterval(extraState.tsTimerId);
       extraState.tsTimerId = null;
+      stopSharedRoundTimer();
       SFX.timeUp();
       timer.textContent = "TIME!";
     }
@@ -396,6 +409,7 @@ function recordUniqueSubmission(submissions, payload) {
 function setupExtraGames() {
   const grid = document.querySelector(".game-grid");
   EXTRA_TILES.forEach((tile) => {
+    if (grid.querySelector(`.game-tile[data-game="${tile.game}"]`)) return;
     const element = document.createElement("article");
     element.className = `game-tile ${tile.cls}`;
     element.dataset.game = tile.game;
@@ -473,6 +487,7 @@ function setupExtraGames() {
     if (screenId !== "screen-thirty-seconds") {
       clearInterval(extraState.tsTimerId);
       extraState.tsTimerId = null;
+      stopSharedRoundTimer();
     }
     originalShowScreen(screenId);
   };
@@ -483,8 +498,8 @@ function setupExtraGames() {
     "screen-higher-lower", "screen-flags-plates", "screen-bluff",
     "screen-chameleon", "screen-herd", "screen-color-clash"
   ]);
-  broadcastState = function () {
-    if (!extraScreens.has(state.activeScreen)) return originalBroadcastState();
+  broadcastState = function (immediate = false) {
+    if (!extraScreens.has(state.activeScreen)) return originalBroadcastState(immediate);
     if (!state.data || !tvSocket || tvSocket.readyState !== WebSocket.OPEN) return;
 
     let context = null;
@@ -522,10 +537,13 @@ function setupExtraGames() {
       }
     }
 
-    tvSocket.send(JSON.stringify({
-      type: "STATE_SYNC",
-      payload: { activeScreen: state.activeScreen, teams: state.teams, context, buzzerLock: state.buzzerLock }
-    }));
+    sendTVStateSync({
+      activeScreen: state.activeScreen,
+      teams: state.teams,
+      context,
+      buzzerLock: state.buzzerLock,
+      timerEndsAt: state.timerEndsAt
+    }, immediate);
   };
 
   onTVSocketMessage((event) => {
@@ -620,16 +638,24 @@ function setupExtraGames() {
   });
 }
 
-const extraGamesReady = (async function initExtraGames() {
-  try {
-    const response = await fetch("/data/games-extra.json");
-    if (!response.ok) throw new Error(`games-extra.json returned HTTP ${response.status}`);
-    extraState.data = await response.json();
-    setupExtraGames();
-    return true;
-  } catch (error) {
-    console.error("Could not load extra games:", error);
-    showToast("Extra games could not be loaded. Check games-extra.json and refresh.");
-    return false;
-  }
-})();
+let extraGamesPromise = null;
+function ensureExtraGames() {
+  if (extraState.data) return Promise.resolve(true);
+  if (extraGamesPromise) return extraGamesPromise;
+  extraGamesPromise = (async () => {
+    try {
+      const response = await fetch("/data/games-extra.json");
+      if (!response.ok) throw new Error(`games-extra.json returned HTTP ${response.status}`);
+      extraState.data = await response.json();
+      return true;
+    } catch (error) {
+      extraGamesPromise = null;
+      console.error("Could not load extra games:", error);
+      showToast("Extra games could not be loaded. Check games-extra.json and refresh.");
+      return false;
+    }
+  })();
+  return extraGamesPromise;
+}
+
+setupExtraGames();

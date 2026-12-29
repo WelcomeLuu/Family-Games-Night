@@ -28,17 +28,19 @@ const chaosState = {
 function stopChaosTimer() {
   clearInterval(chaosState.timerId);
   chaosState.timerId = null;
+  stopSharedRoundTimer();
 }
 
 function startChaosTimer(elId, seconds, urgentAt = 5) {
   stopChaosTimer();
+  const endsAt = startSharedRoundTimer(seconds);
   chaosState.timeLeft = seconds;
   const el = $(elId);
   el.textContent = `${seconds}s`;
   el.classList.remove("urgent");
 
   chaosState.timerId = setInterval(() => {
-    chaosState.timeLeft--;
+    chaosState.timeLeft = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
     el.textContent = `${chaosState.timeLeft}s`;
     if (chaosState.timeLeft <= urgentAt && chaosState.timeLeft > 0) {
       el.classList.add("urgent");
@@ -212,6 +214,7 @@ function setupChaosGames() {
   // 2. Append 6 new tiles into .game-grid (auto-intercepted by games-extra.js!)
   const grid = document.querySelector(".game-grid");
   CHAOS_TILES.forEach((t) => {
+    if (grid.querySelector(`.game-tile[data-game="${t.game}"]`)) return;
     const el = document.createElement("article");
     el.className = `game-tile ${t.cls}`;
     el.dataset.game = t.game;
@@ -334,17 +337,45 @@ function setupChaosGames() {
   });
 }
 
-const chaosPackReady = (async function initChaosPack() {
-  try {
-    if (!await extraGamesReady) return false;
-    const res = await fetch("/data/games-chaos.json");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    chaosState.data = await res.json();
-    setupChaosGames();
-    return true;
-  } catch (err) {
-    console.error("Could not load games-chaos.json:", err);
-    showToast("Chaos games could not be loaded. Check games-chaos.json and refresh.");
-    return false;
-  }
-})();
+function renderChaosTiles() {
+  const grid = document.querySelector(".game-grid");
+  CHAOS_TILES.forEach((tile) => {
+    if (grid.querySelector(`.game-tile[data-game="${tile.game}"]`)) return;
+    const element = document.createElement("article");
+    element.className = `game-tile ${tile.cls}`;
+    element.dataset.game = tile.game;
+    element.innerHTML = `
+      <div class="tile-tag">${escapeHTML(tile.tag)}</div>
+      <h3>${escapeHTML(tile.title)}</h3>
+      <p>${escapeHTML(tile.desc)}</p>
+      <span class="tile-meta">${escapeHTML(tile.meta)}</span>`;
+    grid.appendChild(element);
+  });
+}
+
+let chaosPackPromise = null;
+function ensureChaosPack() {
+  if (chaosState.data) return Promise.resolve(true);
+  if (chaosPackPromise) return chaosPackPromise;
+  chaosPackPromise = (async () => {
+    try {
+      if (!await ensureExtraGames()) {
+        chaosPackPromise = null;
+        return false;
+      }
+      const response = await fetch("/data/games-chaos.json");
+      if (!response.ok) throw new Error(`games-chaos.json returned HTTP ${response.status}`);
+      chaosState.data = await response.json();
+      setupChaosGames();
+      return true;
+    } catch (error) {
+      chaosPackPromise = null;
+      console.error("Could not load games-chaos.json:", error);
+      showToast("Chaos games could not be loaded. Check games-chaos.json and refresh.");
+      return false;
+    }
+  })();
+  return chaosPackPromise;
+}
+
+renderChaosTiles();

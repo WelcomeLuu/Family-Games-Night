@@ -71,6 +71,25 @@
       background: var(--yellow);
     }
 
+    .room-badge {
+      color: var(--card-light);
+      font-size: 0.78rem;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .connection-meta {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .round-timer {
+      min-height: 1.15rem;
+      color: var(--yellow);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
     .change-btn {
       background: var(--card-light);
       color: var(--ink);
@@ -298,7 +317,11 @@
 </head>
 <body>
   <header>
-    <span class="status-dot" id="conn-status">Connecting...</span>
+    <div class="connection-meta">
+      <span class="status-dot" id="conn-status">Connecting...</span>
+      <span class="room-badge" id="room-id-badge"></span>
+      <span class="round-timer" id="round-timer"></span>
+    </div>
     <button id="btn-change-team" class="change-btn hidden">Switch Team</button>
   </header>
 
@@ -332,8 +355,14 @@
     let myTeam = null;
     let currentLock = null;
     let roomEnded = false;
+    let reconnectAttempt = 0;
+    let wakeLock = null;
+    let roundTimerEndsAt = null;
+    let roundTimerInterval = null;
 
+    const roomId = new URLSearchParams(location.search).get("room") || "";
     const connStatus = document.getElementById("conn-status");
+    const roomIdBadge = document.getElementById("room-id-badge");
     const viewPicker = document.getElementById("view-picker");
     const viewBuzzer = document.getElementById("view-buzzer");
     const teamListEl = document.getElementById("team-list");
@@ -345,6 +374,8 @@
     const partyTitle = document.getElementById("party-title");
     const partySub = document.getElementById("party-sub");
     const partyBody = document.getElementById("party-body");
+    roomIdBadge.textContent = roomId ? `TV room ${roomId}` : "No TV room selected";
+    roomIdBadge.title = roomId || "Scan the Player Buzzer QR code from the TV hub.";
     let partyPlayerId = sessionStorage.getItem("family-trivia-player-id");
     if (!partyPlayerId) {
       partyPlayerId = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -356,7 +387,7 @@
       if (registeredSocket === socket && registeredTeamId === Number(myTeam.id) && registeredTeamName === myTeam.name) return;
       socket.send(JSON.stringify({
         type: "REGISTER_PLAYER",
-        payload: { teamId: myTeam.id, teamName: myTeam.name }
+        payload: { roomId, teamId: myTeam.id, teamName: myTeam.name }
       }));
       registeredSocket = socket;
       registeredTeamId = Number(myTeam.id);
@@ -365,22 +396,70 @@
 
     function scheduleReconnect() {
       if (roomEnded || reconnectTimer || document.visibilityState === "hidden") return;
+      const delay = Math.min(30_000, 1_000 * (2 ** reconnectAttempt)) + Math.random() * 1_000;
+      reconnectAttempt++;
       reconnectTimer = setTimeout(() => {
         reconnectTimer = null;
         connect();
-      }, 1000);
+      }, delay);
+    }
+
+    function updateRoundTimer(endsAt) {
+      if (endsAt === roundTimerEndsAt) return;
+      roundTimerEndsAt = Number.isFinite(Number(endsAt)) && Number(endsAt) > Date.now()
+        ? Number(endsAt)
+        : null;
+      clearInterval(roundTimerInterval);
+      roundTimerInterval = null;
+      const timerEl = document.getElementById("round-timer");
+      if (!roundTimerEndsAt) {
+        timerEl.textContent = "";
+        return;
+      }
+      const render = () => {
+        const remaining = Math.max(0, Math.ceil((roundTimerEndsAt - Date.now()) / 1000));
+        timerEl.textContent = remaining ? `Round timer: ${remaining}s` : "Round timer: TIME!";
+        if (!remaining) {
+          clearInterval(roundTimerInterval);
+          roundTimerInterval = null;
+          roundTimerEndsAt = null;
+        }
+      };
+      render();
+      roundTimerInterval = setInterval(render, 1000);
+    }
+
+    async function updateWakeLock() {
+      if (!navigator.wakeLock || document.visibilityState !== "visible" || roomEnded || !myTeam) {
+        if (!wakeLock) return;
+        const currentLock = wakeLock;
+        wakeLock = null;
+        try {
+          await currentLock.release();
+        } catch (error) {
+          console.warn("Could not release the screen wake lock:", error);
+        }
+        return;
+      }
+      if (wakeLock) return;
+      try {
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", () => { wakeLock = null; });
+      } catch (error) {
+        console.warn("Screen wake lock is unavailable:", error);
+      }
     }
 
     function connect() {
       if (roomEnded) return;
       if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
       const proto = location.protocol === "https:" ? "wss" : "ws";
-      const roomId = new URLSearchParams(location.search).get("room");
       const connection = new WebSocket(`${proto}://${location.host}?room=${encodeURIComponent(roomId || "")}`);
       socket = connection;
 
       connection.onopen = () => {
         if (socket !== connection) return;
+        reconnectAttempt = 0;
         connStatus.textContent = "Live Connected";
         connStatus.classList.remove("reconnecting");
         connection.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
@@ -407,19 +486,47 @@
         let msg;
         try { msg = JSON.parse(event.data); } catch { return; }
 
-        if (msg.type === "ROOM_CLOSED" || msg.type === "ROOM_EXPIRED") {
+        if (msg.type === "PLAYER_REGISTRATION_ERROR") {
+          const errorMessage = msg.payload?.message || "Could not join that team. Choose an available team.";
+          if (msg.payload?.code === "ROOM_MISMATCH") {
+            roomEnded = true;
+            updateWakeLock();
+            connection.close();
+            teamListEl.textContent = errorMessage;
+            viewParty.classList.add("hidden");
+            viewBuzzer.classList.add("hidden");
+            viewPicker.classList.remove("hidden");
+            btnChange.classList.add("hidden");
+            connStatus.textContent = "Wrong TV room";
+          } else {
+            connStatus.textContent = errorMessage;
+            renderTeamPicker();
+          }
+        } else if (msg.type === "ROOM_CLOSED" || msg.type === "ROOM_EXPIRED") {
           roomEnded = true;
           clearTimeout(reconnectTimer);
           reconnectTimer = null;
+          updateWakeLock();
           connStatus.textContent = "Game room closed";
           teamListEl.textContent = msg.payload?.message || "This game room is no longer available.";
           viewParty.classList.add("hidden");
           viewBuzzer.classList.add("hidden");
           viewPicker.classList.remove("hidden");
           btnChange.classList.add("hidden");
+        } else if (msg.type === "STATE_SYNC" && msg.payload?.roomId !== roomId) {
+          roomEnded = true;
+          updateWakeLock();
+          connection.close();
+          teamListEl.textContent = "This buzzer connected to a different TV room. Scan the Player Buzzer QR code on your TV.";
+          viewParty.classList.add("hidden");
+          viewBuzzer.classList.add("hidden");
+          viewPicker.classList.remove("hidden");
+          btnChange.classList.add("hidden");
+          connStatus.textContent = "Wrong TV room";
         } else if (msg.type === "STATE_SYNC" && msg.payload?.teams) {
           teams = msg.payload.teams;
           currentLock = msg.payload.buzzerLock || null;
+          updateRoundTimer(msg.payload.timerEndsAt);
           renderTeamPicker();
           if (myTeam) {
             const updatedTeam = teams.find((team) => team.id === myTeam.id);
@@ -441,12 +548,19 @@
               updateBuzzerUI();
             }
           }
+          updateWakeLock();
         } else if (msg.type === "BUZZER_LOCKED") {
           currentLock = msg.payload;
           updateBuzzerUI();
         } else if (msg.type === "BUZZER_UNLOCKED") {
           currentLock = null;
           updateBuzzerUI();
+        } else if (msg.type === "TIMER_START") {
+          updateRoundTimer(msg.payload?.endsAt);
+        } else if (msg.type === "TIMER_STOP") {
+          updateRoundTimer(null);
+        } else if (msg.type === "RATE_LIMITED") {
+          connStatus.textContent = "Please slow down and try again";
         } else if (msg.type === "PARTY_MODE" && myTeam) {
           renderPartyMode(msg.payload || {});
         } else if (msg.type === "COLOR_CLASH_WIN" && myTeam) {
@@ -469,7 +583,13 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") refreshConnection();
+      updateWakeLock();
+      if (document.visibilityState === "hidden") {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+        return;
+      }
+      refreshConnection();
     });
     window.addEventListener("online", refreshConnection);
 
@@ -495,6 +615,7 @@
       btnChange.classList.remove("hidden");
       registerPlayer();
       updateBuzzerUI();
+      updateWakeLock();
     }
 
     function renderPartyMode(p) {
@@ -673,7 +794,31 @@
       btnChange.classList.add("hidden");
     });
 
-    connect();
+    async function startBuzzer() {
+      if (!roomId) {
+        roomEnded = true;
+        teamListEl.textContent = "This buzzer link has no room ID. Scan the Player Buzzer QR code on the TV hub.";
+        connStatus.textContent = "Select a TV room";
+        return;
+      }
+      try {
+        const response = await fetch(`/api/sessions/${encodeURIComponent(roomId)}`);
+        if (!response.ok) {
+          roomEnded = true;
+          teamListEl.textContent = "This TV room is no longer active. Scan a current Player Buzzer QR code.";
+          connStatus.textContent = "Room not found";
+          return;
+        }
+        connect();
+      } catch (error) {
+        console.error("Could not verify the TV room for this buzzer:", error);
+        connStatus.textContent = "Reconnecting...";
+        connStatus.classList.add("reconnecting");
+        scheduleReconnect();
+      }
+    }
+
+    startBuzzer();
   </script>
 </body>
 </html>
