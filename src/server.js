@@ -186,7 +186,7 @@ const server = http.createServer(async (req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
     const etag = `"${crypto.createHash("sha1").update(content).digest("hex")}"`;
-    const cacheControl = ext === ".html" ? "no-cache" : "public, max-age=300";
+    const cacheControl = [".html", ".js"].includes(ext) ? "no-cache" : "public, max-age=300";
     const headers = {
       "Content-Type": contentType,
       "Cache-Control": cacheControl,

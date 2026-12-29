@@ -246,6 +246,17 @@ async function checkServer() {
       assert.equal(response.status, 200, `${resource} did not load`);
       assert.ok(response.headers.get("cache-control"), `${resource} is missing cache policy`);
     }
+    for (const resource of ["/", "/host.html", "/buzzer.html", "/js/app.js"]) {
+      const response = await requestHttp(port, resource);
+      assert.equal(response.status, 200, `${resource} did not load`);
+      assert.equal(response.headers["cache-control"], "no-cache", `${resource} can remain stale after a deploy`);
+      assert.ok(response.headers.etag, `${resource} is missing an ETag`);
+      const revalidated = await requestHttp(port, resource, { "if-none-match": response.headers.etag });
+      assert.equal(revalidated.status, 304, `${resource} ETag did not trigger revalidation`);
+      assert.equal(revalidated.headers["cache-control"], "no-cache");
+    }
+    const cachedImage = await requestHttp(port, "/assets/brands/acer.svg");
+    assert.equal(cachedImage.headers["cache-control"], "public, max-age=300", "Static image caching was changed");
     const compressed = await requestHttp(port, "/data/games-extra.json", { "accept-encoding": "gzip" });
     assert.equal(compressed.status, 200);
     assert.equal(compressed.headers["content-encoding"], "gzip", "Static JSON was not compressed");
@@ -401,6 +412,14 @@ async function checkServer() {
     host.send(JSON.stringify({ type: "BUZZER_RESET" }));
     await unlocked;
 
+    const sleepingPhone = await connectSocket(wsUrl);
+    sockets.push(sleepingPhone);
+    const initialSleepingSync = waitForMessage(sleepingPhone, "STATE_SYNC");
+    sleepingPhone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    await initialSleepingSync;
+    sleepingPhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 2 } }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
     let simultaneousLockCount = 0;
     const countSimultaneousLocks = (raw) => {
       try {
@@ -408,16 +427,36 @@ async function checkServer() {
       } catch {}
     };
     host.on("message", countSimultaneousLocks);
-    const simultaneousLock = waitForMessage(host, "BUZZER_LOCKED");
+    const simultaneousLock = Promise.all([
+      waitForMessage(host, "BUZZER_LOCKED"),
+      waitForMessage(sleepingPhone, "BUZZER_LOCKED")
+    ]);
     phoneA.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 1 } }));
     phoneB.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 2 } }));
-    await simultaneousLock;
+    const [winningLock, sleepingPhoneLock] = await simultaneousLock;
+    assert.equal(sleepingPhoneLock.payload.teamId, winningLock.payload.teamId);
     await new Promise((resolve) => setTimeout(resolve, 100));
     host.off("message", countSimultaneousLocks);
     assert.equal(simultaneousLockCount, 1, "Simultaneous buzzes produced more than one winner");
+    const recoveryEndsAt = Date.now() + 60_000;
+    const sleepTimerStart = waitForMessage(sleepingPhone, "TIMER_START");
+    host.send(JSON.stringify({ type: "TIMER_START", payload: { endsAt: recoveryEndsAt } }));
+    assert.equal((await sleepTimerStart).payload.endsAt, recoveryEndsAt);
+    const sleepingPhoneClosed = new Promise((resolve) => sleepingPhone.once("close", resolve));
+    sleepingPhone.close();
+    await sleepingPhoneClosed;
+    const reconnectedPhone = await connectSocket(wsUrl);
+    sockets.push(reconnectedPhone);
+    const recoveredState = waitForMessage(reconnectedPhone, "STATE_SYNC");
+    reconnectedPhone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
+    const recoverySync = await recoveredState;
+    assert.equal(recoverySync.payload.buzzerLock.teamId, winningLock.payload.teamId, "Reconnect sync did not restore the buzzer lock");
+    assert.equal(recoverySync.payload.timerEndsAt, recoveryEndsAt, "Reconnect sync did not restore the active timer");
     const simultaneousUnlock = waitForMessage(phoneA, "BUZZER_UNLOCKED");
     host.send(JSON.stringify({ type: "BUZZER_RESET" }));
     await simultaneousUnlock;
+    host.send(JSON.stringify({ type: "TIMER_STOP" }));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     const ratePhone = await connectSocket(wsUrl);
     sockets.push(ratePhone);
@@ -443,7 +482,7 @@ async function checkServer() {
       });
     });
     const healthAfterZombie = await (await fetch(`${baseUrl}/healthz`)).json();
-    assert.equal(healthAfterZombie.activeSockets, 5, "Heartbeat did not remove the zombie socket from its room");
+    assert.equal(healthAfterZombie.activeSockets, 6, "Heartbeat did not remove the zombie socket from its room");
 
     const latePhone = await connectSocket(wsUrl);
     sockets.push(latePhone);
