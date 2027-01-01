@@ -1632,8 +1632,35 @@ button:disabled {
 }
 
 @media (max-width: 640px) {
-  .tv-header { padding: 0.75rem 1rem; }
-  .tv-stage { padding: 1rem; }
+  .tv-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.75rem;
+  }
+  .brand-lockup {
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .brand-lockup h1 { font-size: clamp(1rem, 5vw, 1.35rem); }
+  .brand-badge { font-size: 0.68rem; padding: 0.2rem 0.45rem; }
+  .age-pill { font-size: 0.72rem; padding: 0.15rem 0.45rem; }
+  .scoreboard-bar { flex: 1 1 100%; gap: 0.45rem; }
+  .score-chip { padding: 0.3rem 0.55rem; font-size: 0.82rem; }
+  .score-chip .team-dot { width: 14px; height: 14px; }
+  .header-controls {
+    flex: 1 1 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .icon-btn { padding: 0.4rem 0.55rem; font-size: 0.78rem; }
+  .tv-stage { padding: 0.75rem; }
+  .hub-intro { margin-bottom: 1.25rem; }
+  .hub-intro h2 { font-size: clamp(1.7rem, 8vw, 2.1rem); }
+  .hub-intro p { font-size: 1rem; }
+  .game-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .game-tile { min-width: 0; padding: 1.15rem; }
+  .hub-footer { margin-top: 1.5rem; }
   .inst-card { padding: 1.15rem; }
   .cham-grid { grid-template-columns: repeat(2, 1fr); }
   .ts-item-row { font-size: 1.2rem; }
