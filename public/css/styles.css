@@ -1655,6 +1655,22 @@ button:disabled {
   }
   .icon-btn { padding: 0.4rem 0.55rem; font-size: 0.78rem; }
   .tv-stage { padding: 0.75rem; }
+  .setup-card { padding: 1rem; }
+  .setup-header h2 { font-size: clamp(1.7rem, 8vw, 2.25rem); }
+  .subtitle { font-size: 1rem; }
+  .setup-mode-bar { align-items: stretch; }
+  .setup-mode-bar > * { width: 100%; }
+  .player-counter { padding: 0.45rem 0.7rem; font-size: 0.92rem; text-align: center; }
+  .teams-editor { grid-template-columns: minmax(0, 1fr); }
+  .team-edit-card { min-width: 0; padding: 1rem; }
+  .setup-footer { align-items: stretch; }
+  .setup-footer .hint-text { width: 100%; }
+  .qr-pair { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .host-qr-box { min-width: 0; gap: 0.65rem; padding: 0.65rem; }
+  .host-qr-box img { width: clamp(72px, 28vw, 96px); height: auto; aspect-ratio: 1; }
+  .host-qr-text { min-width: 0; flex: 1; }
+  .host-qr-text code { overflow-wrap: anywhere; }
+  .setup-footer #btn-start-night { width: 100%; padding: 0.9rem 1rem; }
   .hub-intro { margin-bottom: 1.25rem; }
   .hub-intro h2 { font-size: clamp(1.7rem, 8vw, 2.1rem); }
   .hub-intro p { font-size: 1rem; }
@@ -1670,6 +1686,15 @@ button:disabled {
     flex-wrap: wrap;
     border-radius: var(--radius-lg);
   }
+}
+
+@media (max-width: 300px) {
+  .host-qr-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .host-qr-box img { width: 84px; }
+  .host-qr-text { width: 100%; }
 }
 
 /* ---------- Mzansi Dance Floor & Beat Visualizer ---------- */
