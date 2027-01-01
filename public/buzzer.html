@@ -326,8 +326,8 @@
   </header>
 
   <section id="view-picker" class="picker-wrap">
-    <h1>Join Team Buzzer</h1>
-    <p>Select your team to activate your buzzer.</p>
+    <h1 id="picker-title">Join Team Buzzer</h1>
+    <p id="picker-subtitle">Select your team, then your name, to activate your buzzer.</p>
     <div id="team-list" class="team-list">
       <p style="color:var(--muted)">Waiting for TV teams...</p>
     </div>
@@ -351,8 +351,13 @@
     let registeredSocket = null;
     let registeredTeamId = null;
     let registeredTeamName = null;
+    let registeredMemberIndex = null;
+    let registeredMemberName = null;
     let teams = [];
+    let selectedTeam = null;
     let myTeam = null;
+    let myMemberIndex = null;
+    let myMemberName = null;
     let currentLock = null;
     let roomEnded = false;
     let reconnectAttempt = 0;
@@ -365,6 +370,8 @@
     const roomIdBadge = document.getElementById("room-id-badge");
     const viewPicker = document.getElementById("view-picker");
     const viewBuzzer = document.getElementById("view-buzzer");
+    const pickerTitle = document.getElementById("picker-title");
+    const pickerSubtitle = document.getElementById("picker-subtitle");
     const teamListEl = document.getElementById("team-list");
     const btnChange = document.getElementById("btn-change-team");
     const myTeamBanner = document.getElementById("my-team-banner");
@@ -383,15 +390,23 @@
     }
 
     function registerPlayer() {
-      if (!myTeam || !socket || socket.readyState !== WebSocket.OPEN) return;
-      if (registeredSocket === socket && registeredTeamId === Number(myTeam.id) && registeredTeamName === myTeam.name) return;
+      if (!myTeam || myMemberIndex === null || !socket || socket.readyState !== WebSocket.OPEN) return;
+      if (
+        registeredSocket === socket &&
+        registeredTeamId === Number(myTeam.id) &&
+        registeredTeamName === myTeam.name &&
+        registeredMemberIndex === myMemberIndex &&
+        registeredMemberName === myMemberName
+      ) return;
       socket.send(JSON.stringify({
         type: "REGISTER_PLAYER",
-        payload: { roomId, teamId: myTeam.id, teamName: myTeam.name }
+        payload: { roomId, teamId: myTeam.id, teamName: myTeam.name, memberIndex: myMemberIndex }
       }));
       registeredSocket = socket;
       registeredTeamId = Number(myTeam.id);
       registeredTeamName = myTeam.name;
+      registeredMemberIndex = myMemberIndex;
+      registeredMemberName = myMemberName;
     }
 
     function scheduleReconnect() {
@@ -473,6 +488,8 @@
         registeredSocket = null;
         registeredTeamId = null;
         registeredTeamName = null;
+        registeredMemberIndex = null;
+        registeredMemberName = null;
         connStatus.textContent = "Reconnecting...";
         connStatus.classList.add("reconnecting");
         updateBuzzerUI();
@@ -498,6 +515,10 @@
             viewPicker.classList.remove("hidden");
             btnChange.classList.add("hidden");
             connStatus.textContent = "Wrong TV room";
+          } else if (msg.payload?.code === "MEMBER_NOT_FOUND") {
+            clearPlayerSelection(true);
+            connStatus.textContent = errorMessage;
+            renderTeamPicker();
           } else {
             connStatus.textContent = errorMessage;
             renderTeamPicker();
@@ -527,21 +548,19 @@
           teams = msg.payload.teams;
           currentLock = msg.payload.buzzerLock || null;
           updateRoundTimer(msg.payload.timerEndsAt);
+          if (selectedTeam) selectedTeam = teams.find((team) => Number(team.id) === Number(selectedTeam.id)) || null;
           renderTeamPicker();
           if (myTeam) {
-            const updatedTeam = teams.find((team) => team.id === myTeam.id);
-            if (!updatedTeam) {
-              myTeam = null;
-              registeredSocket = null;
-              registeredTeamId = null;
-              registeredTeamName = null;
-              viewParty.classList.add("hidden");
-              viewBuzzer.classList.add("hidden");
-              viewPicker.classList.remove("hidden");
-              btnChange.classList.add("hidden");
+            const updatedTeam = teams.find((team) => Number(team.id) === Number(myTeam.id));
+            const updatedMemberName = updatedTeam && Array.isArray(updatedTeam.members)
+              ? String(updatedTeam.members[myMemberIndex] || "").trim()
+              : "";
+            if (!updatedTeam || updatedMemberName !== myMemberName) {
+              clearPlayerSelection(true);
+              renderTeamPicker();
             } else {
               myTeam = updatedTeam;
-              myTeamBanner.textContent = updatedTeam.name;
+              myTeamBanner.textContent = `${updatedTeam.name} — ${myMemberName}`;
               myTeamBanner.style.setProperty("--team-color", updatedTeam.color);
               registerPlayer();
               if (viewParty.classList.contains("hidden")) viewBuzzer.classList.remove("hidden");
@@ -595,19 +614,63 @@
 
     function renderTeamPicker() {
       teamListEl.innerHTML = "";
+      if (selectedTeam) {
+        pickerTitle.textContent = selectedTeam.name;
+        pickerSubtitle.textContent = "Select your name to activate your buzzer.";
+        const backButton = document.createElement("button");
+        backButton.type = "button";
+        backButton.className = "team-pick-btn";
+        backButton.textContent = "← Choose a different team";
+        backButton.addEventListener("click", () => {
+          selectedTeam = null;
+          renderTeamPicker();
+        });
+        teamListEl.appendChild(backButton);
+
+        const members = Array.isArray(selectedTeam.members)
+          ? selectedTeam.members
+            .map((name, index) => ({ name: String(name || "").trim(), index }))
+            .filter((member) => member.name)
+          : [];
+        if (members.length === 0) {
+          const emptyMessage = document.createElement("p");
+          emptyMessage.textContent = "This team has no named members. Ask the host to update the roster.";
+          teamListEl.appendChild(emptyMessage);
+        }
+        members.forEach((member) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "team-pick-btn";
+          btn.style.setProperty("--team-color", selectedTeam.color);
+          btn.textContent = member.name;
+          btn.addEventListener("click", () => selectMember(selectedTeam, member.index, member.name));
+          teamListEl.appendChild(btn);
+        });
+        return;
+      }
+
+      pickerTitle.textContent = "Join Team Buzzer";
+      pickerSubtitle.textContent = "Select your team, then your name, to activate your buzzer.";
       teams.forEach((t) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "team-pick-btn";
         btn.style.setProperty("--team-color", t.color);
         btn.textContent = t.name;
-        btn.onclick = () => selectTeam(t);
+        btn.addEventListener("click", () => {
+          selectedTeam = t;
+          renderTeamPicker();
+        });
         teamListEl.appendChild(btn);
       });
     }
 
-    function selectTeam(team) {
+    function selectMember(team, memberIndex, memberName) {
       myTeam = team;
-      myTeamBanner.textContent = team.name;
+      myMemberIndex = memberIndex;
+      myMemberName = memberName;
+      selectedTeam = null;
+      myTeamBanner.textContent = `${team.name} — ${memberName}`;
       myTeamBanner.style.setProperty("--team-color", team.color);
       viewPicker.classList.add("hidden");
       viewParty.classList.add("hidden");
@@ -616,6 +679,25 @@
       registerPlayer();
       updateBuzzerUI();
       updateWakeLock();
+    }
+
+    function clearPlayerSelection(unregister) {
+      if (unregister && socket?.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ type: "UNREGISTER_PLAYER" }));
+      }
+      selectedTeam = null;
+      myTeam = null;
+      myMemberIndex = null;
+      myMemberName = null;
+      registeredSocket = null;
+      registeredTeamId = null;
+      registeredTeamName = null;
+      registeredMemberIndex = null;
+      registeredMemberName = null;
+      viewParty.classList.add("hidden");
+      viewBuzzer.classList.add("hidden");
+      viewPicker.classList.remove("hidden");
+      btnChange.classList.add("hidden");
     }
 
     function renderPartyMode(p) {
@@ -756,7 +838,7 @@
         btnBuzz.textContent = "BUZZ!";
         buzzStatus.textContent = "Ready — tap to buzz in!";
         buzzStatus.style.color = "var(--green)";
-      } else if (currentLock.teamId === myTeam.id) {
+      } else if (currentLock.teamId === myTeam.id && currentLock.memberIndex === myMemberIndex) {
         btnBuzz.disabled = true;
         btnBuzz.classList.add("winner");
         btnBuzz.textContent = "FIRST!";
@@ -766,7 +848,9 @@
         btnBuzz.disabled = true;
         btnBuzz.classList.add("locked");
         btnBuzz.textContent = "LOCKED";
-        buzzStatus.textContent = `${currentLock.teamName} buzzed first!`;
+        buzzStatus.textContent = currentLock.playerName
+          ? `${currentLock.playerName} from ${currentLock.teamName} buzzed first!`
+          : `${currentLock.teamName} buzzed first!`;
         buzzStatus.style.color = "var(--muted)";
       }
     }
@@ -776,22 +860,13 @@
       navigator.vibrate?.(120);
       socket.send(JSON.stringify({
         type: "BUZZ_IN",
-        payload: { teamId: myTeam.id }
+        payload: { teamId: myTeam.id, memberIndex: myMemberIndex }
       }));
     });
 
     btnChange.addEventListener("click", () => {
-      if (socket?.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify({ type: "UNREGISTER_PLAYER" }));
-      }
-      registeredSocket = null;
-      registeredTeamId = null;
-      registeredTeamName = null;
-      myTeam = null;
-      viewParty.classList.add("hidden");
-      viewBuzzer.classList.add("hidden");
-      viewPicker.classList.remove("hidden");
-      btnChange.classList.add("hidden");
+      clearPlayerSelection(true);
+      renderTeamPicker();
     });
 
     async function startBuzzer() {

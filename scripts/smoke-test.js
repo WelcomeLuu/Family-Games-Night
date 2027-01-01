@@ -320,9 +320,9 @@ async function checkServer() {
     assert.equal(connectedHealth.activeSockets, 4, "Health endpoint did not count connected sockets");
 
     const teams = [
-      { id: 1, name: "Team One", color: "#ef4444" },
-      { id: 2, name: "Team Two", color: "#3b82f6" },
-      { id: 3, name: "New Team", color: "#22c55e" }
+      { id: 1, name: "Team One", color: "#ef4444", members: ["Player One", "Player Two"] },
+      { id: 2, name: "Team Two", color: "#3b82f6", members: ["Player Three"] },
+      { id: 3, name: "New Team", color: "#22c55e", members: ["Player Four"] }
     ];
     const tvSync = waitForMessage(tv, "STATE_SYNC");
     host.send(JSON.stringify({ type: "STATE_SYNC", payload: { activeScreen: "screen-hub", teams } }));
@@ -334,10 +334,24 @@ async function checkServer() {
     phoneB.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
     const playerSyncs = await Promise.all([phoneSyncA, phoneSyncB]);
     assert.ok(playerSyncs.every((sync) => sync.payload.roomId === roomId), "Buzzer received state for another room");
-    phoneA.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 1 } }));
-    phoneB.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 2 } }));
+    phoneA.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 1, memberIndex: 0 } }));
+    phoneB.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 2, memberIndex: 0 } }));
     const registeredHealth = await (await fetch(`${baseUrl}/healthz`)).json();
     assert.equal(registeredHealth.playerSockets, 2, "Health endpoint did not count registered buzzer players");
+
+    const sameTeamLock = waitForMessage(host, "BUZZER_LOCKED");
+    phoneB.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 1, memberIndex: 1 } }));
+    phoneB.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 1, memberIndex: 1 } }));
+    const sameTeamWinner = await sameTeamLock;
+    assert.equal(sameTeamWinner.payload.playerName, "Player Two");
+    assert.equal(sameTeamWinner.payload.memberIndex, 1, "Buzzer did not identify the selected member");
+    const sameTeamUnlock = Promise.all([
+      waitForMessage(phoneA, "BUZZER_UNLOCKED"),
+      waitForMessage(phoneB, "BUZZER_UNLOCKED")
+    ]);
+    host.send(JSON.stringify({ type: "BUZZER_RESET" }));
+    await sameTeamUnlock;
+    phoneB.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 2, memberIndex: 0 } }));
 
     let unchangedPlayerSyncs = 0;
     const countUnchangedPlayerSyncs = (raw) => {
@@ -391,16 +405,17 @@ async function checkServer() {
       waitForMessage(phoneA, "BUZZER_LOCKED"),
       waitForMessage(phoneB, "BUZZER_LOCKED")
     ]);
-    phoneA.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 1 } }));
+    phoneA.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 1, memberIndex: 0 } }));
     const [hostLock] = await locked;
     assert.equal(hostLock.payload.teamId, 1);
+    assert.equal(hostLock.payload.playerName, "Player One");
 
     let duplicateLock = false;
     const detectDuplicate = (raw) => {
       try { duplicateLock ||= JSON.parse(raw.toString()).type === "BUZZER_LOCKED"; } catch {}
     };
     host.on("message", detectDuplicate);
-    phoneB.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 2 } }));
+    phoneB.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 2, memberIndex: 0 } }));
     await new Promise((resolve) => setTimeout(resolve, 100));
     host.off("message", detectDuplicate);
     assert.equal(duplicateLock, false, "Second phone bypassed the buzzer lock");
@@ -417,7 +432,7 @@ async function checkServer() {
     const initialSleepingSync = waitForMessage(sleepingPhone, "STATE_SYNC");
     sleepingPhone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
     await initialSleepingSync;
-    sleepingPhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 2 } }));
+    sleepingPhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 2, memberIndex: 0 } }));
     await new Promise((resolve) => setTimeout(resolve, 50));
 
     let simultaneousLockCount = 0;
@@ -431,8 +446,8 @@ async function checkServer() {
       waitForMessage(host, "BUZZER_LOCKED"),
       waitForMessage(sleepingPhone, "BUZZER_LOCKED")
     ]);
-    phoneA.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 1 } }));
-    phoneB.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 2 } }));
+    phoneA.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 1, memberIndex: 0 } }));
+    phoneB.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 2, memberIndex: 0 } }));
     const [winningLock, sleepingPhoneLock] = await simultaneousLock;
     assert.equal(sleepingPhoneLock.payload.teamId, winningLock.payload.teamId);
     await new Promise((resolve) => setTimeout(resolve, 100));
@@ -499,12 +514,17 @@ async function checkServer() {
     const missingTeam = waitForMessage(latePhone, "PLAYER_REGISTRATION_ERROR");
     latePhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 999 } }));
     assert.equal((await missingTeam).payload.code, "TEAM_NOT_FOUND");
-    latePhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 3 } }));
+    const missingMember = waitForMessage(latePhone, "PLAYER_REGISTRATION_ERROR");
+    latePhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 3, memberIndex: 7 } }));
+    assert.equal((await missingMember).payload.code, "MEMBER_NOT_FOUND");
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    latePhone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: 3, memberIndex: 0 } }));
     const lateTeamLock = waitForMessage(host, "BUZZER_LOCKED");
-    latePhone.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 3 } }));
+    latePhone.send(JSON.stringify({ type: "BUZZ_IN", payload: { teamId: 3, memberIndex: 0 } }));
     const lock = await lateTeamLock;
     assert.equal(lock.payload.teamId, 3);
     assert.equal(lock.payload.teamName, "New Team");
+    assert.equal(lock.payload.playerName, "Player Four");
     const latePhoneUnlocked = waitForMessage(latePhone, "BUZZER_UNLOCKED");
     host.send(JSON.stringify({ type: "BUZZER_RESET" }));
     await latePhoneUnlocked;
@@ -565,7 +585,7 @@ async function checkServer() {
     sockets.push(...manyPhones);
     const registeredSyncs = manyPhones.map((phone, index) => {
       const sync = waitForMessage(phone, "STATE_SYNC");
-      phone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: index % 2 + 1 } }));
+      phone.send(JSON.stringify({ type: "REGISTER_PLAYER", payload: { roomId, teamId: index % 2 + 1, memberIndex: 0 } }));
       phone.send(JSON.stringify({ type: "REQUEST_SYNC", payload: { role: "player" } }));
       return sync;
     });

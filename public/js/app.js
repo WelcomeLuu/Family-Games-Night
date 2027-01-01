@@ -2,7 +2,10 @@
    FAMILY TV TRIVIA NIGHT — COMPLETE APPLICATION ENGINE (app.js)
    ========================================================================== */
 
-const TEAM_PALETTE = ["#22d3ee", "#fbbf24", "#fb7185", "#a78bfa"];
+const MIN_TEAMS = 2;
+const MAX_TEAMS = 6;
+const MAX_TEAM_MEMBERS = 7;
+const TEAM_PALETTE = ["#22d3ee", "#fbbf24", "#fb7185", "#a78bfa", "#4ade80", "#fb923c"];
 
 const state = {
   data: null,
@@ -263,31 +266,48 @@ function renderAwardButtons(containerId, onSelect) {
   });
 }
 
-/* ---------- Screen 1: Team Setup (Min 3 Players Enforced) ---------- */
+/* ---------- Screen 1: Team Setup ---------- */
 function renderTeamsEditor() {
   const editor = $("teams-editor");
   editor.innerHTML = "";
 
   state.teams.forEach((team, idx) => {
+    if (!Array.isArray(team.members) || team.members.length === 0) team.members = [""];
+    team.members = team.members.slice(0, MAX_TEAM_MEMBERS);
+    team.players = team.members.filter((name) => String(name || "").trim()).length;
+
     const card = document.createElement("div");
     card.className = "team-edit-card";
     card.style.setProperty("--team-color", team.color);
+    const memberRows = team.members.map((name, memberIndex) => `
+      <div class="team-member-row">
+        <input
+          type="text"
+          value="${escapeHTML(name)}"
+          data-team-member="${team.id}"
+          data-member-index="${memberIndex}"
+          maxlength="28"
+          aria-label="Team ${idx + 1}, member ${memberIndex + 1} name"
+          placeholder="Member ${memberIndex + 1} name"
+        />
+        ${team.members.length > 1 ? `<button type="button" class="remove-member-btn" data-remove-member="${team.id}" data-member-index="${memberIndex}" aria-label="Remove member ${memberIndex + 1}">Remove</button>` : ""}
+      </div>
+    `).join("");
     card.innerHTML = `
       <div class="team-edit-top">
         <strong>Team ${idx + 1}</strong>
-        ${state.teams.length > 2 ? `<button class="remove-team-btn" data-remove="${team.id}">Remove</button>` : ""}
+        ${state.teams.length > MIN_TEAMS ? `<button type="button" class="remove-team-btn" data-remove="${team.id}">Remove Team</button>` : ""}
       </div>
       <div>
         <label>Team Name</label>
         <input type="text" value="${escapeHTML(team.name)}" data-name="${team.id}" maxlength="22" />
       </div>
-      <div>
-        <label>Players on Team</label>
-        <input type="number" min="1" max="10" value="${team.players}" data-players="${team.id}" />
-      </div>
-      <div>
-        <label>Player Names (comma-separated for solo rounds)</label>
-        <input type="text" value="${escapeHTML((team.members || []).join(", "))}" data-members="${team.id}" placeholder="e.g. Thabo, Lebo, Musa" />
+      <div class="team-members-editor">
+        <div class="team-members-heading">
+          <label>Team Members <span data-member-count="${team.id}">${team.players}</span>/${MAX_TEAM_MEMBERS}</label>
+          <button type="button" class="add-member-btn" data-add-member="${team.id}" ${team.members.length >= MAX_TEAM_MEMBERS ? "disabled" : ""}>+ Add Member</button>
+        </div>
+        <div class="team-members-list">${memberRows}</div>
       </div>
     `;
     editor.appendChild(card);
@@ -303,27 +323,42 @@ function renderTeamsEditor() {
     });
   });
 
-  editor.querySelectorAll("input[data-players]").forEach((inp) => {
+  editor.querySelectorAll("input[data-team-member]").forEach((inp) => {
     inp.addEventListener("input", (e) => {
-      const t = state.teams.find((x) => x.id === Number(e.target.dataset.players));
-      if (t) t.players = Math.min(10, Math.max(1, parseInt(e.target.value, 10) || 1));
+      const team = state.teams.find((item) => item.id === Number(e.target.dataset.teamMember));
+      const memberIndex = Number(e.target.dataset.memberIndex);
+      if (!team || !Number.isInteger(memberIndex) || memberIndex < 0 || memberIndex >= team.members.length) return;
+      team.members[memberIndex] = e.target.value.trim();
+      team.players = team.members.filter((name) => String(name || "").trim()).length;
+      const count = editor.querySelector(`[data-member-count="${team.id}"]`);
+      if (count) count.textContent = String(team.players);
       updatePlayerValidation();
+      broadcastState();
       saveGameState();
     });
   });
 
-  editor.querySelectorAll("input[data-members]").forEach((inp) => {
-    inp.addEventListener("input", (e) => {
-      const team = state.teams.find((item) => item.id === Number(e.target.dataset.members));
-      if (!team) return;
-      const members = e.target.value.split(",").map((name) => name.trim()).filter(Boolean).slice(0, 10);
-      team.members = members;
-      if (members.length > 0) {
-        team.players = members.length;
-        const playersInput = editor.querySelector(`input[data-players="${team.id}"]`);
-        if (playersInput) playersInput.value = String(team.players);
-      }
-      updatePlayerValidation();
+  editor.querySelectorAll("button[data-add-member]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const team = state.teams.find((item) => item.id === Number(e.currentTarget.dataset.addMember));
+      if (!team || team.members.length >= MAX_TEAM_MEMBERS) return;
+      team.members.push("");
+      renderTeamsEditor();
+      broadcastState();
+      saveGameState();
+      editor.querySelector(`input[data-team-member="${team.id}"][data-member-index="${team.members.length - 1}"]`)?.focus();
+    });
+  });
+
+  editor.querySelectorAll("button[data-remove-member]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const team = state.teams.find((item) => item.id === Number(e.currentTarget.dataset.removeMember));
+      const memberIndex = Number(e.currentTarget.dataset.memberIndex);
+      if (!team || team.members.length <= 1 || !Number.isInteger(memberIndex) || memberIndex < 0 || memberIndex >= team.members.length) return;
+      team.members.splice(memberIndex, 1);
+      team.players = team.members.filter((name) => String(name || "").trim()).length;
+      renderTeamsEditor();
+      broadcastState();
       saveGameState();
     });
   });
@@ -339,19 +374,30 @@ function renderTeamsEditor() {
     });
   });
 
-  $("btn-add-team").disabled = state.teams.length >= 4;
+  $("btn-add-team").disabled = state.teams.length >= MAX_TEAMS;
   updatePlayerValidation();
 }
 
 function updatePlayerValidation() {
-  const total = state.teams.reduce((sum, t) => sum + t.players, 0);
-  const minimum = state.data?.meta?.minPlayers || 3;
+  state.teams.forEach((team) => {
+    team.players = Array.isArray(team.members)
+      ? team.members.filter((name) => String(name || "").trim()).length
+      : 0;
+  });
+  const total = state.teams.reduce((sum, team) => sum + team.players, 0);
   const counter = $("player-counter");
   const startBtn = $("btn-start-night");
-  const isValid = total >= minimum;
+  const rosterIsValid = state.teams.every((team) => team.players >= 1 && team.players <= MAX_TEAM_MEMBERS);
+  const isValid = state.teams.length >= MIN_TEAMS && state.teams.length <= MAX_TEAMS && rosterIsValid;
 
-  counter.textContent = `Total Players: ${total} (Min ${minimum})`;
-  $("min-players-label").textContent = `${minimum} players`;
+  if (state.teams.length < MIN_TEAMS) {
+    counter.textContent = `At least ${MIN_TEAMS} teams are required`;
+  } else if (!rosterIsValid) {
+    const teamWithoutPlayers = state.teams.find((team) => team.players < 1);
+    counter.textContent = teamWithoutPlayers ? `${teamWithoutPlayers.name} needs at least 1 member` : "Each team can have up to 7 members";
+  } else {
+    counter.textContent = `Teams: ${state.teams.length} | Players: ${total}`;
+  }
   counter.className = `player-counter ${isValid ? "valid" : "invalid"}`;
   startBtn.disabled = !isValid;
 }
@@ -761,13 +807,13 @@ function bindEvents() {
 
   // Lobby setup
   $("btn-add-team").addEventListener("click", () => {
-    if (state.teams.length >= 4) return;
+    if (state.teams.length >= MAX_TEAMS) return;
     const color = TEAM_PALETTE[state.teams.length % TEAM_PALETTE.length];
     state.teams.push({
       id: state.nextTeamId++,
       name: `Team ${state.teams.length + 1}`,
-      players: 1,
-      members: [],
+      players: 0,
+      members: [""],
       score: 0,
       color
     });
@@ -1203,10 +1249,14 @@ function lockBuzzer(payload) {
   state.buzzerLock = {
     teamId: Number(payload.teamId),
     teamName: String(payload.teamName || "A team"),
+    playerName: String(payload.playerName || ""),
+    memberIndex: Number.isInteger(payload.memberIndex) ? payload.memberIndex : null,
     color: String(payload.color || "#fbbf24")
   };
   $("buzzer-banner").style.setProperty("--team-color", state.buzzerLock.color);
-  $("buzzer-winner-name").textContent = state.buzzerLock.teamName;
+  $("buzzer-winner-name").textContent = state.buzzerLock.playerName
+    ? `${state.buzzerLock.teamName} — ${state.buzzerLock.playerName}`
+    : state.buzzerLock.teamName;
   $("buzzer-banner").classList.remove("hidden");
   SFX.buzz();
   publishBuzzerMessage("BUZZER_LOCKED", state.buzzerLock);
@@ -1288,16 +1338,17 @@ function loadGameState() {
     if (!raw) return false;
     const saved = JSON.parse(raw);
 
-    if (Array.isArray(saved.teams) && saved.teams.length >= 2 && saved.teams.length <= 4) {
+    if (Array.isArray(saved.teams) && saved.teams.length >= MIN_TEAMS && saved.teams.length <= MAX_TEAMS) {
       const ids = new Set();
       const restoredTeams = saved.teams.map((team, index) => {
         const id = Number(team.id);
         if (!Number.isSafeInteger(id) || id <= 0 || ids.has(id)) throw new Error("Saved teams contain invalid or duplicate IDs");
         ids.add(id);
-        const players = Math.max(1, Math.min(10, Number.parseInt(team.players, 10) || 1));
         const members = Array.isArray(team.members)
-          ? team.members.map((name) => String(name).trim()).filter(Boolean).slice(0, 10)
+          ? team.members.map((name) => String(name || "").trim()).slice(0, MAX_TEAM_MEMBERS)
           : [];
+        if (members.length === 0) members.push("");
+        const players = members.filter(Boolean).length;
         return {
           id,
           name: String(team.name || `Team ${index + 1}`).slice(0, 22),
@@ -1341,17 +1392,10 @@ function clearGameState() {
 const spotlightHistory = new Map();
 
 function getTeamMemberList(team) {
-  const players = Math.max(1, Math.min(10, Number.parseInt(team.players, 10) || 1));
   const namedMembers = Array.isArray(team.members)
-    ? team.members.map((name) => String(name).trim()).filter(Boolean).slice(0, players)
+    ? team.members.map((name) => String(name || "").trim()).filter(Boolean).slice(0, MAX_TEAM_MEMBERS)
     : [];
-  return [
-    ...namedMembers,
-    ...Array.from(
-      { length: players - namedMembers.length },
-      (_, index) => `${team.name} Player ${namedMembers.length + index + 1}`
-    )
-  ];
+  return namedMembers.length ? namedMembers : [`${team.name} Player 1`];
 }
 
 function pickIndividualFromTeam(team) {

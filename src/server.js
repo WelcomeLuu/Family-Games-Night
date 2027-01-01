@@ -378,12 +378,25 @@ wss.on("connection", (ws, request) => {
         }));
         return;
       }
+      const memberIndex = payload.memberIndex;
+      const memberName = Number.isSafeInteger(memberIndex) && memberIndex >= 0 && Array.isArray(team.members)
+        ? String(team.members[memberIndex] || "").trim()
+        : "";
+      if (!memberName) {
+        ws.send(JSON.stringify({
+          type: "PLAYER_REGISTRATION_ERROR",
+          payload: { code: "MEMBER_NOT_FOUND", message: "That team member is no longer available. Choose a named member." }
+        }));
+        return;
+      }
       if (!ws.isPlayer) {
         ws.isPlayer = true;
         ws.playerId = crypto.randomUUID();
       }
       ws.playerTeamId = Number(team.id);
       ws.playerTeam = String(team.name || payload.teamName || "Player").slice(0, 32);
+      ws.playerMemberIndex = memberIndex;
+      ws.playerName = memberName;
       if (room.partyMode && ["bluff-input", "bluff-vote", "chameleon-vote", "herd-input", "color-clash"].includes(room.partyMode.mode)) {
         ws.send(JSON.stringify({ type: "PARTY_MODE", payload: room.partyMode }));
       }
@@ -394,6 +407,8 @@ wss.on("connection", (ws, request) => {
       ws.playerId = null;
       ws.playerTeamId = null;
       ws.playerTeam = null;
+      ws.playerMemberIndex = null;
+      ws.playerName = null;
       return;
     }
 
@@ -543,14 +558,30 @@ wss.on("connection", (ws, request) => {
     if (type === "BUZZ_IN" && ws.isPlayer) {
       if (room.buzzerLock) return;
       const team = room.teams.find((candidate) => Number(candidate.id) === ws.playerTeamId);
-      if (team && Number(payload.teamId) === ws.playerTeamId) {
+      const memberName = team && Array.isArray(team.members)
+        ? String(team.members[ws.playerMemberIndex] || "").trim()
+        : "";
+      if (
+        team &&
+        Number(payload.teamId) === ws.playerTeamId &&
+        payload.memberIndex === ws.playerMemberIndex &&
+        memberName &&
+        memberName === ws.playerName
+      ) {
         room.buzzerLock = {
           teamId: ws.playerTeamId,
           teamName: String(team.name || ws.playerTeam || "A team"),
+          playerName: memberName,
+          memberIndex: ws.playerMemberIndex,
           color: String(team.color || "#fbbf24")
         };
         refreshPlayerSyncSnapshot(ws.roomId, room);
         sendToClients(() => true, { type: "BUZZER_LOCKED", payload: room.buzzerLock });
+      } else {
+        ws.send(JSON.stringify({
+          type: "PLAYER_REGISTRATION_ERROR",
+          payload: { code: "MEMBER_NOT_FOUND", message: "Your team member selection changed. Choose your name again." }
+        }));
       }
       return;
     }
@@ -589,6 +620,8 @@ wss.on("connection", (ws, request) => {
         room.buzzerLock = {
           teamId: Number(payload.teamId),
           teamName: String(payload.teamName || "A team"),
+          playerName: String(payload.playerName || ""),
+          memberIndex: Number.isSafeInteger(payload.memberIndex) ? payload.memberIndex : null,
           color: String(payload.color || "#fbbf24")
         };
         refreshPlayerSyncSnapshot(ws.roomId, room);
